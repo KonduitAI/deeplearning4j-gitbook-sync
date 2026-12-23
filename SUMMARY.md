@@ -32,6 +32,9 @@
 * [Execution and Inference](docs/1.0-rewrite/nd4j/samediff/execution.md)
 * [Serialization](docs/1.0-rewrite/nd4j/samediff/serialization.md)
 * [DSP Framework Overview](docs/1.0-rewrite/nd4j/samediff/dsp-framework.md)
+  * [DSP Engine Internals (Conceptual & Code)](docs/1.0-rewrite/nd4j/samediff/dsp-internals.md)
+  * [KernelSpec IR, Meta Emitter & Multi-Lowering](docs/1.0-rewrite/nd4j/samediff/dsp-meta-emitter-and-lowering.md)
+  * [DSP Lowering & Delegation Backends](docs/1.0-rewrite/nd4j/samediff/dsp-backends.md)
 * [DSP Execution Engine](docs/1.0-rewrite/nd4j/samediff/dsp.md)
 * [Mobile & Standalone SDX Runtime](docs/1.0-rewrite/nd4j/samediff/sdx-mobile-aot.md)
 

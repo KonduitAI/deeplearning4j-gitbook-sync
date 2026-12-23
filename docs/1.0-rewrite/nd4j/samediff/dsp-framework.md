@@ -627,6 +627,9 @@ The framework's architecture is documented in the repository's consolidated `ADR
 
 ## See Also
 
+- [DSP Engine Internals (Conceptual & Code)](./dsp-internals.md) — tiered JIT model, `GraphNodePhase` state machine, Java-to-C++ code walkthrough (`PlanDefinition`, `NativeDynamicShapePlan`, `GraphBackend`, `BakedExtentDeclaration`, `DynamicOutputResizer`)
+- [KernelSpec IR, Meta Emitter & Multi-Lowering](./dsp-meta-emitter-and-lowering.md) — `KernelExpr` / `TensorOp` IR, `ExprLaneTable` & `TensorLaneTable`, `RowDispatch`, central admission (`ADMIT` vs. `NOT_ADMITTED`), mixed segments, FP64 legalization, and `KernelArtifactStore`
+- [DSP Lowering & Delegation Backends](./dsp-backends.md) — full matrix of all 13 `kEngine*` lanes, 21 `GraphExecutionMode` codes, hardware replay handles, and runtime routing controls
 - [Hardware Backends](../backends/hardware-backends) — silicon-to-backend alignment matrix, Vulkan cross-vendor meta-backend, and published OS/arch release lanes
 - [DSP Execution Engine](./dsp) — deep reference: graph optimizer passes and controls, buffer coloring tiers, op timing tracker, SDX runtime SDK C API and language bindings, full configuration tables
 - [GPU and CPU Setup](../../config/gpu-cpu) — Maven/Gradle backend switching and verification

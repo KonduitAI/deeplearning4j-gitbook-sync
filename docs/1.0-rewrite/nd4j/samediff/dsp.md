@@ -5,7 +5,14 @@ description: Complete guide to the Dynamic Shape Plan execution engine — compi
 
 # DSP Execution Engine
 
-The Dynamic Shape Plan (DSP) engine is the compiled graph execution runtime introduced in DL4J 1.0.0-rewrite. For the end-to-end architectural map (including `KernelSpec` IR lowering, delegation backends, hardware alignment, state machines, and `DSP_DIAG`), start with [DSP Framework Overview](./dsp-framework). This page is the deep reference for individual engine subsystems: the 26-pass graph optimizer, multi-backend dispatch, buffer coloring tiers, op timing, and the standalone SDX runtime SDK.
+The Dynamic Shape Plan (DSP) engine is the compiled graph execution runtime introduced in DL4J 1.0.0-rewrite. For the architectural and code-level deep dives, see:
+
+- [DSP Framework Overview](./dsp-framework.md) — end-to-end map of the five DSP layers, state management, and `DSP_DIAG`
+- [DSP Engine Internals (Conceptual & Code)](./dsp-internals.md) — tiered JIT lifecycle, Java → JNI → C++ code walkthrough, `PlanDefinition`, `GraphBackend`, and hardware replay
+- [KernelSpec IR, Meta Emitter & Multi-Lowering](./dsp-meta-emitter-and-lowering.md) — `KernelExpr` / `TensorOp` primitives, Meta Emitter lane tables, multi-lowering resolution, and `KernelArtifactStore`
+- [DSP Lowering & Delegation Backends](./dsp-backends.md) — complete catalog of all 13 `kEngine*` lowering & delegation lanes and all `GraphExecutionMode` codes
+
+This page is the reference for the 26-pass graph optimizer, Java API, buffer coloring tiers, op timing tracker, configuration tables, and the standalone SDX runtime SDK.
 
 > **Classifier requirement:** DSP's core features — graph compilation, shape freezing, hardware graph/command-buffer capture and replay (`CUDA_GRAPHS`, `VULKAN`, `METAL`, `LEVEL_ZERO`), buffer coloring, and the 26-pass optimizer — work with the **base** backend classifier. On-device JIT kernel fusion (`TRITON`, `NVRTC_JIT`, `PTX_JIT`, Triton CPU, OpenVINO/MLIR) requires the **`-compile` classifier** (or **`-mlir-compile`** on Vulkan). Without it, JIT modes fall back to hardware graph replay or `SLOT_BY_SLOT`. See [Hardware Backends — Classifier Variants](../backends/hardware-backends#2-classifier-variants-base-vs-compile) for details.
 
@@ -13,7 +20,7 @@ The Dynamic Shape Plan (DSP) engine is the compiled graph execution runtime intr
 
 Before DSP, executing a SameDiff graph meant traversing the graph node by node on every call, dispatching each operation through the op registry, and paying full kernel launch overhead for every operation. For large transformer models with hundreds of operations per forward pass, this launch tax dominates latency at batch size 1.
 
-DSP changes this model. The first time a SameDiff graph is executed, DSP compiles it into a `DynamicShapePlan`: a flat, ordered sequence of "slots" keyed by input shape signature. After a short warmup phase that learns concrete intermediate tensor shapes, DSP freezes the shapes, lowers segments through `KernelSpec` (compiled lanes or vendor delegation backends), captures hardware replay units (CUDA graphs, Vulkan simultaneous-use command buffers, Metal ICBs, Level Zero mutable command lists, PJRT executables, or Hexagon command lists), and replays them with near-zero host launch overhead.
+DSP changes this model. The first time a SameDiff graph is executed, DSP compiles it into a `DynamicShapePlan`: a flat, ordered sequence of "slots" keyed by input shape signature. After a short warmup phase that learns concrete intermediate tensor shapes, DSP freezes the shapes, lowers segments through `KernelSpec` (compiled lanes or vendor delegation backends), captures hardware replay units (CUDA graphs, Vulkan command buffers, Level Zero mutable command lists, PJRT executables, Hexagon command lists, or MLX graph evaluation on Apple Silicon), and replays them with near-zero host launch overhead.
 
 The same compilation and plan-caching pipeline powers NVIDIA CUDA, AMD ROCm (via ZLUDA), the cross-vendor **Vulkan** GPU meta-backend (NVIDIA, AMD, Intel, Broadcom V3D on Raspberry Pi 4B/5, Android Adreno/Mali/Tensor, Apple MoltenVK), Apple Silicon Metal/MLX, Intel Level Zero, x86_64/ARM64 CPUs (oneDNN, OpenVINO, ArmCompute, NNAPI, Triton CPU), Google Cloud TPUs, and Qualcomm Hexagon NPUs.
 
@@ -1218,7 +1225,10 @@ The tracker uses a fixed-size ring buffer (8192 entries). For long-running workl
 
 ## See Also
 
-- [DSP Framework Overview](./dsp-framework) — end-to-end map of the whole framework: architecture layers, state management, DSP_DIAG diagnostics, multi-device execution, validation tooling
+- [DSP Framework Overview](./dsp-framework.md) — end-to-end map of the whole framework: architecture layers, state management, DSP_DIAG diagnostics, multi-device execution, validation tooling
+- [DSP Engine Internals (Conceptual & Code)](./dsp-internals.md) — tiered JIT lifecycle and Java-to-C++ code walkthrough
+- [KernelSpec IR, Meta Emitter & Multi-Lowering](./dsp-meta-emitter-and-lowering.md) — Meta Emitter architecture, `KernelExpr`/`TensorOp` IR, and multi-lowering resolution
+- [DSP Lowering & Delegation Backends](./dsp-backends.md) — all 13 `kEngine*` lanes, delegation backends, and `GraphExecutionMode` reference
 - [SameDiff Execution and Inference](./execution) — standard `sd.output()` / `sd.exec()` API without DSP
 - [SameDiff Overview](./overview) — define-and-run graph model, variable types, training
 - [CUDA Backend](../backends/cuda) — GPU memory management, multi-GPU setup, cuDNN
