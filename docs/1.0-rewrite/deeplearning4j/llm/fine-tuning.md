@@ -18,7 +18,10 @@ The examples repository is the source of truth for runnable code. Start in `../d
 | Serve many task-specific variants of one base model | Adapter hot-swap | `PeftModel`, `LoraAdapterCache` | `QLoRAAndAdvancedAdaptersExample.java` |
 | Compress a large teacher into a smaller student | Distillation | `DistillationConfig`, `DistillationTrainer`, `SameDiff.fit` | `QwenToStudentDistillationExample.java` |
 | Improve preference behavior after SFT | DPO, GRPO, PPO, ORPO, KTO, reward model training | `DPOTrainer`, `GRPOTrainer`, `RLAlignmentPipeline` | `RLAlignmentTrainingExample.java` |
-| Reduce training memory and optimizer state | Quantized training | `Adam8bit`, `FP8TrainingConfig`, `GradientCheckpointConfig`, `GraphOptimizer` | `GraphOptimizerQuantizedTrainingExample.java` |
+| Reduce training memory and optimizer state | Quantized training & async checkpoint offload | `Adam8bit`, `FP8TrainingConfig`, `CheckpointOffloadManager`, `GradientCheckpointConfig` | `GraphOptimizerQuantizedTrainingExample.java` |
+| Remove refusal / behavioral directions without training | Abliteration (training-free weight orthogonalization) | `AbliterationWorkflow`, `AbliterationConfig`, `RefusalDirectionFinder`, `WeightOrthogonalizer` | [Abliteration Guide](abliteration-and-model-editing.md) |
+| Generate validated teacher datasets & run masked student SFT | Offline sequence distillation | `OfflineTeacherDataGenerator`, `ResponseMaskedDatasetBuilder`, `StudentFineTuningWorkflow` | [Post-Training & Eval Guide](post-training-alignment-and-eval.md) |
+| Benchmark post-trained models (MMLU, GSM8K, Perplexity) | Built-in LLM evaluation harness | `EvalRunner`, `PerplexityEvaluator`, `MMLUBenchmark`, `Gsm8kBenchmark` | [Post-Training & Eval Guide](post-training-alignment-and-eval.md) |
 
 ## The New Training Stack
 
@@ -136,6 +139,9 @@ Before treating a fine-tuned model as usable, check all of the following:
 
 ## Related Pages
 
+- [Fine-Tuning, PEFT & QLoRA Internals](finetuning-architecture.md) — native fused `lora_matmul` / `dora_matmul` / packed-GGUF `ggml_qmatmul_lora`, all 14 `PeftType` methods, async host checkpoint offloading, FP8, and VLM/TTS training
+- [Abliteration & Training-Free Model Editing](abliteration-and-model-editing.md) — residual-stream refusal direction discovery (`DIFF_IN_MEANS`, `PCA`, `PROJECTED`), Winsorization, and weight orthogonalization
+- [Post-Training Alignment, Offline Distillation & Evaluation](post-training-alignment-and-eval.md) — all 11 RLVR & preference trainers (`GRPO`, `DrGRPO`, `DAPO`, `GSPO`, `VlmGRPO`, `PPO`, `DPO`, `ORPO`, `SimPO`, `KTO`), offline teacher-student sequence distillation, and built-in LLM benchmarks
 - [LLM and VLM Application Stack](overview.md)
 - [Instruction SFT, LoRA, and QLoRA](instruction-sft-lora.md)
 - [Knowledge Distillation](knowledge-distillation.md)
