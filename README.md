@@ -1,41 +1,73 @@
 ---
-description: Introduction to core Deeplearning4j concepts.
+title: "Eclipse Deeplearning4j"
+description: "Comprehensive documentation for Eclipse Deeplearning4j 1.0.0-rewrite — SameDiff, DSP, ND4J, multi-backend hardware acceleration, LLM/VLM/Audio/Diffusion, Model Import, DataVec, and Classic DL4J"
 ---
 
-# Deeplearning4j Suite Overview
+# Eclipse Deeplearning4j
 
-## Eclipse DeepLearning4J
+Eclipse Deeplearning4j (1.0.0-rewrite) is an open-source deep learning and scientific computing framework for the JVM. In 1.0.0-rewrite, **SameDiff** — powered by the **Dynamic Shape Plan (DSP)** execution engine and **ND4J** — is the primary API for building, importing, training, and deploying neural networks across CPUs (x86_64/ARM64), NVIDIA CUDA GPUs, cross-vendor Vulkan GPUs (NVIDIA, AMD, Intel, Broadcom V3D, mobile, MoltenVK), Apple Silicon Metal/MLX, Intel Level Zero, AMD ROCm (ZLUDA), Google Cloud TPUs, and Qualcomm Hexagon NPUs.
 
-Eclipse Deeplearning4j is a suite of tools for running deep learning on the JVM. It's the only framework that allows you to train models from java while interoperating with the python ecosystem through a mix of python execution via our cpython bindings, model import support, and interop of other runtimes such as tensorflow-java and onnxruntime.
+> **SameDiff vs. Classic DL4J (`MultiLayerNetwork` / `ComputationGraph`):** New projects — especially custom architectures, transformers/LLMs/VLMs, model imports, and DSP-accelerated serving — should start with **[SameDiff](docs/1.0-rewrite/nd4j/samediff/quickstart.md)**. The classic `MultiLayerNetwork` / `ComputationGraph` layer-builder API remains supported as a familiar entry point for simple sequential networks and converts directly to SameDiff (`toSameDiff()`) when you are ready for more complex graphs.
 
-The use cases include importing and retraining models (Pytorch, Tensorflow, Keras) models and deploying in JVM Micro service environments, mobile devices, IoT, and Apache Spark. It is a great compliment to your python environment for running models built in python, deployed to or packaged for other environments.
+## Getting Started
 
-Deeplearning4j has several submodules including:
+New to Deeplearning4j 1.0.0-rewrite? Start here:
 
-1. **Samediff**: a tensorflow/pytorch like framework for execution of complex graphs. This framework is lower level, but very flexible. It's also the base api for running onnx and tensorflow graphs.
-2. **Nd4j**: numpy ++ for java. Contains a mix of numpy operations and tensorflow/pytorch operations.
-3. **Libnd4j**: A lightweight, standalone c++ library enable math code to run on different devices. Optimizable for running on a wide variety of devices.
-4. **Python4j**: A python script execution framework easing deployment of python scripts in to production.
-5. **Apache Spark Integration**: An integration with the Apache Spark framework enabling execution of deep learning pipelines on spark
-6. **Datavec**: A data transformation library converting raw input data to tensors suitable for running neural networks on.
+- **[SameDiff Quickstart](docs/1.0-rewrite/nd4j/samediff/quickstart.md)** — *(Recommended)* build, train, save, and run a DSP-compiled neural network in 10 minutes
+- **[Ecosystem Overview](docs/1.0-rewrite/core-concepts/ecosystem-overview.md)** — understand how SameDiff, DSP, ND4J, Model Import, DataVec, and Classic DL4J fit together
+- **[Maven Setup](docs/1.0-rewrite/config/maven.md)** — add `nd4j-api` + a hardware backend (CPU, CUDA, Vulkan, Metal, etc.) to your project
+- **[Hardware Backends](docs/1.0-rewrite/nd4j/backends/hardware-backends.md)** — choose the right backend and classifier for your silicon
+- **[Beginners Guide](docs/1.0-rewrite/deeplearning4j/beginners.md)** — learning roadmap (SameDiff + classic DL4J starter path)
 
-## How to use this website
+## The Ecosystem
 
-This website follows the [divio framework](https://documentation.divio.com/) layout. This website has several sections of documentation following this layout. Below is an overview of the sections of the site:
+| Library | Purpose | Start Here |
+|---------|---------|------------|
+| **SameDiff** *(Primary API)* | Symbolic computation graphs, autodiff, custom architectures, training, and DSP inference | [Quickstart](docs/1.0-rewrite/nd4j/samediff/quickstart.md) · [Overview](docs/1.0-rewrite/nd4j/samediff/overview.md) |
+| **DSP & Hardware Backends** | Dynamic Shape Plans, KernelSpec lowering, CUDA, Vulkan meta-backend, Metal/MLX, Level Zero, ZLUDA, CPU, TPU, Hexagon | [DSP Overview](docs/1.0-rewrite/nd4j/samediff/dsp-framework.md) · [Hardware Backends](docs/1.0-rewrite/nd4j/backends/hardware-backends.md) · [Mobile & SDX](docs/1.0-rewrite/nd4j/samediff/sdx-mobile-aot.md) |
+| **ND4J** | N-dimensional array library (`INDArray`, NumPy for Java) | [Quickstart](docs/1.0-rewrite/nd4j/quickstart.md) · [Overview](docs/1.0-rewrite/nd4j/overview.md) |
+| **LLM, VLM, Audio & Diffusion** | Generation, Multi-LoRA, KV caches, Kokoro/Piper TTS, Whisper, diffusion, PEFT/RL | [Overview](docs/1.0-rewrite/deeplearning4j/llm/overview.md) |
+| **Model Import** | Import models from GGUF, SafeTensors, TorchScript, ONNX, TensorFlow, Keras into SameDiff | [Overview](docs/1.0-rewrite/model-import/overview.md) |
+| **DataVec** | Data loading, transformation, and ETL | [Overview](docs/1.0-rewrite/datavec/overview.md) |
+| **Classic DL4J Layer API** | Legacy `MultiLayerNetwork` / `ComputationGraph` builders (with `toSameDiff()` migration) | [Classic Quickstart](docs/1.0-rewrite/deeplearning4j/quickstart.md) |
+| **OmniHub** | Pretrained model registry | [Overview](docs/1.0-rewrite/omnihub/overview.md) |
+| **Python4J** | Python interop from Java via CPython embedding | [Overview](docs/1.0-rewrite/python4j/overview.md) |
 
-1. **Multi project** contains all cross project documentation such as end to end training and other whole project related documentation. This should be the default entry point for those getting started.
-2. **Deeplearning4j** contains all of the documentation related to the core deeplearning4j apis such as the multi layer network and the computation graph. Consider this the high level framework for building neural networks. If you would like something lower level like tensorflow or pytorch, consider using samediff
-3. **Samediff** contains all the documentation related to the samediff submodule of ND4j. Samediff is a lower level api for building neural networks similar to pytorch or tensorflow with built in automatic differentiation.
-4. **Datavec** contains all the documentation related to our data transformation library datavec.
-5. **Python4j** contains all the documentation related to our cpython execution framework python4j.
-6. **Libnd4j** contains all the documentation related to our underlying C++ framework libnd4j.
-7. **Apache Spark** contains all of the documentation related to our Apache Spark integration.
-8. **Concepts/Theory** contains all of the documentation related to general mathematical or computer science theory needed to understand various aspects of the framework.
+## Core Concepts
 
-**Open Source**
+Before diving into specific libraries, review the foundational concepts:
 
-The libraries are completely open-source, Apache 2.0 under open governance at the [Eclipse foundation](https://eclipse.org/). The Eclipse Deeplearning4j project welcomes all contributions. See our [community](https://community.konduit.ai/) and our [Contribution guide](https://github.com/eclipse/deeplearning4j/blob/master/CONTRIBUTING.md) to get involved.
+- [Tensors and NDArrays](docs/1.0-rewrite/core-concepts/tensors-and-ndarrays.md) — the fundamental data structure
+- [Data Pipelines](docs/1.0-rewrite/core-concepts/data-pipelines.md) — loading and transforming data for training
+- [Neural Network Fundamentals](docs/1.0-rewrite/core-concepts/neural-net-fundamentals.md) — layers, activations, loss functions
+- [The Training Loop](docs/1.0-rewrite/core-concepts/training-loop.md) — how training works end-to-end
+- [Evaluation](docs/1.0-rewrite/core-concepts/evaluation.md) — measuring model performance
+- [Memory and Workspaces](docs/1.0-rewrite/core-concepts/memory-and-workspaces.md) — off-heap memory management
 
-**JVM/Python/C++**
+## Quick Links
 
-Deeplearning4j can either be a compliment to your existing workflows in python and c++ or a standalone library for you to build and deploy models. Use what components you find useful.
+| Task | Page |
+|------|------|
+| Build & train your first model (SameDiff) | [SameDiff Quickstart](docs/1.0-rewrite/nd4j/samediff/quickstart.md) |
+| Configure Maven/Gradle dependencies | [Maven Setup](docs/1.0-rewrite/config/maven.md) |
+| Choose a GPU / CPU / NPU backend | [Hardware Backends](docs/1.0-rewrite/nd4j/backends/hardware-backends.md) · [GPU and CPU Setup](docs/1.0-rewrite/config/gpu-cpu.md) |
+| Understand DSP compilation, caching & replay | [DSP Framework Overview](docs/1.0-rewrite/nd4j/samediff/dsp-framework.md) |
+| Run LLMs, VLMs, TTS/STT, or Diffusion | [LLM & VLM Stack](docs/1.0-rewrite/deeplearning4j/llm/overview.md) · [Audio & Diffusion](docs/1.0-rewrite/deeplearning4j/llm/audio-and-diffusion.md) |
+| Import GGUF, SafeTensors, TorchScript, ONNX, or TF | [Model Import Overview](docs/1.0-rewrite/model-import/overview.md) |
+| Use the classic `MultiLayerNetwork` API | [Classic DL4J Quickstart](docs/1.0-rewrite/deeplearning4j/quickstart.md) |
+| Debug memory issues | [Memory Configuration](docs/1.0-rewrite/config/memory.md) |
+| Call Python from Java | [Python4J](docs/1.0-rewrite/python4j/overview.md) |
+
+## Versions
+
+This branch documents the upcoming **Deeplearning4j 1.0.0-rewrite** release. Development artifacts may continue to use `1.0.0-SNAPSHOT` while the release is staged, but the API and migration guidance in this tree targets the rewrite release line.
+
+| Version | Status | Docs |
+|---------|--------|------|
+| **1.0.0-rewrite** | Upcoming release; current branch | You are here — see the [release notes](docs/1.0-rewrite/release-notes/1.0.0-rewrite.md) |
+| 1.0.0-SNAPSHOT | Development artifacts for the rewrite line | [Snapshot setup](docs/1.0-rewrite/config/snapshots.md) |
+| 1.0.0-M2.1 | Previous stable documentation line | [Release notes](docs/1.0-rewrite/release-notes/1.0.0-m2.1.md) |
+| 1.0.0-M1.1 | Previous | [View docs](https://deeplearning4j.konduit.ai/v/en-1.0.0-m1.1/) |
+| 1.0.0-M1 | Previous | [View docs](https://deeplearning4j.konduit.ai/v/en-1.0.0-m1/) |
+| 1.0.0-beta7 | Legacy | [View docs](https://deeplearning4j.konduit.ai/v/en-1.0.0-beta7/) |
+| 1.0.0-beta6 | Legacy | [View docs](https://deeplearning4j.konduit.ai/v/en-1.0.0-beta6/) |
