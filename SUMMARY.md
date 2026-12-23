@@ -14,6 +14,15 @@
 * [Beginners Guide](docs/1.0-rewrite/deeplearning4j/beginners.md)
 * [Examples Tour](docs/1.0-rewrite/deeplearning4j/examples-tour.md)
 
+## Examples Walkthroughs
+
+* [SameDiff & DSP Execution](docs/1.0-rewrite/examples/samediff-and-dsp.md)
+* [LLM, VLM, Tool Calling & Multi-LoRA Serving](docs/1.0-rewrite/examples/llm-inference-and-serving.md)
+* [LLM Fine-Tuning, PEFT & RL Alignment](docs/1.0-rewrite/examples/llm-finetuning-and-peft.md)
+* [Audio (STT / TTS) & Diffusion Generation](docs/1.0-rewrite/examples/audio-and-diffusion.md)
+* [Model Import (GGUF, SafeTensors, TorchScript, ONNX)](docs/1.0-rewrite/examples/model-import.md)
+* [Standalone SDX Runtime & GraalVM Native Image](docs/1.0-rewrite/examples/sdx-mobile-and-native-image.md)
+
 ## SameDiff & DSP (Primary API)
 
 * [SameDiff Overview](docs/1.0-rewrite/nd4j/samediff/overview.md)

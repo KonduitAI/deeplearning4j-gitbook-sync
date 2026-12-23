@@ -17,6 +17,7 @@ New to Deeplearning4j 1.0.0-rewrite? Start here:
 - **[Ecosystem Overview](docs/1.0-rewrite/core-concepts/ecosystem-overview.md)** — understand how SameDiff, DSP, ND4J, Model Import, DataVec, and Classic DL4J fit together
 - **[Maven Setup](docs/1.0-rewrite/config/maven.md)** — add `nd4j-api` + a hardware backend (CPU, CUDA, Vulkan, Metal, etc.) to your project
 - **[Hardware Backends](docs/1.0-rewrite/nd4j/backends/hardware-backends.md)** — choose the right backend and classifier for your silicon
+- **[Examples Walkthroughs](docs/1.0-rewrite/deeplearning4j/examples-tour.md)** — step-by-step runnable walkthroughs for SameDiff/DSP, LLM/VLM/Multi-LoRA, PEFT/RL, Audio/Diffusion, Model Import, and SDX/GraalVM
 - **[Beginners Guide](docs/1.0-rewrite/deeplearning4j/beginners.md)** — learning roadmap (SameDiff + classic DL4J starter path)
 
 ## The Ecosystem

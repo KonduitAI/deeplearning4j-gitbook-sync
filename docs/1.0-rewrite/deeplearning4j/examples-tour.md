@@ -9,6 +9,19 @@ The [dl4j-examples](https://github.com/eclipse/deeplearning4j-examples) reposito
 
 This page walks through the major areas of the repository, describes what each example demonstrates, and links to the source code.
 
+## Guided Walkthroughs (`1.0.0-rewrite`)
+
+For annotated, step-by-step code walkthroughs of the new `1.0.0-rewrite` examples — complete with exact `mvn exec:java` commands and hardware backend flags — start here:
+
+| Walkthrough | Examples Covered |
+|-------------|------------------|
+| **[SameDiff & DSP Execution](../examples/samediff-and-dsp.md)** | `MNISTCNN`, `DSPBackendsAndKernelSelectionExample`, `DSPModesAndCachingExample`, `DSPReplayModesExample` |
+| **[LLM, VLM, Tool Calling & Multi-LoRA Serving](../examples/llm-inference-and-serving.md)** | `QwenTextGenerationExample`, `ConstrainedJsonAndToolCallingExample`, `KVCacheManagementExample`, `MultiLoraServingExample`, `SmolDoclingVLMExample` |
+| **[LLM Fine-Tuning, PEFT & RL Alignment](../examples/llm-finetuning-and-peft.md)** | `LoRAFineTuningExample`, `HuggingFaceGgufQLoRAFineTuneExample`, `RLAlignmentTrainingExample` (DPO/GRPO/PPO/KTO/ORPO) |
+| **[Audio (STT / TTS) & Diffusion Generation](../examples/audio-and-diffusion.md)** | `TtsSpeechSynthesisExample` (Kokoro-82M & Piper), `WhisperSpeechToTextExample`, `DiffusionGenerationExample` |
+| **[Model Import (GGUF, SafeTensors, TorchScript, ONNX)](../examples/model-import.md)** | `GGMLModelImportExample`, `SafeTensorsImportExample`, `TorchScriptImportExample`, `OnnxImportSave` / `OnnxImportLoad` |
+| **[Standalone SDX Runtime & GraalVM Native Image](../examples/sdx-mobile-and-native-image.md)** | `sdx-runtime-examples` (Java, Kotlin, Swift, Rust, Python, C#, WASM), `NativeImageInferenceExample` |
+
 ---
 
 ## Getting the Examples
@@ -38,6 +51,8 @@ deeplearning4j-examples/
 ├── samediff-examples/                 # Primary API: SameDiff, DSP modes/caching, LLMs, VLMs, TTS/STT, Diffusion, PEFT/LoRA/RL
 ├── onnx-import-examples/              # ONNX, ONNX Runtime, SafeTensors, TorchScript, GGUF, OmniHub
 ├── tensorflow-keras-import-examples/  # TensorFlow, TFLite, Keras import into SameDiff/DL4J
+├── sdx-runtime-examples/              # Standalone SDX C ABI quickstarts (Java, Kotlin, Swift, Rust, Python, C#, WASM)
+├── graalvm-native-image-example/      # GraalVM AOT native-image ND4J + SameDiff inference
 ├── nd4j-ndarray-examples/             # Raw INDArray linear algebra, sparse ops, and indexing
 ├── dl4j-examples/                     # Classic MultiLayerNetwork / ComputationGraph examples
 ├── data-pipeline-examples/            # Local DataVec ETL and RecordReader pipelines
