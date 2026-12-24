@@ -9,6 +9,14 @@ Eclipse Deeplearning4j (1.0.0-rewrite) is an open-source deep learning and scien
 
 > **SameDiff vs. Classic DL4J (`MultiLayerNetwork` / `ComputationGraph`):** New projects — especially custom architectures, transformers/LLMs/VLMs, model imports, and DSP-accelerated serving — should start with **[SameDiff](docs/1.0-rewrite/nd4j/samediff/quickstart.md)**. Existing `MultiLayerNetwork` / `ComputationGraph` users can follow the **[Classic DL4J → SameDiff Migration Guide](docs/1.0-rewrite/migration/dl4j-to-samediff.md)** and **[Namespace Migration Guide](docs/1.0-rewrite/migration/namespace-migration.md)** (including the upcoming post-alpha full-project renamespacing to `org.eclipse.deeplearning4j`).
 
+## Upgrading from 1.0.0-M2.1 or Classic DL4J?
+
+If you are coming from `1.0.0-M2.1` (or earlier) and wondering why Maven `groupId`s, backend classifiers, or API entry points changed, start with these migration guides:
+
+- **[Namespace Migration (`org.nd4j` / `org.datavec` / `org.deeplearning4j` → `org.eclipse.deeplearning4j`)](docs/1.0-rewrite/migration/namespace-migration.md)** — how to migrate Maven/Gradle `groupId`s now for `1.0.0-rewrite-alpha`, plus the announcement and prep checklist for the **upcoming full-project Java package renamespacing after the alpha release**
+- **[Migrating from Classic DL4J (`MultiLayerNetwork` / `ComputationGraph`) to SameDiff](docs/1.0-rewrite/migration/dl4j-to-samediff.md)** — convert existing trained models with `toSameDiff()` or rewrite MLP, CNN, DAG, and RNN models natively in SameDiff to unlock DSP
+- **[Backend Classifiers & `-compile` Variants](docs/1.0-rewrite/nd4j/backends/classifiers.md)** — how `nd4j-*` artifacts, `<os>-<arch>` classifiers, `-Djavacpp.platform.extension`, and `-compile` vs. base work on every backend
+
 ## Getting Started
 
 New to Deeplearning4j 1.0.0-rewrite? Start here:
@@ -16,7 +24,7 @@ New to Deeplearning4j 1.0.0-rewrite? Start here:
 - **[SameDiff Quickstart](docs/1.0-rewrite/nd4j/samediff/quickstart.md)** — *(Recommended)* build, train, save, and run a DSP-compiled neural network in 10 minutes
 - **[Ecosystem Overview](docs/1.0-rewrite/core-concepts/ecosystem-overview.md)** — understand how SameDiff, DSP, ND4J, Model Import, DataVec, and Classic DL4J fit together
 - **[Maven Setup](docs/1.0-rewrite/config/maven.md)** — add `nd4j-api` + a hardware backend (CPU, CUDA, Vulkan, Metal, etc.) to your project
-- **[Hardware Backends](docs/1.0-rewrite/nd4j/backends/hardware-backends.md)** — choose the right backend and classifier for your silicon
+- **[Backend Classifiers & `-compile` Variants](docs/1.0-rewrite/nd4j/backends/classifiers.md)** & **[Hardware Backends](docs/1.0-rewrite/nd4j/backends/hardware-backends.md)** — choose the right backend and classifier for your silicon
 - **[Examples Walkthroughs](docs/1.0-rewrite/deeplearning4j/examples-tour.md)** — step-by-step runnable walkthroughs for SameDiff/DSP, LLM/VLM/Multi-LoRA, PEFT/RL, Audio/Diffusion, Model Import, and SDX/GraalVM
 - **[Beginners Guide](docs/1.0-rewrite/deeplearning4j/beginners.md)** — learning roadmap (SameDiff + classic DL4J starter path)
 
