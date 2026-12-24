@@ -69,6 +69,7 @@ The important distinction is the loss mask. Continued pretraining trains on ever
 
 | Starting point | Use this page |
 |----------------|---------------|
+| You want an end-to-end HuggingFace SLM abliteration + LoRA/QLoRA example with DSP & `-compile` | [SLM Abliteration & Fine-Tuning (HuggingFace + DSP)](../../examples/slm-huggingface-abliteration-and-finetuning.md) |
 | You have instruction/response pairs | [Instruction SFT, LoRA, and QLoRA](instruction-sft-lora.md) |
 | You have a large teacher and want a smaller student | [Knowledge Distillation](knowledge-distillation.md) |
 | You have chosen/rejected preference data or reward functions | [Preference and RL Alignment](preference-rl-alignment.md) |

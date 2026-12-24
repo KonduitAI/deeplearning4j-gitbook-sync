@@ -116,5 +116,6 @@ Runs out of the box on CPU (or GPU) using a compact policy/reference MLP and exe
 
 ## Next Walkthroughs
 
+- [Small Language Model Abliteration & Fine-Tuning (HuggingFace + DSP)](slm-huggingface-abliteration-and-finetuning.md) — full HuggingFace SLM download/import, abliteration, static-batch QLoRA/LoRA fine-tuning, and compiled backward-pass DSP + `-compile` setup
 - [Audio (STT / TTS) & Diffusion Generation Walkthrough](audio-and-diffusion.md)
 - [Model Import Walkthrough (GGUF, SafeTensors, TorchScript, ONNX)](model-import.md)

@@ -153,6 +153,7 @@ Always validate an edited model before deployment using the built-in [Evaluation
 
 ## See Also
 
+- [Small Language Model Abliteration & Fine-Tuning (HuggingFace + DSP)](../../examples/slm-huggingface-abliteration-and-finetuning.md) — end-to-end HuggingFace import (`Qwen3.5-0.8B` / `Gemma-3-1B`), DSP + `-compile` setup, and chaining abliteration with QLoRA/LoRA SFT
 - [Fine-Tuning, PEFT & QLoRA Internals](./finetuning-architecture.md)
 - [Post-Training Alignment (RLVR / Preference), Offline Distillation & Evaluation](./post-training-alignment-and-eval.md)
 - [LLM Fine-Tuning Overview](./fine-tuning.md)

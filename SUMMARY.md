@@ -24,6 +24,7 @@
 * [SameDiff & DSP Execution](docs/1.0-rewrite/examples/samediff-and-dsp.md)
 * [LLM, VLM, Tool Calling & Multi-LoRA Serving](docs/1.0-rewrite/examples/llm-inference-and-serving.md)
 * [LLM Fine-Tuning, PEFT & RL Alignment](docs/1.0-rewrite/examples/llm-finetuning-and-peft.md)
+* [SLM HuggingFace Abliteration & Fine-Tuning (DSP)](docs/1.0-rewrite/examples/slm-huggingface-abliteration-and-finetuning.md)
 * [Audio (STT / TTS) & Diffusion Generation](docs/1.0-rewrite/examples/audio-and-diffusion.md)
 * [Model Import (GGUF, SafeTensors, TorchScript, ONNX)](docs/1.0-rewrite/examples/model-import.md)
 * [Standalone SDX Runtime & GraalVM Native Image](docs/1.0-rewrite/examples/sdx-mobile-and-native-image.md)

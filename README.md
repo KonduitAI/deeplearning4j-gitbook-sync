@@ -68,6 +68,7 @@ Before diving into specific libraries, review the foundational concepts:
 | Understand DSP compilation, caching & replay | [DSP Framework Overview](docs/1.0-rewrite/nd4j/samediff/dsp-framework.md) |
 | Deploy portable AOT / mobile / non-JVM models (SDX) | [SDX Runtime (C ABI, Mobile & AOT)](docs/1.0-rewrite/nd4j/samediff/sdx-mobile-aot.md) |
 | Run LLMs, VLMs, TTS/STT, or Diffusion | [LLM & VLM Stack](docs/1.0-rewrite/deeplearning4j/llm/overview.md) · [Audio & Diffusion](docs/1.0-rewrite/deeplearning4j/llm/audio-and-diffusion.md) |
+| Abliterate & fine-tune a HuggingFace SLM with DSP | [SLM Abliteration & Fine-Tuning (HuggingFace + DSP)](docs/1.0-rewrite/examples/slm-huggingface-abliteration-and-finetuning.md) |
 | Import GGUF, SafeTensors, TorchScript, ONNX, or TF | [Model Import Overview](docs/1.0-rewrite/model-import/overview.md) |
 | Use the classic `MultiLayerNetwork` API | [Classic DL4J Quickstart](docs/1.0-rewrite/deeplearning4j/quickstart.md) |
 | Debug memory issues | [Memory Configuration](docs/1.0-rewrite/config/memory.md) |
