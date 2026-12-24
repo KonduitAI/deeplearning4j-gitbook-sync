@@ -34,7 +34,7 @@ New to Deeplearning4j 1.0.0-rewrite? Start here:
 
 | Library | Purpose | Start Here |
 |---------|---------|------------|
-| **SameDiff** *(Primary API)* | Symbolic computation graphs, autodiff, custom architectures, training, and DSP inference | [Quickstart](docs/1.0-rewrite/nd4j/samediff/quickstart.md) · [Overview](docs/1.0-rewrite/nd4j/samediff/overview.md) |
+| **SameDiff** *(Primary API)* | Symbolic computation graphs, autodiff, custom architectures, training, and DSP inference | [Quickstart](docs/1.0-rewrite/nd4j/samediff/quickstart.md) · [Overview](docs/1.0-rewrite/nd4j/samediff/overview.md) · [Op Coverage](docs/1.0-rewrite/nd4j/samediff/op-coverage.md) |
 | **DSP & Hardware Backends** | Dynamic Shape Plans, KernelSpec lowering, CUDA, Vulkan meta-backend, Metal/MLX, Level Zero, ZLUDA, CPU, TPU, Hexagon | [DSP Overview](docs/1.0-rewrite/nd4j/samediff/dsp-framework.md) · [Hardware Backends](docs/1.0-rewrite/nd4j/backends/hardware-backends.md) |
 | **SDX Runtime (Mobile, C ABI & AOT)** | Portable C ABI (`dsp_runtime_c.h`), native LLM sessions with L1/L3 KV prefix caching, offline AOT bundles, Android/iOS & 6-language bindings | [SDX Overview & Guide](docs/1.0-rewrite/nd4j/samediff/sdx-mobile-aot.md) · [Walkthrough](docs/1.0-rewrite/examples/sdx-mobile-and-native-image.md) |
 | **ND4J** | N-dimensional array library (`INDArray`, NumPy for Java) | [Quickstart](docs/1.0-rewrite/nd4j/quickstart.md) · [Overview](docs/1.0-rewrite/nd4j/overview.md) |
@@ -67,6 +67,7 @@ Before diving into specific libraries, review the foundational concepts:
 | Configure Maven/Gradle dependencies | [Maven Setup](docs/1.0-rewrite/config/maven.md) |
 | Choose a backend & classifier (`-compile` vs. base) | [Backend Classifiers](docs/1.0-rewrite/nd4j/backends/classifiers.md) · [Hardware Backends](docs/1.0-rewrite/nd4j/backends/hardware-backends.md) |
 | Understand DSP compilation, caching & replay | [DSP Framework Overview](docs/1.0-rewrite/nd4j/samediff/dsp-framework.md) |
+| Check op coverage (native ops vs. DSP / KernelSpec lanes) | [Operation Coverage](docs/1.0-rewrite/nd4j/samediff/op-coverage.md) |
 | Deploy portable AOT / mobile / non-JVM models (SDX) | [SDX Runtime (C ABI, Mobile & AOT)](docs/1.0-rewrite/nd4j/samediff/sdx-mobile-aot.md) |
 | Run LLMs, VLMs, TTS/STT, or Diffusion | [LLM & VLM Stack](docs/1.0-rewrite/deeplearning4j/llm/overview.md) · [Audio & Diffusion](docs/1.0-rewrite/deeplearning4j/llm/audio-and-diffusion.md) |
 | Abliterate & fine-tune a HuggingFace SLM with DSP | [SLM Abliteration & Fine-Tuning (HuggingFace + DSP)](docs/1.0-rewrite/examples/slm-huggingface-abliteration-and-finetuning.md) |

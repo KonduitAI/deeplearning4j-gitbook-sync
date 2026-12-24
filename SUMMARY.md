@@ -34,6 +34,7 @@
 * [SameDiff Overview](docs/1.0-rewrite/nd4j/samediff/overview.md)
 * [Variables](docs/1.0-rewrite/nd4j/samediff/variables.md)
 * [Operations](docs/1.0-rewrite/nd4j/samediff/operations.md)
+* [Op Coverage (Native vs. DSP / KernelSpec)](docs/1.0-rewrite/nd4j/samediff/op-coverage.md)
 * [Training](docs/1.0-rewrite/nd4j/samediff/training.md)
 * [Execution and Inference](docs/1.0-rewrite/nd4j/samediff/execution.md)
 * [Serialization](docs/1.0-rewrite/nd4j/samediff/serialization.md)

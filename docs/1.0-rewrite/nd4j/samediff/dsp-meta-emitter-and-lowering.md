@@ -9,6 +9,8 @@ A traditional multi-backend deep learning engine re-implements every operation (
 
 Deeplearning4j 1.0.0-rewrite eliminates that multiplication through **KernelSpec** (`libnd4j/include/graph/kernelspec/`, ADR 0141): **every operation is specified once in a central catalog as a composition of small, exact mathematical and tensor primitives, and every backend plugs in through a single Meta Emitter and a strict admission/lowering contract.**
 
+> **Looking for the full op list and per-lane numbers?** See **[Operation Coverage: Native Ops vs. DSP & KernelSpec Lanes](./op-coverage.md)** for a complete breakdown of the ~1,115 native ops in `libnd4j` vs. the ~789 KernelSpec rows across all lowering and delegation lanes.
+
 ---
 
 ## 1. The Core Idea: One Op Definition, Two Backend Roles

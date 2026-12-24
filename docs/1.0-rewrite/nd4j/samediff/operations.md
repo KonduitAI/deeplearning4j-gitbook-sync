@@ -9,6 +9,8 @@ Operations in SameDiff consume one or more `SDVariable` inputs and produce a new
 
 This page gives an overview of where to find operations, how to use them, and what rules to keep in mind.
 
+> **Full Op Coverage & DSP Acceleration Matrix:** For a complete breakdown of the ~1,115 native ops in `libnd4j` vs. the ~789 KernelSpec-backed DSP lowering and delegation rows (across Triton, NVRTC, PTX, Vulkan, CPU MLIR, OpenVINO, oneDNN Graph, ACL, NNAPI, MLX, StableHLO, and Hexagon), see **[Operation Coverage: Native Ops vs. DSP & KernelSpec Lanes](./op-coverage.md)**.
+
 ## Common Properties
 
 Before looking at individual namespaces, there are a few properties that apply to **all** SameDiff operations:
