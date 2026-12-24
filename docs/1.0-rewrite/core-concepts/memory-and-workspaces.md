@@ -7,6 +7,8 @@ description: "Off-heap memory management, JVM configuration, workspace modes, an
 
 Understanding how memory works in the DL4J ecosystem is essential for avoiding out-of-memory errors and getting optimal performance. ND4J uses a fundamentally different memory model than typical Java applications.
 
+> **1.0.0-Rewrite Native Memory Pools, Multi-GPU Failover & DSP Plan Memory:** For `CudaMemoryPool` / `VulkanMemoryPool`, the shared multi-device OOM failover cascade (peer P2P, non-peer managed UVA, bounded pinned-host spillover), and DSP plan lifecycle memory (buffer coloring, capture workspaces, pins, pooling, and passivation), see **[Memory Pools, Multi-Device Failover & DSP Plan Lifecycle Memory](./memory-pools-failover-and-dsp-lifecycle.md)**.
+
 ## Off-Heap Memory
 
 All `INDArray` data is stored **off-heap** — outside the Java Virtual Machine's managed heap. The JVM holds only a small pointer object; the actual tensor data lives in native memory managed by JavaCPP.

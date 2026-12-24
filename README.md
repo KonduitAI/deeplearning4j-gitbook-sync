@@ -55,6 +55,7 @@ Before diving into specific libraries, review the foundational concepts:
 - [The Training Loop](docs/1.0-rewrite/core-concepts/training-loop.md) — how training works end-to-end
 - [Evaluation](docs/1.0-rewrite/core-concepts/evaluation.md) — measuring model performance
 - [Memory and Workspaces](docs/1.0-rewrite/core-concepts/memory-and-workspaces.md) — off-heap memory management
+- [Memory Pools, Multi-Device Failover & DSP Lifecycle](docs/1.0-rewrite/core-concepts/memory-pools-failover-and-dsp-lifecycle.md) — `CudaMemoryPool` / `VulkanMemoryPool`, P2P & non-peer failover, and DSP Tier 1–3 plan memory
 
 ## Quick Links
 

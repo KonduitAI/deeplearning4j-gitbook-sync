@@ -892,7 +892,7 @@ With `-Dnd4j.optimizer.logApplied=true`, each pass logs its rewrites at DEBUG le
 
 ## Buffer Coloring, Pooling, and Passivation (ADR 0094)
 
-DSP's buffer coloring system is a three-tier memory optimization that reduces peak GPU memory usage — sometimes dramatically — by reusing physical buffers across the slots of a compiled plan and across multiple plans.
+DSP's buffer coloring system is a three-tier memory optimization that reduces peak GPU memory usage — sometimes dramatically — by reusing physical buffers across the slots of a compiled plan and across multiple plans. For how DSP plan lifecycle memory (including capture workspaces, graph-baked address pins, and passivation) interacts with `CudaMemoryPool`, `VulkanMemoryPool`, and multi-device OOM failover, see **[Memory Pools, Multi-Device Failover & DSP Plan Lifecycle Memory](../../core-concepts/memory-pools-failover-and-dsp-lifecycle.md)**.
 
 ### Why It Matters
 

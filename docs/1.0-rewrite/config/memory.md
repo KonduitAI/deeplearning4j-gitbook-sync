@@ -12,6 +12,8 @@ DL4J and ND4J use two distinct memory regions:
 
 Understanding both regions and setting appropriate limits is critical to avoiding out-of-memory (OOM) errors and achieving good performance.
 
+> **Native Memory Pools, Multi-Device Failover & DSP Lifecycle Memory:** In `1.0.0-rewrite`, native device memory pools (`CudaMemoryPool`, `VulkanMemoryPool`) also manage stream-ordered / block-suballocated VRAM, automatic multi-GPU and host-memory OOM failover (`SD_CUDA_SOFT_LIMIT_PERCENT`, `SD_CUDA_PINNED_HOST_LIMIT`, `SD_MAX_DEVICE_BYTES`, `SD_MAX_PRIMARY_BYTES`), and DSP plan buffer coloring/passivation. See **[Memory Pools, Multi-Device Failover & DSP Plan Lifecycle Memory](../core-concepts/memory-pools-failover-and-dsp-lifecycle.md)**.
+
 ## JVM Heap Flags
 
 | Flag | Purpose |

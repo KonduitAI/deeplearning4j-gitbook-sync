@@ -155,6 +155,7 @@
 * [The Training Loop](docs/1.0-rewrite/core-concepts/training-loop.md)
 * [Evaluation](docs/1.0-rewrite/core-concepts/evaluation.md)
 * [Memory and Workspaces](docs/1.0-rewrite/core-concepts/memory-and-workspaces.md)
+* [Memory Pools, Multi-Device Failover & DSP Lifecycle](docs/1.0-rewrite/core-concepts/memory-pools-failover-and-dsp-lifecycle.md)
 
 ## Classic DL4J Layer API (MultiLayerNetwork & ComputationGraph)
 
