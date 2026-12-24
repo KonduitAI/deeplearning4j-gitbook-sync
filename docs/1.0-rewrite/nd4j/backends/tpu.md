@@ -5,6 +5,8 @@ description: "Google Cloud TPU backend via StableHLO and PJRT — Maven coordina
 
 # Google Cloud TPU Backend (`nd4j-tpu`)
 
+> **Alpha Status — Untested / Experimental & Performance Disclaimer (`1.0.0-rewrite-alpha`):** `nd4j-tpu` is **untested on live Cloud TPU hardware** in this alpha and should be treated as experimental. Alpha testing has focused primarily on NVIDIA CUDA, Vulkan, Android, Intel x86_64 CPUs, and ARM64 CPUs, and performance tuning is still ongoing across all backends.
+
 `nd4j-tpu` executes ND4J and SameDiff/DSP workloads on **Google Cloud TPUs** (v4, v5e, v5p, v6e/Trillium) through **StableHLO** and the **PJRT C API** (`libnd4jtpu`). DSP lowers admitted graph segments to StableHLO MLIR text and hands them to the host's PJRT TPU plugin (`libtpu.so`), which compiles them via XLA and executes them on the TPU device while `nd4j-cpu-backend-common` + OpenBLAS handles host-side fallback and control ops.
 
 See [Backend Classifiers & `-compile` Variants](./classifiers.md) for general classifier mechanics and [DSP Lowering & Delegation Backends](../samediff/dsp-backends.md) for StableHLO lowering details.

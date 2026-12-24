@@ -5,6 +5,8 @@ description: "Apple Silicon GPU and Accelerate execution on macOS ARM64 — publ
 
 # Apple Metal & MPS/MLX Backend (`nd4j-metal` & `nd4j-native`)
 
+> **Alpha Status — Untested on Hardware & Performance Disclaimer (`1.0.0-rewrite-alpha`):** Apple Metal, MPS, and MLX backends (both macOS ARM64 `-mps` / `nd4j-metal` and the iOS Metal XCFramework) are **untested on real Apple Silicon hardware** in this alpha. Alpha testing has focused primarily on NVIDIA CUDA, Vulkan, Android, Intel x86_64 CPUs, and ARM64 CPUs, and performance tuning is still ongoing across all backends. Treat Apple Metal/MPS/MLX artifacts in `1.0.0-rewrite-alpha` as experimental previews and please report hardware findings on GitHub.
+
 On **Apple Silicon (`macosx-arm64`)**, Deeplearning4j `1.0.0-rewrite` provides GPU and unified-memory acceleration through two complementary paths:
 
 1. **Published `nd4j-native` macOS ARM64 classifiers (`-mps`, `-mps-compile`, `-compile`, and base):** Built on macOS ARM64 with the `cpu`, `metal`, and `sdx` profiles. These ship ready-to-use Maven Central classifiers combining Apple **Accelerate**, **MPS / MLX** Apple Silicon GPU graph delegation, and (on `-compile` / `-mps-compile`) **MLIR + Triton** compilation.

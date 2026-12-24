@@ -5,6 +5,8 @@ description: "Qualcomm Hexagon HVX/HTP NPU backend via hexagon-mlir and QNN — 
 
 # Qualcomm Hexagon NPU Backend (`nd4j-hexagon`)
 
+> **Alpha Status — Untested / Experimental & Performance Disclaimer (`1.0.0-rewrite-alpha`):** `nd4j-hexagon` is **untested on real Snapdragon Hexagon NPU hardware** in this alpha and should be treated as experimental. Alpha testing has focused primarily on NVIDIA CUDA, Vulkan, Android (ARM64 CPU & Vulkan), Intel x86_64 CPUs, and ARM64 CPUs, and performance tuning is still ongoing across all backends. For Snapdragon Android devices in this alpha, start with `nd4j-sdx` `android-arm64-vulkan`.
+
 `nd4j-hexagon` targets **Qualcomm Snapdragon Hexagon NPUs (HVX / HTP)** via **`hexagon-mlir`** and the Qualcomm Hexagon / QNN toolchain (`libnd4jhexagon`). It lowers `KernelSpec` / DSP subgraphs to Hexagon IR and generates native Hexagon accelerator artifacts (`compiledArtifacts.hexagonKernels`) for AOT deployment to Snapdragon Android devices or execution on Linux Hexagon toolchains/simulators.
 
 See [Backend Classifiers & `-compile` Variants](./classifiers.md) for general classifier mechanics and [Mobile & Standalone SDX Runtime](../samediff/sdx-mobile-aot.md) for mobile bundle packaging.

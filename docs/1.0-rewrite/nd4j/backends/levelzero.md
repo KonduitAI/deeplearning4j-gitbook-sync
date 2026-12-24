@@ -7,7 +7,7 @@ description: "Intel Arc, Xe, and Data Center Max GPU backend via oneAPI Level Ze
 
 `nd4j-levelzero` targets **Intel Arc, Intel Iris Xe, and Intel Data Center GPU Max** hardware directly through the **oneAPI Level Zero** C API (`libnd4jlevelzero`). It builds on ND4J's CPU-derived runtime (`nd4j-cpu-backend-common`, `DataBuffer`, OpenBLAS, oneDNN) and adds the `graph/levelzero` execution and SPIR-V kernel launcher stack.
 
-> **Distribution Status (`1.0.0-rewrite`):** `nd4j-levelzero` is currently a **source-build / experimental** backend and is not yet part of the prebuilt CI release matrix. If you want **prebuilt Maven Central JARs for Intel GPUs today**, use the cross-vendor [`nd4j-vulkan-platform`](./vulkan.md) backend (which runs on Intel ANV/Vulkan drivers out of the box).
+> **Alpha Status — Untested / Source-Build Experimental (`1.0.0-rewrite-alpha`):** `nd4j-levelzero` is currently a **source-build, untested experimental** backend, is not yet part of the prebuilt CI release matrix, and has not undergone alpha performance tuning. Alpha testing has focused primarily on NVIDIA CUDA, Vulkan, Android, Intel x86_64 CPUs, and ARM64 CPUs. If you want **prebuilt Maven Central JARs for Intel GPUs today**, use the cross-vendor [`nd4j-vulkan-platform`](./vulkan.md) backend (which runs on Intel ANV/Vulkan drivers out of the box).
 
 See [Backend Classifiers & `-compile` Variants](./classifiers.md) for general classifier mechanics.
 

@@ -9,6 +9,8 @@ In Deeplearning4j `1.0.0-rewrite`, Java API JARs are platform-neutral while nati
 
 This page explains how classifier coordinates are constructed, how `-platform` aggregators differ from explicit `<classifier>` dependencies, how `nd4j-sdx` avoids classifier collisions across backends, and exactly what **`-compile` vs. base (no `-compile`)** means on every backend.
 
+> **Alpha Testing & Performance Disclaimer (`1.0.0-rewrite-alpha`):** A published classifier means CI built and packaged that target, **not** that every backend is hardware-validated or fully tuned. In this alpha, testing has focused primarily on **NVIDIA CUDA**, **Vulkan**, **Android**, **Intel x86_64 CPUs**, and **ARM64 CPUs**. Backends such as **Apple Metal / MPS / MLX**, **ZLUDA / AMD ROCm**, **Intel Level Zero**, **Google Cloud TPU**, and **Qualcomm Hexagon** are **untested or experimental**, and performance optimization is still in progress across all backends.
+
 ## 1. Anatomy of a Backend Dependency
 
 A native backend coordinate has three orthogonal parts:

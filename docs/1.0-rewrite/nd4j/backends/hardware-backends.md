@@ -9,6 +9,11 @@ Deeplearning4j 1.0.0-rewrite extends ND4J's backend system well beyond the origi
 
 This page documents how hardware architectures, ND4J backend artifacts/classifiers, and DSP execution modes line up. For the full classifier & `-compile` reference see [Backend Classifiers & `-compile` Variants](./classifiers.md), or jump straight to a backend guide: [CPU](./cpu.md), [CUDA](./cuda.md), [Vulkan](./vulkan.md), [ZLUDA / ROCm](./zluda.md), [Apple Metal & MPS/MLX](./metal.md), [Intel Level Zero](./levelzero.md), [Google Cloud TPU](./tpu.md), or [Qualcomm Hexagon](./hexagon.md).
 
+> **Alpha Testing & Performance Disclaimer (`1.0.0-rewrite-alpha`):**
+> - **Actively tested in alpha:** **NVIDIA CUDA**, **Vulkan** (desktop, Broadcom V3D, Android), **Android** (ARM64 CPU / Vulkan / SDX), **Intel x86_64 CPUs**, and **ARM64 CPUs**.
+> - **Untested / experimental in alpha:** **Apple Metal & MPS/MLX** (macOS & iOS), **AMD ROCm via ZLUDA**, **Intel Level Zero**, **Google Cloud TPU (PJRT)**, and **Qualcomm Hexagon NPU**. Even where CI builds and publishes artifacts for these targets, they have **not yet been validated end-to-end on real hardware**.
+> - **Performance caveat:** Performance tuning across all backends is ongoing in the alpha. Expect unfinished optimizations on some kernels/op paths and one-time compilation overhead until disk caches warm up; do not treat alpha numbers as final release performance.
+
 
 ## 1. Overview, Three-Layer Alignment, and Backend Selection
 
@@ -48,19 +53,19 @@ Vulkan ships in two native build flavors:
 
 ### Complete Hardware-to-Backend Alignment Matrix
 
-| Target Hardware / Architecture | Primary ND4J Artifact(s) | Published OS / Arch Lanes & Variants | Key DSP `GraphExecutionMode` / Helpers |
-|---|---|---|---|
-| **x86_64 CPU** (Intel / AMD) | `nd4j-native-platform` / `nd4j-native` | `linux-x86_64` (+ AlmaLinux 8 `-compat`), `windows-x86_64`, `android-x86_64` (API 23+); variants: base, `-onednn`, `-avx2`, `-compile` | `OPENVINO`, `ONEDNN_GRAPH`, `TRITON_CPU`, `MLIR_CPU`, `SLOT_BY_SLOT`; OpenBLAS / oneDNN |
-| **ARM64 CPU** (Graviton, Ampere, Raspberry Pi 4B/5, Android) | `nd4j-native-platform` / `nd4j-native` | `linux-arm64` (base, `-armcompute`, `-onednn`, `-compile`), `android-arm64` (API 21+, `-armcompute`, `-nnapi` API 27+, `-compile`, `-compile-nnapi`) | `ARM_COMPUTE`, `NNAPI`, `ONEDNN_GRAPH`, `TRITON_CPU`, `MLIR_CPU`, `SLOT_BY_SLOT`; OpenBLAS / ACL |
-| **Apple Silicon CPU & GPU** (M1–M4) | `nd4j-native` (CPU/Accelerate/MLX) or `nd4j-metal` (Metal GPU) | `macos-arm64` / `macosx-arm64` CPU (`base`, `-compile`); Metal/MPS built via macOS ARM64 Metal lane (`-Pmetal`) | `METAL`, `MLX`, `MLIR_CPU`, `SLOT_BY_SLOT`; Apple Accelerate / MPS |
-| **NVIDIA GPU** (x86_64 & ARM64 Grace Hopper / Jetson) | `nd4j-cuda-12.9-platform` (also `12.6`, `13.1`); or `nd4j-vulkan-platform` | `linux-x86_64` & `windows-x86_64` (CUDA `12.6`, `12.9`, `13.1`; cuDNN 9.10; base & `-compile`); `linux-arm64` (CUDA `13.1`) | `TRITON`, `NVRTC`, `PTX`, `CUDA_GRAPHS`, `SLOT_BY_SLOT`; cuBLAS / cuDNN |
-| **AMD GPU** (Radeon RDNA / Instinct CDNA) | `nd4j-zluda-12.9-platform` (ROCm) or `nd4j-vulkan-platform` (RADV/AMDVLK) | ZLUDA: `linux-x86_64`, `windows-x86_64` (`rocm-7.2.4` default, plus `rocm-6.2.4` and `rocm-10.0.0`; base & `-compile` MIOpen/Triton). Vulkan: `linux-x86_64`, `windows-x86_64` | `TRITON` / `CUDA_GRAPHS` (via ZLUDA) or `VULKAN` (SPIR-V/MLIR) |
-| **Intel GPU** (Arc / Xe / iGPU) | `nd4j-vulkan-platform` (ANV, published) or `nd4j-levelzero-platform` *(source-build / experimental)* | Vulkan: `linux-x86_64`, `linux-x86_64-compile`, `windows-x86_64`; Level Zero: build from source (`-Pnative,levelzero`) | `VULKAN` or `LEVEL_ZERO` (mutable command lists) |
-| **Broadcom VideoCore V3D 4.2+** (Raspberry Pi 4B / 5) | `nd4j-vulkan-platform` | `linux-arm64` (base) & `linux-arm64-compile` (MLIR) | `VULKAN` (single-CB fused eager batching & SPIR-V DSP) |
-| **Mobile GPUs** (Adreno / Mali / Xclipse / Tensor) | `nd4j-vulkan-platform` / `nd4j-sdx` AARs | `android-arm64-vulkan` (API 24+); Android SDX AARs (`android-arm64-vulkan`, `android-arm64-tensor-g3`) | `VULKAN` (SPIR-V runtime + offline `.sdz` cache bundles) |
-| **Qualcomm Hexagon NPU** (Snapdragon / Android) | `nd4j-hexagon` | `linux-x86_64` toolchain / `android-arm64` runtime (HVX / QNN) | `HEXAGON` |
-| **Google Cloud TPU** (v4 / v5e / v5p / v6e) | `nd4j-tpu` | `linux-x86_64` (PJRT C API) | `TPU` (StableHLO / XLA) |
-| **Mobile & Standalone AOT / Edge Chat** | `nd4j-sdx`, `sdx-aot`, `nd4j-sdx-litertlm` | Android AARs (`vulkan`, `tensor-g3`), Android `sdx-aot` zip, iOS `ios-arm64-metal-xcframework` zip, GraalVM AOT — see [Mobile & Standalone SDX](../samediff/sdx-mobile-aot.md) | Precompiled `.sdz` plans across CPU / CUDA / Vulkan / Metal / Hexagon |
+| Target Hardware / Architecture | Alpha Testing Status | Primary ND4J Artifact(s) | Published OS / Arch Lanes & Variants | Key DSP `GraphExecutionMode` / Helpers |
+|---|---|---|---|---|
+| **x86_64 CPU** (Intel / AMD) | **Actively tested** (Intel x86_64) | `nd4j-native-platform` / `nd4j-native` | `linux-x86_64` (+ AlmaLinux 8 `-compat`), `windows-x86_64`, `android-x86_64` (API 23+); variants: base, `-onednn`, `-avx2`, `-compile` | `OPENVINO`, `ONEDNN_GRAPH`, `TRITON_CPU`, `MLIR_CPU`, `SLOT_BY_SLOT`; OpenBLAS / oneDNN |
+| **ARM64 CPU** (Graviton, Ampere, Raspberry Pi 4B/5, Android) | **Actively tested** | `nd4j-native-platform` / `nd4j-native` | `linux-arm64` (base, `-armcompute`, `-onednn`, `-compile`), `android-arm64` (API 21+, `-armcompute`, `-nnapi` API 27+, `-compile`, `-compile-nnapi`) | `ARM_COMPUTE`, `NNAPI`, `ONEDNN_GRAPH`, `TRITON_CPU`, `MLIR_CPU`, `SLOT_BY_SLOT`; OpenBLAS / ACL |
+| **Apple Silicon CPU & GPU** (M1–M4) | **Untested on hardware** *(experimental)* | `nd4j-native` (CPU/Accelerate/MLX) or `nd4j-metal` (Metal GPU) | `macos-arm64` / `macosx-arm64` CPU (`base`, `-compile`); Metal/MPS built via macOS ARM64 Metal lane (`-Pmetal`) | `METAL`, `MLX`, `MLIR_CPU`, `SLOT_BY_SLOT`; Apple Accelerate / MPS |
+| **NVIDIA GPU** (x86_64 & ARM64 Grace Hopper / Jetson) | **Actively tested** | `nd4j-cuda-12.9-platform` (also `12.6`, `13.1`); or `nd4j-vulkan-platform` | `linux-x86_64` & `windows-x86_64` (CUDA `12.6`, `12.9`, `13.1`; cuDNN 9.10; base & `-compile`); `linux-arm64` (CUDA `13.1`) | `TRITON`, `NVRTC`, `PTX`, `CUDA_GRAPHS`, `SLOT_BY_SLOT`; cuBLAS / cuDNN |
+| **AMD GPU** (Radeon RDNA / Instinct CDNA) | **Vulkan: tested; ZLUDA/ROCm: untested** *(experimental)* | `nd4j-zluda-12.9-platform` (ROCm) or `nd4j-vulkan-platform` (RADV/AMDVLK) | ZLUDA: `linux-x86_64`, `windows-x86_64` (`rocm-7.2.4` default, plus `rocm-6.2.4` and `rocm-10.0.0`; base & `-compile` MIOpen/Triton). Vulkan: `linux-x86_64`, `windows-x86_64` | `TRITON` / `CUDA_GRAPHS` (via ZLUDA) or `VULKAN` (SPIR-V/MLIR) |
+| **Intel GPU** (Arc / Xe / iGPU) | **Vulkan: tested; Level Zero: untested** *(source-build)* | `nd4j-vulkan-platform` (ANV, published) or `nd4j-levelzero-platform` *(source-build / experimental)* | Vulkan: `linux-x86_64`, `linux-x86_64-compile`, `windows-x86_64`; Level Zero: build from source (`-Pnative,levelzero`) | `VULKAN` or `LEVEL_ZERO` (mutable command lists) |
+| **Broadcom VideoCore V3D 4.2+** (Raspberry Pi 4B / 5) | **Actively tested** | `nd4j-vulkan-platform` | `linux-arm64` (base) & `linux-arm64-compile` (MLIR) | `VULKAN` (single-CB fused eager batching & SPIR-V DSP) |
+| **Mobile GPUs** (Adreno / Mali / Xclipse / Tensor) | **Actively tested** (Android) | `nd4j-vulkan-platform` / `nd4j-sdx` AARs | `android-arm64-vulkan` (API 24+); Android SDX AARs (`android-arm64-vulkan`, `android-arm64-tensor-g3`) | `VULKAN` (SPIR-V runtime + offline `.sdz` cache bundles) |
+| **Qualcomm Hexagon NPU** (Snapdragon / Android) | **Untested on hardware** *(experimental)* | `nd4j-hexagon` | `linux-x86_64` toolchain / `android-arm64` runtime (HVX / QNN) | `HEXAGON` |
+| **Google Cloud TPU** (v4 / v5e / v5p / v6e) | **Untested on hardware** *(experimental)* | `nd4j-tpu` | `linux-x86_64` (PJRT C API) | `TPU` (StableHLO / XLA) |
+| **Mobile & Standalone AOT / Edge Chat** | **Android: tested; iOS/Metal & Hexagon: untested** | `nd4j-sdx`, `sdx-aot`, `nd4j-sdx-litertlm` | Android AARs (`vulkan`, `tensor-g3`), Android `sdx-aot` zip, iOS `ios-arm64-metal-xcframework` zip, GraalVM AOT — see [SDX Runtime (C ABI, Mobile & AOT)](../samediff/sdx-mobile-aot.md) | Precompiled `.sdz` plans across CPU / CUDA / Vulkan / Metal / Hexagon |
 
 When multiple backends are on the classpath but only one is desired, override selection with:
 
