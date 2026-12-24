@@ -117,7 +117,7 @@ If `-Djavacpp.platform.extension` is omitted, JavaCPP searches the unextended ba
 
 ## 4. Backend Classifiers vs. `nd4j-sdx` Classifiers
 
-Standalone **SDX Runtime** (`org.eclipse.deeplearning4j:nd4j-sdx`) is a single backend-neutral artifact shared across CPU, CUDA, Vulkan, and ZLUDA. To prevent native JARs from different backends from colliding on the same Maven coordinates, `nd4j-sdx` disambiguates non-CPU classifiers by inserting the backend token:
+The **SDX Runtime** (`org.eclipse.deeplearning4j:nd4j-sdx`) is DL4J's portable, AOT-capable deployment runtime and C ABI (`dsp_runtime_c.h`) for running `.sdz` bundles across desktop, mobile (Android/iOS), and non-JVM languages — see **[SDX Runtime: Architecture, C ABI, Mobile & AOT](../samediff/sdx-mobile-aot.md)** for a full introduction. Because `nd4j-sdx` is a single backend-neutral artifact shared across CPU, CUDA, Vulkan, and ZLUDA, it disambiguates non-CPU classifiers by inserting the backend token so native JARs from different backends never collide on the same Maven coordinates:
 
 | Backend | Backend JAR (`artifactId` + `classifier`) | Matching `nd4j-sdx` `classifier` |
 |---|---|---|

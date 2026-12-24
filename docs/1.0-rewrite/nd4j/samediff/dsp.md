@@ -593,224 +593,133 @@ With `interleave=true`, `PipelineParallelRunner` uses a 1F1B (one-forward-one-ba
 
 ---
 
-## DSP Runtime SDK
+## DSP Runtime SDK (SDX C ABI)
 
-The DSP Runtime SDK exposes a stable C ABI defined in `dsp_runtime_c.h`. The ABI version is `SDX_RUNTIME_ABI_VERSION=1`.
+> **New to SDX?** Read the full **[SDX Runtime: Architecture, C ABI, Mobile & AOT Guide](./sdx-mobile-aot.md)** for a complete conceptual overview, native `SdxTextSession` LLM generation with L1/L3 KV prefix caching, offline compilation (`SdxModelCompiler`), GraalVM AOT (`sdx-aot`), and Android/iOS packaging.
 
-All structs in the C ABI use a sized-struct pattern for forward compatibility: the first member of every struct is `size_t struct_size`, which the caller sets to `sizeof(the_struct)`. The runtime checks this field and zero-initializes any fields the caller did not set (because the caller's struct is smaller than the runtime's version). This allows new fields to be added in future ABI versions without breaking existing binaries.
+The SDX Runtime SDK exposes a stable C ABI defined in `libnd4j/include/dsp/runtime/dsp_runtime_c.h` (`SDX_RUNTIME_ABI_VERSION = 1`). Both the JVM-free standalone libraries (`libsdx_cpu`, `libsdx_cuda`, built with `-DSD_BUILD_SDX_STANDALONE=ON`) and the monolithic backend libraries (`libnd4jcpu`, `libnd4jcuda`, `libnd4jvulkan`, etc.) export the exact same `sdx*` symbols.
+
+All options and report structs use a sized-struct pattern for forward ABI compatibility: the first member is `uint32_t struct_size`, which the caller sets to `sizeof(the_struct)`. The runtime checks this field and zero-initializes any trailing fields added in later revisions.
 
 ### C API Lifecycle
 
 ```c
 #include "dsp_runtime_c.h"
+#include <stdio.h>
 
-// 1. Create the runtime context
-sdx_create_info_t create_info = {
-    .struct_size = sizeof(sdx_create_info_t),
-    .execution_mode = SDX_MODE_AUTO,
-    .num_warmup_iterations = 1
+// 1. Create the process-level SDX runtime
+sdx_runtime_options_t rt_opts = {
+    .struct_size = sizeof(sdx_runtime_options_t)
 };
 sdx_runtime_t* runtime = NULL;
-sdx_status_t status = sdxCreateRuntime(&create_info, &runtime);
+sdx_status_t status = sdxCreateRuntime(&rt_opts, &runtime);
 
-// 2. Load a compiled plan bundle from disk
-sdx_bundle_t* bundle = NULL;
-status = sdxLoadBundle(runtime, "/path/to/model.sdx", &bundle);
-
-// 3. Create an inference context (one per thread for concurrent inference)
-sdx_context_t* ctx = NULL;
-status = sdxCreateContext(runtime, bundle, &ctx);
-
-// 4. Mark inputs and run inference
-sdx_tensor_t input_tensor = {
-    .struct_size = sizeof(sdx_tensor_t),
-    .data = myFloatBuffer,
-    .dims = (int64_t[]){1, 768},
-    .ndim = 2,
-    .dtype = SDX_DTYPE_FLOAT32
+// 2. Load a portable .sdz / SDX bundle with backend & AOT policy
+sdx_model_options_t model_opts = {
+    .struct_size = sizeof(sdx_model_options_t),
+    .backend = SDX_BACKEND_AUTO,
+    .strict_backend = 0,
+    .allow_runtime_jit = 0, // 0 enforces strict AOT (no on-device codegen)
+    .gpu_target = SDX_GPU_TARGET_AUTO,
+    .device_compilation_cache_directory = "/var/cache/myapp/sdx"
 };
-sdxMarkInputPlaceholder(ctx, "input", &input_tensor);
+sdx_model_t* model = NULL;
+status = sdxLoadBundle(runtime, "/path/to/model.sdz", &model_opts, &model);
 
-sdx_run_info_t run_info = { .struct_size = sizeof(sdx_run_info_t) };
-sdx_execution_report_t report;
-status = sdxRun(ctx, &run_info, &report);
+// 3. Create an inference context (one per concurrent thread; bind_model_parameters=1
+//    binds bundle weights internally so public inputs are placeholders only)
+const char* requested_outputs[] = { "softmax" };
+sdx_context_options_t ctx_opts = {
+    .struct_size = sizeof(sdx_context_options_t),
+    .bind_model_parameters = 1
+};
+sdx_context_t* ctx = NULL;
+status = sdxCreateContextWithOptions(model, requested_outputs, 1, &ctx_opts, &ctx);
 
-printf("Mode: %d, Replay count: %d, Avg latency: %.1f µs, Peak mem: %zu bytes\n",
-       report.executionMode, report.replayCount,
-       report.avgLatencyUs, report.peakMemoryBytes);
+// 4. Bind placeholder inputs and execute (runtime-allocated outputs handle dynamic shapes)
+int64_t input_shape[] = { 1, 768 };
+sdx_tensor_view_t input_tensor = {
+    .data = myFloatBuffer,
+    .shape = input_shape,
+    .rank = 2,
+    .dtype = 9, // FLOAT32
+    .bytes = 1 * 768 * sizeof(float),
+    .device_type = SDX_DEVICE_HOST,
+    .device_id = -1
+};
+sdx_run_options_t run_opts = {
+    .struct_size = sizeof(sdx_run_options_t),
+    .backend = SDX_BACKEND_AUTO,
+    .strict_signature = 1,
+    .gpu_target = SDX_GPU_TARGET_AUTO
+};
+status = sdxRunAllocating(ctx, &input_tensor, 1, &run_opts);
 
-// 5. Retrieve outputs, then clean up
+// 5. Borrow output tensor and inspect execution telemetry
+sdx_tensor_view_t output_tensor = {0};
+sdxGetOutputTensor(ctx, 0, &output_tensor);
+
+sdx_execution_report_t report = { .struct_size = sizeof(sdx_execution_report_t) };
+sdxGetExecutionReport(ctx, &report);
+printf("Applied backend: %d, Fallback: %d, Phase: %d, Runs: %d, Time: %.2f ms\n",
+       report.applied_backend, report.used_fallback,
+       report.plan_phase, report.execution_count,
+       report.execution_time_ns / 1e6);
+
+// 6. Tear down strictly in reverse order (contexts/sessions -> models -> runtime)
 sdxDestroyContext(ctx);
-sdxUnloadBundle(bundle);
+sdxUnloadModel(model);
 sdxDestroyRuntime(runtime);
 ```
 
-### sdx_execution_report_t Fields
+### `sdx_execution_report_t` Fields
 
 | Field | Type | Description |
 |---|---|---|
-| `struct_size` | `size_t` | Sized-struct discriminator |
-| `slotCount` | `int32_t` | Number of slots in the compiled plan |
-| `executionMode` | `int32_t` | Actual mode used (may differ from requested `AUTO`) |
-| `replayCount` | `int64_t` | Number of times the captured graph has been replayed |
-| `avgLatencyUs` | `float` | Rolling average per-call latency in microseconds |
-| `peakMemoryBytes` | `size_t` | Peak device memory consumed by the plan |
+| `struct_size` | `uint32_t` | Sized-struct discriminator (`sizeof(sdx_execution_report_t)`) |
+| `requested_backend` | `int32_t` | Requested `sdx_backend_t` ordinal |
+| `applied_backend` | `int32_t` | Actual `sdx_backend_t` read back from the plan after execution |
+| `status_code` | `int32_t` | Status code from the last execution |
+| `used_fallback` | `int32_t` | `0` = requested/optimal path in force, `1` = fallback observed, `-1` = unknown (not yet run) |
+| `execution_time_ns` | `uint64_t` | Elapsed execution time in nanoseconds |
+| `requested_gpu_target` / `applied_gpu_target` | `int32_t` | Requested and applied `sdx_gpu_target_t` ordinals |
+| `plan_phase` | `int32_t` | `0` = `SLOT_BY_SLOT` (warmup), `1` = `SHAPES_FROZEN`, `2` = `REPLAYING`, `3` = `REPLAY_BLOCKED` |
+| `execution_count` | `int32_t` | Total executions completed on this context |
 
-### Shape Control Functions
+### Shape Control & Input-Contract Discovery Functions
 
 ```c
-// Freeze shapes explicitly (normally done automatically after warmup)
+// Discover public inputs and outputs (weights are excluded when bind_model_parameters=1)
+int32_t num_inputs = sdxGetNumInputs(ctx);
+const char* input0_name = sdxGetInputName(ctx, 0);
+
+// Mark an external input index as VARIABLE (same shape, changing value -> D2D staging)
+// or PLACEHOLDER (changing value and potentially shape -> H2D sync) before first sdxRun()
+sdxMarkInputVariable(ctx, 0);
+sdxMarkInputPlaceholder(ctx, 1);
+
+// Freeze shapes explicitly after warmup (enables graph capture and argTableStable fast path)
 sdxFreezeShapes(ctx);
 
-// Query the current plan phase
-sdx_plan_phase_t phase = sdxGetPlanPhase(ctx);
-// Returns: SDX_PHASE_WARMUP, SDX_PHASE_SHAPES_FROZEN,
-//          SDX_PHASE_CUDA_GRAPH_CAPTURED, or SDX_PHASE_REPLAYING
-
-// Mark a variable as a named model input
-sdxMarkInputVariable(ctx, "embedding_weight", &weight_tensor);
-
-// Mark a placeholder input for the current call
-sdxMarkInputPlaceholder(ctx, "tokens", &token_tensor);
+// Query the current plan phase (0=warmup, 1=shapes_frozen, 2=replaying, 3=replay_blocked)
+int32_t phase = sdxGetPlanPhase(ctx);
 ```
 
-### Language Bindings
+### Language Bindings (`libnd4j/include/dsp/runtime/bindings/`)
 
-#### Java (JNA)
+All six official wrappers expose the full `SDX_RUNTIME_ABI_VERSION = 1` surface over `dsp_runtime_c.h`:
 
-```java
-import com.kompile.dsp.runtime.DspRuntime;
-import com.kompile.dsp.runtime.DspContext;
-import com.kompile.dsp.runtime.DspBundle;
+- **Java (`org.nd4j.dsp.runtime.SdxRuntime` & `SdxTextSession` in `nd4j-sdx`):** Canonical JavaCPP binding; supports both direct `TensorView` execution (no `nd4j-api` dependency) and `ctx.runNd4j(inputs, outputs)` when ND4J `INDArray`s are present.
+- **Kotlin (`KotlinSdxRuntime`):** Thin Kotlin `.use { ... }` facade over `nd4j-sdx` for Android and JVM.
+- **Python (`ctypes` + `numpy.ndarray`):** Direct NumPy execution plus `python/sdx_sdk_runner.py` for serving `.sdz` bundles over **REST** (binary `NPZ`) and **gRPC** (`bytes+shape+dtype`).
+- **Rust (`sdx_runtime`):** Safe RAII FFI crate (`standalone` feature links `libsdx_*` directly with no JVM).
+- **Swift (`SdxRuntime`):** C ABI / XCFramework binding for macOS and iOS (Metal/MLX).
+- **C#:** `.NET` P/Invoke wrapper with `IDisposable` RAII teardown.
 
-DspRuntime runtime = DspRuntime.create(DspRuntime.Mode.AUTO);
-DspBundle bundle = runtime.loadBundle(Path.of("model.sdx"));
-DspContext ctx = runtime.createContext(bundle);
+For complete runnable examples in Java, Kotlin, Swift, Rust, Python, C#, and WebAssembly — plus native `SdxTextSession` LLM streaming and L1/L3 KV prefix caching — see:
 
-ctx.setInputPlaceholder("input", inputArray);   // INDArray
-DspExecutionReport report = ctx.run();
-
-INDArray output = ctx.getOutput("softmax");
-
-System.out.printf("Latency: %.1f µs%n", report.avgLatencyUs());
-
-ctx.close();
-bundle.close();
-runtime.close();
-```
-
-#### Kotlin (JNA Wrappers)
-
-```kotlin
-import com.kompile.dsp.runtime.DspRuntime
-
-DspRuntime.create(DspRuntime.Mode.AUTO).use { runtime ->
-    runtime.loadBundle(Path.of("model.sdx")).use { bundle ->
-        runtime.createContext(bundle).use { ctx ->
-            ctx.setInputPlaceholder("input", inputArray)
-            val report = ctx.run()
-            val output = ctx.getOutput("softmax")
-            println("Latency: ${report.avgLatencyUs} µs")
-        }
-    }
-}
-```
-
-#### Python (ctypes + NumPy)
-
-```python
-import numpy as np
-from kompile.dsp import DspRuntime, Mode
-
-runtime = DspRuntime(mode=Mode.AUTO)
-bundle = runtime.load_bundle("model.sdx")
-ctx = runtime.create_context(bundle)
-
-# Pass a NumPy array directly
-input_data = np.random.randn(1, 768).astype(np.float32)
-ctx.set_input("input", input_data)
-
-report = ctx.run()
-output = ctx.get_output("softmax")   # returns np.ndarray
-
-print(f"Mode: {report.execution_mode}, Latency: {report.avg_latency_us:.1f} µs")
-print(f"Output shape: {output.shape}")
-
-ctx.close()
-bundle.close()
-runtime.close()
-```
-
-The Python binding also exposes a gRPC server mode for serving DSP plans over a network:
-
-```python
-from kompile.dsp.server import DspGrpcServer
-
-server = DspGrpcServer(bundle="model.sdx", port=50051, mode=Mode.AUTO)
-server.serve()   # blocks; accepts gRPC inference requests
-```
-
-#### Rust (FFI + RAII)
-
-```rust
-use kompile_dsp::{Runtime, Mode};
-
-let runtime = Runtime::new(Mode::Auto)?;
-let bundle = runtime.load_bundle("model.sdx")?;
-let mut ctx = runtime.create_context(&bundle)?;
-
-let input = ndarray::Array2::<f32>::zeros((1, 768));
-ctx.set_input_placeholder("input", &input)?;
-
-let report = ctx.run()?;
-let output = ctx.get_output::<f32>("softmax")?;
-
-println!("Latency: {:.1} µs", report.avg_latency_us);
-println!("Output shape: {:?}", output.shape());
-// RAII: ctx, bundle, runtime drop in reverse order
-```
-
-The Rust binding uses a thin FFI layer over `dsp_runtime_c.h` with RAII wrappers (`Drop` implementations) ensuring correct cleanup order.
-
-#### Swift (Swift Package Manager)
-
-```swift
-import DspRuntime
-
-let runtime = try DspRuntime(mode: .auto)
-let bundle  = try runtime.loadBundle(url: URL(fileURLWithPath: "model.sdx"))
-let ctx     = try runtime.createContext(bundle: bundle)
-
-let input = [Float](repeating: 0.0, count: 768)
-try ctx.setInputPlaceholder("input", data: input, shape: [1, 768])
-
-let report = try ctx.run()
-let output: [Float] = try ctx.getOutput("softmax")
-
-print("Latency: \(report.avgLatencyUs) µs")
-print("Output count: \(output.count)")
-```
-
-The Swift binding is distributed as a Swift Package and supports both macOS (Metal backend) and iOS (Metal + CoreML backends).
-
-#### C# (P/Invoke)
-
-```csharp
-using Kompile.Dsp;
-
-using var runtime = new DspRuntime(Mode.Auto);
-using var bundle  = runtime.LoadBundle("model.sdx");
-using var ctx     = runtime.CreateContext(bundle);
-
-float[] inputData = new float[768];
-ctx.SetInputPlaceholder("input", inputData, new long[] { 1, 768 });
-
-var report = ctx.Run();
-float[] output = ctx.GetOutput("softmax");
-
-Console.WriteLine($"Latency: {report.AvgLatencyUs:F1} µs");
-Console.WriteLine($"Output length: {output.Length}");
-```
+- **[SDX Runtime: Architecture, C ABI, Mobile & AOT](./sdx-mobile-aot.md)**
+- **[Standalone SDX Runtime & GraalVM Native Image Walkthrough](../../examples/sdx-mobile-and-native-image.md)**
 
 ---
 
