@@ -14,6 +14,11 @@
 * [Beginners Guide](docs/1.0-rewrite/deeplearning4j/beginners.md)
 * [Examples Tour](docs/1.0-rewrite/deeplearning4j/examples-tour.md)
 
+## Migration Guides
+
+* [Namespace Migration (→ org.eclipse.deeplearning4j)](docs/1.0-rewrite/migration/namespace-migration.md)
+* [Migrating from Classic DL4J to SameDiff](docs/1.0-rewrite/migration/dl4j-to-samediff.md)
+
 ## Examples Walkthroughs
 
 * [SameDiff & DSP Execution](docs/1.0-rewrite/examples/samediff-and-dsp.md)

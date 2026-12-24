@@ -7,7 +7,7 @@ description: "Comprehensive documentation for Eclipse Deeplearning4j 1.0.0-rewri
 
 Eclipse Deeplearning4j (1.0.0-rewrite) is an open-source deep learning and scientific computing framework for the JVM. In 1.0.0-rewrite, **SameDiff** — powered by the **Dynamic Shape Plan (DSP)** execution engine and **ND4J** — is the primary API for building, importing, training, and deploying neural networks across CPUs (x86_64/ARM64), NVIDIA CUDA GPUs, cross-vendor Vulkan GPUs (NVIDIA, AMD, Intel, Broadcom V3D, mobile, MoltenVK), Apple Silicon Metal/MLX, Intel Level Zero, AMD ROCm (ZLUDA), Google Cloud TPUs, and Qualcomm Hexagon NPUs.
 
-> **SameDiff vs. Classic DL4J (`MultiLayerNetwork` / `ComputationGraph`):** New projects — especially custom architectures, transformers/LLMs/VLMs, model imports, and DSP-accelerated serving — should start with **[SameDiff](docs/1.0-rewrite/nd4j/samediff/quickstart.md)**. The classic `MultiLayerNetwork` / `ComputationGraph` layer-builder API remains supported as a familiar entry point for simple sequential networks and converts directly to SameDiff (`toSameDiff()`) when you are ready for more complex graphs.
+> **SameDiff vs. Classic DL4J (`MultiLayerNetwork` / `ComputationGraph`):** New projects — especially custom architectures, transformers/LLMs/VLMs, model imports, and DSP-accelerated serving — should start with **[SameDiff](docs/1.0-rewrite/nd4j/samediff/quickstart.md)**. Existing `MultiLayerNetwork` / `ComputationGraph` users can follow the **[Classic DL4J → SameDiff Migration Guide](docs/1.0-rewrite/migration/dl4j-to-samediff.md)** and **[Namespace Migration Guide](docs/1.0-rewrite/migration/namespace-migration.md)** (including the upcoming post-alpha full-project renamespacing to `org.eclipse.deeplearning4j`).
 
 ## Getting Started
 
@@ -50,8 +50,10 @@ Before diving into specific libraries, review the foundational concepts:
 | Task | Page |
 |------|------|
 | Build & train your first model (SameDiff) | [SameDiff Quickstart](docs/1.0-rewrite/nd4j/samediff/quickstart.md) |
+| Migrate namespaces (`org.nd4j`/`org.datavec` → `org.eclipse.deeplearning4j`) | [Namespace Migration Guide](docs/1.0-rewrite/migration/namespace-migration.md) |
+| Migrate classic `MultiLayerNetwork` / `ComputationGraph` to SameDiff | [DL4J → SameDiff Migration Guide](docs/1.0-rewrite/migration/dl4j-to-samediff.md) |
 | Configure Maven/Gradle dependencies | [Maven Setup](docs/1.0-rewrite/config/maven.md) |
-| Choose a GPU / CPU / NPU backend | [Hardware Backends](docs/1.0-rewrite/nd4j/backends/hardware-backends.md) · [GPU and CPU Setup](docs/1.0-rewrite/config/gpu-cpu.md) |
+| Choose a backend & classifier (`-compile` vs. base) | [Backend Classifiers](docs/1.0-rewrite/nd4j/backends/classifiers.md) · [Hardware Backends](docs/1.0-rewrite/nd4j/backends/hardware-backends.md) |
 | Understand DSP compilation, caching & replay | [DSP Framework Overview](docs/1.0-rewrite/nd4j/samediff/dsp-framework.md) |
 | Run LLMs, VLMs, TTS/STT, or Diffusion | [LLM & VLM Stack](docs/1.0-rewrite/deeplearning4j/llm/overview.md) · [Audio & Diffusion](docs/1.0-rewrite/deeplearning4j/llm/audio-and-diffusion.md) |
 | Import GGUF, SafeTensors, TorchScript, ONNX, or TF | [Model Import Overview](docs/1.0-rewrite/model-import/overview.md) |

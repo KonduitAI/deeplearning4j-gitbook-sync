@@ -13,7 +13,7 @@ description: "The ComputationGraph API — multi-input, multi-output, skip conne
 - Branching and merging of activation streams
 - Siamese, multi-task, and encoder-decoder architectures
 
-> **Moving to SameDiff:** In 1.0.0-rewrite, **[SameDiff](../../nd4j/samediff/quickstart.md)** is the primary API for complex and custom neural network architectures, model import, and DSP-compiled execution. `ComputationGraph` remains supported for existing DL4J applications, and you can convert any initialized `ComputationGraph` directly into SameDiff with `SameDiff sd = graph.toSameDiff();`.
+> **Moving to SameDiff:** In 1.0.0-rewrite, **[SameDiff](../../nd4j/samediff/quickstart.md)** is the primary API for complex and custom neural network architectures, model import, and DSP-compiled execution. See the **[Classic DL4J → SameDiff Migration Guide](../../migration/dl4j-to-samediff.md)** for side-by-side rewrites and direct conversion via `SameDiff sd = graph.toSameDiff();`.
 
 ---
 

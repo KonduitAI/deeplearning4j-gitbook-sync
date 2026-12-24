@@ -7,7 +7,7 @@ description: "The MultiLayerNetwork API — building, configuring, training, eva
 
 `MultiLayerNetwork` is the classic sequential (stack-of-layers) neural network API in Eclipse Deeplearning4j. It remains supported for existing projects and as an approachable starting point for simple feedforward, CNN, and RNN architectures.
 
-> **Moving to SameDiff:** In 1.0.0-rewrite, **[SameDiff](../../nd4j/samediff/quickstart.md)** is the primary API for new models, custom architectures, model import, and DSP-compiled execution. Once you outgrow simple sequential stacks, we encourage moving to SameDiff — you can convert any initialized `MultiLayerNetwork` directly via `MultiLayerNetworkSameDiffConverter.toSameDiff(model)`.
+> **Moving to SameDiff:** In 1.0.0-rewrite, **[SameDiff](../../nd4j/samediff/quickstart.md)** is the primary API for new models, custom architectures, model import, and DSP-compiled execution. See the **[Classic DL4J → SameDiff Migration Guide](../../migration/dl4j-to-samediff.md)** for side-by-side rewrites and weight-preserving conversion via `MultiLayerNetworkSameDiffConverter.toSameDiff(model)`.
 
 Use `MultiLayerNetwork` when:
 - Your network has a single input and a single output.
