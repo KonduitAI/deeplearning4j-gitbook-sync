@@ -20,16 +20,18 @@ The central abstraction is `org.nd4j.linalg.factory.Nd4jBackend`. Every backend 
 
 The hardware backends in `1.0.0-rewrite` (all under `<groupId>org.eclipse.deeplearning4j</groupId>`) include:
 
-| Backend | Artifact | Hardware |
-|---|---|---|
-| `nd4j-native` | `org.eclipse.deeplearning4j:nd4j-native-platform` | CPU (`x86_64`, `arm64`: Linux, Windows, macOS Apple Silicon, Android) |
-| `nd4j-cuda` | `org.eclipse.deeplearning4j:nd4j-cuda-12.9-platform` *(also `12.6`, `13.1`)* | NVIDIA GPUs (`x86_64`, plus `linux-arm64` on CUDA 13.1) |
-| `nd4j-vulkan` *(meta-backend)* | `org.eclipse.deeplearning4j:nd4j-vulkan-platform` | Cross-vendor Vulkan GPUs (NVIDIA, AMD, Intel, Broadcom V3D Pi, Android Adreno/Mali/Tensor, Apple MoltenVK) |
-| `nd4j-zluda` | `org.eclipse.deeplearning4j:nd4j-zluda-12.9-platform` | AMD ROCm GPUs via ZLUDA (`rocm-7.2.4` default, `6.2.4`, `10.0.0`) |
-| `nd4j-metal` | `org.eclipse.deeplearning4j:nd4j-metal` | Apple Silicon Metal / MLX GPUs |
-| `nd4j-tpu` / `nd4j-hexagon` | `org.eclipse.deeplearning4j:nd4j-tpu` / `nd4j-hexagon` | Google Cloud TPU (PJRT) / Qualcomm Hexagon NPU |
+| Backend | Artifact | Hardware | Dedicated Guide |
+|---|---|---|---|
+| `nd4j-native` | `org.eclipse.deeplearning4j:nd4j-native-platform` | CPU (`x86_64`, `arm64`: Linux, AlmaLinux 8 `-compat`, Windows, macOS Apple Silicon, Android) | [CPU (`nd4j-native`)](./cpu.md) |
+| `nd4j-cuda` | `org.eclipse.deeplearning4j:nd4j-cuda-12.9-platform` *(also `12.6`, `13.1`)* | NVIDIA GPUs (`linux-x86_64`, `windows-x86_64`, plus `linux-arm64` on CUDA 13.1) | [CUDA (`nd4j-cuda`)](./cuda.md) |
+| `nd4j-vulkan` *(meta-backend)* | `org.eclipse.deeplearning4j:nd4j-vulkan-platform` | Cross-vendor Vulkan 1.1+ GPUs (NVIDIA, AMD, Intel, Broadcom V3D Pi, Android Adreno/Mali/Tensor, Apple MoltenVK) | [Vulkan (`nd4j-vulkan`)](./vulkan.md) |
+| `nd4j-zluda` | `org.eclipse.deeplearning4j:nd4j-zluda-12.9-platform` | AMD ROCm GPUs via ZLUDA (`rocm-7.2.4` default, `6.2.4`, `10.0.0`) | [ZLUDA / ROCm (`nd4j-zluda`)](./zluda.md) |
+| `nd4j-metal` / `nd4j-native -mps` | `org.eclipse.deeplearning4j:nd4j-native` (`macosx-arm64-mps*`) / `nd4j-metal` | Apple Silicon Metal / MPS / MLX GPUs | [Apple Metal & MPS/MLX](./metal.md) |
+| `nd4j-levelzero` | `org.eclipse.deeplearning4j:nd4j-levelzero-platform` *(source build)* | Intel Arc / Xe / Data Center Max GPUs via oneAPI Level Zero | [Intel Level Zero (`nd4j-levelzero`)](./levelzero.md) |
+| `nd4j-tpu` | `org.eclipse.deeplearning4j:nd4j-tpu` | Google Cloud TPU (StableHLO / PJRT) | [Google Cloud TPU (`nd4j-tpu`)](./tpu.md) |
+| `nd4j-hexagon` | `org.eclipse.deeplearning4j:nd4j-hexagon` | Qualcomm Hexagon NPU (`hexagon-mlir` / QNN) | [Qualcomm Hexagon (`nd4j-hexagon`)](./hexagon.md) |
 
-See [Hardware Backends (1.0.0-rewrite)](./hardware-backends.md) for the full silicon-to-backend alignment matrix and published platform lanes.
+See [Backend Classifiers & `-compile` Variants](./classifiers.md) for the complete classifier reference and [Hardware Backends](./hardware-backends.md) for the silicon-to-backend alignment matrix.
 
 Every backend delegates to **libnd4j**, a C++ compute engine with `KernelSpec` lowering and DSP compiled execution. The Java layer is a thin JNI wrapper; nearly all arithmetic runs inside native code.
 
@@ -169,29 +171,33 @@ When you know the exact target platform and want a smaller JAR, add only the nat
 </dependency>
 ```
 
-Available classifiers for `nd4j-native`:
+Available base platform classifiers for `nd4j-native` in `1.0.0-rewrite` (in addition to ISA, helper, and `-compile` extensions):
 
 | Classifier | Platform |
 |---|---|
-| `linux-x86_64` | Linux 64-bit x86 |
-| `linux-x86_64-avx2` | Linux 64-bit x86 with AVX2 |
-| `linux-x86_64-avx512` | Linux 64-bit x86 with AVX-512 |
-| `linux-arm64` | Linux ARM64 (AArch64) |
-| `linux-ppc64le` | Linux PowerPC 64-bit little-endian |
-| `windows-x86_64` | Windows 64-bit x86 |
-| `macosx-x86_64` | macOS 64-bit x86 |
-| `macosx-arm64` | macOS Apple Silicon (M1/M2) |
+| `linux-x86_64` | Linux 64-bit x86 (also `-avx2`, `-avx512`, `-onednn*`, `-compile*`, `-compat`) |
+| `linux-arm64` | Linux ARM64 / AArch64 (also `-armcompute`, `-onednn`, `-compile`) |
+| `windows-x86_64` | Windows 64-bit x86 (also `-avx2`, `-avx512`, `-onednn*`, `-compile`) |
+| `macosx-arm64` | macOS Apple Silicon (also `-mps`, `-compile`, `-mps-compile`) |
+| `android-arm64` | Android ARM64 API 21+ (also `-armcompute`, `-nnapi`, `-compile`, `-compile-nnapi`) |
+| `android-x86_64` | Android x86_64 API 23+ (also `-onednn`, `-compile`) |
 
-The `-platform` artifact simply depends on all of the classifiers above simultaneously.
+The `nd4j-native-platform` artifact bundles all six base platform classifiers above simultaneously.
 
-### `-compile` extension classifier (1.0.0-rewrite)
+### `-compile` vs. Base Classifiers (`1.0.0-rewrite`)
 
-In the 1.0.0-rewrite release, each platform classifier also has a `-compile` variant (e.g., `linux-x86_64-compile`) that bundles the DSP JIT compilation stack: Triton (MLIR-based GPU JIT), NVRTC (CUDA runtime compiler), PTX (string-template GPU kernels), and MLIR CPU JIT. The base classifier runs standard ops and CUDA graph capture/replay but does not include JIT kernel fusion.
+Backends that support optional DSP JIT compilation publish both a **base** classifier (no `-compile` suffix) and a **`-compile`** classifier (for example, `linux-x86_64` vs. `linux-x86_64-compile`):
 
-The trade-off is binary size and deployment complexity vs. performance: the base classifier is smaller and has fewer native dependencies, while `-compile` enables the full DSP optimization pipeline for maximum throughput — particularly impactful for transformer and LLM inference.
+- **Base (no `-compile`):** Smaller native binary containing precompiled op kernels, BLAS/vendor math libraries, and DSP graph planning/replay (`CUDA_GRAPHS` on CUDA, OpenBLAS/oneDNN/Accelerate/NNAPI on CPU, runtime SPIR-V on Windows/Android Vulkan) without bundling an embedded JIT compiler stack.
+- **`-compile`:** Adds the backend-appropriate DSP JIT compiler stack (MLIR + Triton CPU on Linux/macOS/Android CPU; Triton GPU + NVRTC/PTX on Linux CUDA; dedicated MLIR-to-SPIR-V compiler on Linux Vulkan; Triton + MLIR on Linux ZLUDA; native MSVC compile variant on Windows CPU/CUDA).
 
 ```xml
-<!-- Base: standard ops, no JIT fusion -->
+<!-- Base: standard precompiled ops & DSP replay, no JIT compiler stack -->
+<dependency>
+    <groupId>org.eclipse.deeplearning4j</groupId>
+    <artifactId>nd4j-native</artifactId>
+    <version>1.0.0-rewrite</version>
+</dependency>
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>nd4j-native</artifactId>
@@ -199,7 +205,7 @@ The trade-off is binary size and deployment complexity vs. performance: the base
     <classifier>linux-x86_64</classifier>
 </dependency>
 
-<!-- Compile: full DSP JIT stack (Triton + MLIR) -->
+<!-- Compile: adds MLIR + Triton CPU JIT fusion -->
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>nd4j-native</artifactId>
@@ -208,13 +214,13 @@ The trade-off is binary size and deployment complexity vs. performance: the base
 </dependency>
 ```
 
-When using the `-platform` artifact, select the `-compile` variant via:
+When loading any non-base classifier (such as `-compile`, `-cudnn`, `-avx2`, or `-onednn`), pass the matching extension to the JVM:
 
-```
--Djavacpp.platform.extension=-compile
+```bash
+java -Djavacpp.platform.extension=-compile -jar myapp.jar
 ```
 
-See [Hardware Backends](./hardware-backends#2-classifier-variants-base-vs-compile) for the full trade-off analysis and decision guide.
+See [Backend Classifiers & `-compile` Variants](./classifiers.md) for the complete cross-backend matrix (including `nd4j-sdx` disambiguation and why `nd4j-tpu` and `nd4j-hexagon` do not need a separate `-compile` classifier).
 
 
 ## Classpath Resolution at Startup

@@ -28,7 +28,7 @@ The simplest setup uses the `-platform` artifact, which bundles natives for all 
 </dependencies>
 ```
 
-This is appropriate for most projects. Maven resolves the native JARs for Linux x86_64, Windows x86_64, macOS x86_64, macOS ARM64, Linux ARM64, and Linux ppc64le simultaneously. At runtime JavaCPP extracts only the library matching the current OS and CPU.
+This is appropriate for most projects. Maven resolves the base native JARs for `linux-x86_64`, `linux-arm64`, `windows-x86_64`, `macosx-arm64`, `android-arm64`, and `android-x86_64` (plus OpenBLAS/MKL presets) simultaneously. At runtime JavaCPP extracts only the library matching the current OS and CPU.
 
 ### Minimal: current-platform only
 
@@ -77,47 +77,61 @@ The `1.0.0-rewrite` release does not ship a separate BOM artifact. Define a sing
 ```
 
 
-## Platform Classifiers
+## Published Platform Classifiers (`1.0.0-rewrite`)
 
-Available native classifiers for `nd4j-native` in M2.1:
+Every `nd4j-native` native classifier follows `<os>-<arch>[<extension>]`. See [Backend Classifiers & `-compile` Variants](./classifiers.md) for the cross-backend classifier overview.
 
-| Classifier | OS | Architecture | Notes |
+### Base, SIMD ISA, and Helper Classifiers (No `-compile`)
+
+| Platform | Classifiers | Runtime `-Djavacpp.platform.extension` | Notes |
 |---|---|---|---|
-| `linux-x86_64` | Linux | x86-64 | Baseline SSE4.1 |
-| `linux-x86_64-avx2` | Linux | x86-64 | AVX2 SIMD (Haswell+) |
-| `linux-x86_64-avx512` | Linux | x86-64 | AVX-512 (Skylake-X+, Ice Lake+) |
-| `linux-arm64` | Linux | AArch64 | AWS Graviton, Raspberry Pi 64-bit |
-| `linux-ppc64le` | Linux | POWER8/9 | IBM Power Systems |
-| `windows-x86_64` | Windows | x86-64 | Baseline SSE4.1 |
-| `windows-x86_64-avx2` | Windows | x86-64 | AVX2 SIMD |
-| `macosx-x86_64` | macOS | x86-64 | Intel Mac |
-| `macosx-arm64` | macOS | AArch64 | Apple Silicon (M1/M2/M3) |
+| **Linux x86_64** | `linux-x86_64`, `linux-x86_64-avx2`, `linux-x86_64-avx512` | *(none)*, `-avx2`, `-avx512` | Ubuntu 22.04 glibc baseline; SSE4.1 / AVX2 / AVX-512 |
+| **Linux x86_64 + oneDNN** | `linux-x86_64-onednn`, `linux-x86_64-onednn-avx2`, `linux-x86_64-onednn-avx512` | `-onednn`, `-onednn-avx2`, `-onednn-avx512` | Adds Intel oneDNN primitive & graph delegation |
+| **Linux x86_64 Compat** | `linux-x86_64-compat` | `-compat` | Built on AlmaLinux 8 for older Enterprise Linux glibc environments |
+| **Linux ARM64** | `linux-arm64`, `linux-arm64-armcompute`, `linux-arm64-onednn` | *(none)*, `-armcompute`, `-onednn` | AWS Graviton, Raspberry Pi 64-bit, ARM servers |
+| **Windows x86_64** | `windows-x86_64`, `windows-x86_64-avx2`, `windows-x86_64-avx512` | *(none)*, `-avx2`, `-avx512` | Baseline SSE4.1 / AVX2 / AVX-512 |
+| **Windows x86_64 + oneDNN** | `windows-x86_64-onednn`, `windows-x86_64-onednn-avx2`, `windows-x86_64-onednn-avx512` | `-onednn`, `-onednn-avx2`, `-onednn-avx512` | Adds Intel oneDNN on Windows |
+| **macOS ARM64** | `macosx-arm64`, `macosx-arm64-mps` | *(none)*, `-mps` | Apple Silicon (`-mps` adds Accelerate + MPS/MLX GPU; see [Apple Metal & MPS/MLX](./metal.md)) |
+| **Android ARM64 (API 21+)** | `android-arm64`, `android-arm64-armcompute`, `android-arm64-nnapi` | *(none)*, `-armcompute`, `-nnapi` | NDK r27d; ArmCompute / NNAPI acceleration |
+| **Android x86_64 (API 23+)** | `android-x86_64`, `android-x86_64-onednn` | *(none)*, `-onednn` | Android x86_64 emulators / ChromeOS / x86 tablets |
 
-### `-compile` classifiers (1.0.0-rewrite)
+### `-compile` vs. Base (None) on CPU
 
-The 1.0.0-rewrite release adds `-compile` variants for each platform. These bundle the DSP JIT compilation stack (Triton, MLIR) into the native binary, enabling kernel fusion and JIT-compiled execution. The base classifiers above run standard ops and CUDA graph capture/replay but do not include JIT fusion.
-
-| Classifier | OS | Architecture | Includes |
+| Classifier | Platform | Runtime `-Djavacpp.platform.extension` | What `-compile` Adds Over Base |
 |---|---|---|---|
-| `linux-x86_64-compile` | Linux | x86-64 | Triton + MLIR + oneDNN |
-| `linux-arm64-compile` | Linux | AArch64 | MLIR |
-| `macosx-arm64-compile` | macOS | AArch64 | MLIR + MLX |
-| `android-arm64-compile` | Android | AArch64 | MLIR |
-| `android-arm64-compile-nnapi` | Android | AArch64 | MLIR + NNAPI |
+| `linux-x86_64-compile`, `linux-x86_64-compile-avx2`, `linux-x86_64-compile-avx512` | Linux x86_64 | `-compile`, `-compile-avx2`, `-compile-avx512` | Bundles managed **LLVM/MLIR + Triton CPU** JIT compiler (auto-enables `oneDNN` + `mlir` helpers) for fused CPU kernel generation |
+| `linux-arm64-compile` | Linux ARM64 | `-compile` | Bundles managed **LLVM/MLIR + Triton CPU** JIT compiler for AArch64 |
+| `windows-x86_64-compile` | Windows x86_64 | `-compile` | Native MSVC compile variant (`windowsNativeCompile`; does not bundle Linux managed LLVM/MLIR) |
+| `macosx-arm64-compile`, `macosx-arm64-mps-compile` | macOS ARM64 | `-compile`, `-mps-compile` | Bundles **MLIR + Triton** JIT (`-mps-compile` also includes Apple Accelerate + MPS/MLX GPU delegation) |
+| `android-arm64-compile`, `android-arm64-compile-nnapi` | Android ARM64 (API 21+) | `-compile`, `-compile-nnapi` | Bundles **MLIR** (`-compile-nnapi` pairs MLIR with NNAPI, Triton disabled) |
+| `android-x86_64-compile` | Android x86_64 (API 23+) | `-compile` | Bundles **MLIR + Triton CPU** JIT |
 
-**Trade-off:** `-compile` classifiers produce a larger binary with more native dependencies (LLVM/Triton), but enable the full DSP JIT pipeline for maximum performance. The base classifiers are smaller and simpler to deploy. See [Hardware Backends — Classifier Variants](./hardware-backends#2-classifier-variants-base-vs-compile) for the complete trade-off guide.
+**Base vs. `-compile` trade-off on CPU:**
+- **Without `-compile` (base, `-avx2`/`-avx512`, `-onednn*`, `-armcompute`, `-nnapi`, `-mps`, `-compat`):** Smaller JARs and faster startup. DSP still builds a `DynamicShapePlan`, freezes shapes, and dispatches through OpenBLAS/MKL, hand-vectorized SIMD kernels (AVX2/AVX-512/NEON), and whichever helper library (`oneDNN`, `ArmCompute`, `NNAPI`, `MPS/Accelerate`) is selected.
+- **With `-compile`:** Larger binary (bundles LLVM/MLIR/Triton on Linux/macOS/Android), but enables DSP to JIT-compile and fuse chains of elementwise, normalization, activation, and attention ops into native vectorized machine code at runtime.
 
 ```xml
-<!-- CPU with full DSP JIT on Linux x86-64 -->
-<dependency>
+<!-- CPU with full MLIR + Triton CPU JIT on Linux x86_64 (AVX2) -->
+<dependencies>
+  <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>nd4j-native</artifactId>
     <version>${dl4j.version}</version>
-    <classifier>linux-x86_64-compile</classifier>
-</dependency>
+  </dependency>
+  <dependency>
+    <groupId>org.eclipse.deeplearning4j</groupId>
+    <artifactId>nd4j-native</artifactId>
+    <version>${dl4j.version}</version>
+    <classifier>linux-x86_64-compile-avx2</classifier>
+  </dependency>
+</dependencies>
 ```
 
-When using `-platform`, Maven pulls all of these classifiers. When specifying one manually, pick the classifier that matches your deployment target.
+Launch with the matching extension property:
+
+```bash
+java -Djavacpp.platform.extension=-compile-avx2 -jar myapp.jar
+```
 
 
 ## AVX2 and AVX-512 Optimizations

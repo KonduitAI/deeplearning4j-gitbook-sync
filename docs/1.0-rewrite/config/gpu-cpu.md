@@ -80,18 +80,18 @@ implementation "org.eclipse.deeplearning4j:nd4j-cuda-12.9-platform:1.0.0-rewrite
 
 ## Switching Between Hardware Backends (CPU, CUDA, Vulkan, Metal, Level Zero, ZLUDA, TPU, Hexagon)
 
-The cleanest approach is to use a Maven property (or Gradle variable) to select the backend. For the full three-layer silicon-to-backend alignment matrix and DSP execution modes, see [Hardware Backends](../nd4j/backends/hardware-backends.md).
+The cleanest approach is to use a Maven property (or Gradle variable) to select the backend. See [Backend Classifiers & `-compile` Variants](../nd4j/backends/classifiers.md) for the full classifier matrix and `-compile` vs. base breakdown, and [Hardware Backends](../nd4j/backends/hardware-backends.md) for silicon-to-backend alignment.
 
-| Artifact ID (`-Dnd4j.backend=...`) | Hardware Target | Published OS / Arch Lanes |
-|---|---|---|
-| `nd4j-native` / `nd4j-native-platform` | CPU (x86_64 / ARM64 — OpenBLAS, oneDNN, ArmCompute, OpenVINO, Triton CPU, Accelerate/MLX) | `linux-x86_64` (+ AlmaLinux 8 `-compat`), `linux-arm64`, `windows-x86_64`, `macos-arm64`, `android-arm64` (API 21+), `android-x86_64` (API 23+) |
-| `nd4j-cuda-12.9-platform` (also `12.6`, `13.1`) | NVIDIA CUDA GPUs (cuBLAS, cuDNN 9.10, CUDA Graphs, Triton/NVRTC/PTX) | `linux-x86_64`, `windows-x86_64` (`12.6`/`12.9`/`13.1`); `linux-arm64` (`13.1` Grace Hopper / Jetson) |
-| `nd4j-vulkan-platform` *(cross-vendor meta-backend)* | **Any Vulkan 1.1+ GPU**: NVIDIA (no CUDA toolkit), AMD (RADV/AMDVLK), Intel (ANV), **Broadcom VideoCore V3D 4.2+** (Raspberry Pi 4B/5), Qualcomm Adreno / ARM Mali / Samsung Xclipse / Google Tensor, Apple MoltenVK | `linux-x86_64`, `linux-arm64`, `windows-x86_64`, `android-arm64` (API 24+); plus `linux-x86_64` & `linux-arm64` `-mlir-compile` |
-| `nd4j-metal` | Apple Silicon Metal GPUs (Metal ICB + MLX) | `macosx-arm64` (Metal lane / `-Pmetal`) |
-| `nd4j-levelzero-platform` *(source-build / experimental)* | Intel Arc / Xe GPUs via oneAPI Level Zero (use `nd4j-vulkan-platform` for prebuilt Intel GPU jars) | Build from source (`linux-x86_64`, `windows-x86_64`) |
-| `nd4j-zluda-12.9-platform` | AMD ROCm GPUs via ZLUDA (`rocm-7.2.4` default, `rocm-6.2.4`, `rocm-10.0.0`; MIOpen/Triton) | `linux-x86_64`, `windows-x86_64` |
-| `nd4j-tpu` | Google Cloud TPU (PJRT / StableHLO) | `linux-x86_64` |
-| `nd4j-hexagon` | Qualcomm Hexagon NPU (HVX / QNN) | `linux-x86_64` toolchain / `android-arm64` runtime |
+| Artifact ID (`-Dnd4j.backend=...`) | Hardware Target | Published OS / Arch Lanes | Guide |
+|---|---|---|---|
+| `nd4j-native` / `nd4j-native-platform` | CPU (x86_64 / ARM64 — OpenBLAS, oneDNN, ArmCompute, OpenVINO, Triton CPU, Accelerate/MPS/MLX) | `linux-x86_64` (+ AlmaLinux 8 `-compat`), `linux-arm64`, `windows-x86_64`, `macosx-arm64`, `android-arm64` (API 21+), `android-x86_64` (API 23+) | [CPU](../nd4j/backends/cpu.md) |
+| `nd4j-cuda-12.9-platform` (also `12.6`, `13.1`) | NVIDIA CUDA GPUs (cuBLAS, cuDNN 9.10, CUDA Graphs, Triton/NVRTC/PTX) | `linux-x86_64`, `windows-x86_64` (`12.6`/`12.9`/`13.1`); `linux-arm64` (`13.1` SBSA) — each with base, `-cudnn`, `-compile` | [CUDA](../nd4j/backends/cuda.md) |
+| `nd4j-vulkan-platform` *(cross-vendor meta-backend)* | **Any Vulkan 1.1+ GPU**: NVIDIA (no CUDA toolkit), AMD (RADV/AMDVLK), Intel (ANV), **Broadcom VideoCore V3D 4.2+** (Raspberry Pi 4B/5), Qualcomm Adreno / ARM Mali / Samsung Xclipse / Google Tensor, Apple MoltenVK | `linux-x86_64`, `linux-arm64`, `windows-x86_64`, `android-arm64` (API 24+); plus `linux-x86_64-compile` & `linux-arm64-compile` | [Vulkan](../nd4j/backends/vulkan.md) |
+| `nd4j-zluda-12.9-platform` | AMD ROCm GPUs via ZLUDA (`rocm-7.2.4` default, `rocm-6.2.4`, `rocm-10.0.0`; MIOpen/Triton) | `linux-x86_64` (base & `-compile`), `windows-x86_64` (base) | [ZLUDA / ROCm](../nd4j/backends/zluda.md) |
+| `nd4j-native` (`macosx-arm64-mps*`) / `nd4j-metal` | Apple Silicon Metal / MPS / MLX GPUs | `macosx-arm64-mps`, `macosx-arm64-mps-compile` (published); `nd4j-metal` (source build) | [Apple Metal & MPS/MLX](../nd4j/backends/metal.md) |
+| `nd4j-levelzero-platform` *(source-build / experimental)* | Intel Arc / Xe GPUs via oneAPI Level Zero (use `nd4j-vulkan-platform` for prebuilt Intel GPU JARs) | Source build (`linux-x86_64`, `windows-x86_64`) | [Intel Level Zero](../nd4j/backends/levelzero.md) |
+| `nd4j-tpu` | Google Cloud TPU (StableHLO / PJRT) | `linux-x86_64` | [Google Cloud TPU](../nd4j/backends/tpu.md) |
+| `nd4j-hexagon` | Qualcomm Hexagon NPU (`hexagon-mlir` / QNN) | `linux-x86_64` toolchain / `android-arm64` SDX runtime | [Qualcomm Hexagon](../nd4j/backends/hexagon.md) |
 
 > **Vulkan as a Cross-Vendor Meta-Backend:** Unlike vendor-specific GPU backends (`nd4j-cuda-*`, `nd4j-zluda-12.9-platform`, `nd4j-metal`, `nd4j-levelzero-platform`), `nd4j-vulkan-platform` targets the host Vulkan loader and runs portable SPIR-V compute shaders on NVIDIA, AMD, Intel, Broadcom VideoCore V3D (Raspberry Pi 4B/5), Android GPUs (Adreno/Mali/Tensor), and Apple MoltenVK from a single backend artifact. See [Vulkan as a Cross-Vendor GPU Meta-Backend](../nd4j/backends/hardware-backends.md#vulkan-as-a-cross-vendor-gpu-meta-backend) for vendor-backend vs. Vulkan guidance.
 

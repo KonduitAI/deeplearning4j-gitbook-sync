@@ -219,10 +219,15 @@ Using a property makes this easy to switch at build time:
 
 DL4J's native libraries are distributed using [JavaCPP](https://github.com/bytedeco/javacpp) platform JARs. The `-platform` artifact is a multi-platform convenience wrapper that pulls in native binaries for all supported platforms.
 
-If you are building and deploying on a single OS, you can use the non-platform artifact with an explicit classifier to reduce JAR size:
+If you are building and deploying on a single OS (or choosing a non-base variant like `-compile`, `-cudnn`, `-onednn`, or `-avx2`), include both the unclassified Java JAR and the explicit native `<classifier>` to reduce JAR size:
 
 ```xml
-<!-- Linux x86_64 only -->
+<!-- Java bindings + Linux x86_64 natives only -->
+<dependency>
+    <groupId>org.eclipse.deeplearning4j</groupId>
+    <artifactId>nd4j-native</artifactId>
+    <version>${dl4j.version}</version>
+</dependency>
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>nd4j-native</artifactId>
@@ -231,26 +236,34 @@ If you are building and deploying on a single OS, you can use the non-platform a
 </dependency>
 ```
 
-Available classifiers:
+Base platform classifiers (`1.0.0-rewrite`):
 
 | Classifier | Platform |
 |---|---|
-| `linux-x86_64` | Linux 64-bit (Intel/AMD) |
-| `linux-arm64` | Linux ARM 64-bit (e.g., Graviton) |
-| `macosx-x86_64` | macOS Intel |
-| `macosx-arm64` | macOS Apple Silicon (M1/M2/M3) |
-| `windows-x86_64` | Windows 64-bit |
+| `linux-x86_64` | Linux 64-bit x86 (also `-compat` for AlmaLinux 8, `-avx2`, `-avx512`, `-onednn*`, `-compile*`) |
+| `linux-arm64` | Linux ARM 64-bit (e.g., AWS Graviton, Raspberry Pi 64-bit; also `-armcompute`, `-onednn`, `-compile`) |
+| `macosx-arm64` | macOS Apple Silicon (M1/M2/M3/M4; also `-mps`, `-compile`, `-mps-compile`) |
+| `windows-x86_64` | Windows 64-bit x86 (also `-avx2`, `-avx512`, `-onednn*`, `-compile`) |
+| `android-arm64` | Android ARM64 API 21+ (also `-armcompute`, `-nnapi`, `-compile`, `-compile-nnapi`) |
+| `android-x86_64` | Android x86_64 API 23+ (also `-onednn`, `-compile`) |
 
-When using classifiers for CUDA backends, you also need the CUDA-specific classifier:
+For CUDA backends, the CUDA version is in the artifact ID (`nd4j-cuda-12.6`, `nd4j-cuda-12.9`, `nd4j-cuda-13.1`), while the classifier is `<os>-<arch>`, `<os>-<arch>-cudnn`, or `<os>-<arch>-compile`:
 
 ```xml
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>nd4j-cuda-12.9</artifactId>
     <version>${dl4j.version}</version>
-    <classifier>linux-x86_64</classifier>
+</dependency>
+<dependency>
+    <groupId>org.eclipse.deeplearning4j</groupId>
+    <artifactId>nd4j-cuda-12.9</artifactId>
+    <version>${dl4j.version}</version>
+    <classifier>linux-x86_64-compile</classifier>
 </dependency>
 ```
+
+Whenever you use a non-base extension (such as `-compile`, `-cudnn`, `-onednn`, `-avx2`, or `-zluda-rocm-7.2.4`), pass the matching `-Djavacpp.platform.extension=<suffix>` flag to the JVM. For the complete classifier matrix and `-compile` vs. base comparison across every backend, see [Backend Classifiers & `-compile` Variants](../nd4j/backends/classifiers.md).
 
 **Note:** Snapshot builds can have transient issues with `-platform` artifacts when cross-platform builds are not yet synchronized. In that case, using single-platform classifiers is more reliable. See the [Snapshots](./snapshots) page for more details.
 

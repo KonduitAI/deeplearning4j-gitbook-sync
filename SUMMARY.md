@@ -113,8 +113,15 @@
 * [Random Number Generation](docs/1.0-rewrite/nd4j/random.md)
 * [New Operations Reference](docs/1.0-rewrite/nd4j/new-operations.md)
 * [Backends Overview](docs/1.0-rewrite/nd4j/backends/overview.md)
+  * [Backend Classifiers & -compile Variants](docs/1.0-rewrite/nd4j/backends/classifiers.md)
   * [CPU (nd4j-native)](docs/1.0-rewrite/nd4j/backends/cpu.md)
   * [CUDA (nd4j-cuda)](docs/1.0-rewrite/nd4j/backends/cuda.md)
+  * [Vulkan (nd4j-vulkan)](docs/1.0-rewrite/nd4j/backends/vulkan.md)
+  * [ZLUDA / AMD ROCm (nd4j-zluda)](docs/1.0-rewrite/nd4j/backends/zluda.md)
+  * [Apple Metal & MPS/MLX (nd4j-metal)](docs/1.0-rewrite/nd4j/backends/metal.md)
+  * [Intel Level Zero (nd4j-levelzero)](docs/1.0-rewrite/nd4j/backends/levelzero.md)
+  * [Google Cloud TPU (nd4j-tpu)](docs/1.0-rewrite/nd4j/backends/tpu.md)
+  * [Qualcomm Hexagon NPU (nd4j-hexagon)](docs/1.0-rewrite/nd4j/backends/hexagon.md)
 
 ## DataVec (Data Pipelines & ETL)
 

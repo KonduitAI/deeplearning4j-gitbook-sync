@@ -51,42 +51,58 @@ The `-platform` suffix bundles native JARs for all supported OS + CUDA combinati
 </dependencies>
 ```
 
-Available classifiers for `nd4j-cuda-12.9`:
+Available classifiers per CUDA artifact (`nd4j-cuda-12.6`, `nd4j-cuda-12.9`, `nd4j-cuda-13.1`):
 
-| Classifier | Platform |
-|---|---|
-| `linux-x86_64` | Linux 64-bit x86 |
-| `windows-x86_64` | Windows 64-bit x86 |
+| Artifact ID | Platform | Base Classifier | cuDNN Classifier | `-compile` Classifier |
+|---|---|---|---|---|
+| `nd4j-cuda-12.6` | Linux x86_64 | `linux-x86_64` | `linux-x86_64-cudnn` | `linux-x86_64-compile` |
+| `nd4j-cuda-12.6` | Windows x86_64 | `windows-x86_64` | `windows-x86_64-cudnn` | `windows-x86_64-compile` |
+| `nd4j-cuda-12.9` *(default)* | Linux x86_64 | `linux-x86_64` | `linux-x86_64-cudnn` | `linux-x86_64-compile` |
+| `nd4j-cuda-12.9` *(default)* | Windows x86_64 | `windows-x86_64` | `windows-x86_64-cudnn` | `windows-x86_64-compile` |
+| `nd4j-cuda-13.1` | Linux x86_64 | `linux-x86_64` | `linux-x86_64-cudnn` | `linux-x86_64-compile` |
+| `nd4j-cuda-13.1` | Linux ARM64 (SBSA / `compute=12.1`) | `linux-arm64` | `linux-arm64-cudnn` | `linux-arm64-compile` |
+| `nd4j-cuda-13.1` | Windows x86_64 | `windows-x86_64` | `windows-x86_64-cudnn` | `windows-x86_64-compile` |
 
 macOS is not supported by the CUDA backend (NVIDIA does not ship CUDA for macOS).
 
-### `-compile` classifier (1.0.0-rewrite)
+> **Classifier naming note:** On `nd4j-cuda-<ver>`, the CUDA version is already in the **artifact ID**, so the `<classifier>` is `linux-x86_64`, `linux-x86_64-cudnn`, or `linux-x86_64-compile` — **never** `linux-x86_64-cuda-12.9-compile`. Only the backend-neutral [`nd4j-sdx`](./classifiers.md#4-backend-classifiers-vs-nd4j-sdx-classifiers) artifact inserts `-cuda-<ver>` into its classifier (`linux-x86_64-cuda-12.9-compile`) to avoid colliding with CPU/Vulkan SDX JARs.
 
-The 1.0.0-rewrite release adds a `-compile` variant for the CUDA backend that bundles the Triton MLIR GPU JIT compiler, NVRTC runtime compiler, and PTX string-template backend. This enables DSP kernel fusion — where consecutive element-wise ops are compiled into a single GPU kernel at runtime — on top of CUDA graph capture/replay.
+### `-compile` vs. Base / `-cudnn` (No `-compile`) on CUDA
 
-| Classifier | Description |
-|---|---|
-| `linux-x86_64-cuda-12.9-compile` | CUDA 12.9 with Triton + NVRTC + PTX JIT |
+| Aspect | Base (`linux-x86_64`, `windows-x86_64`, `linux-arm64`) | `-cudnn` (`<os>-<arch>-cudnn`) | `-compile` (`<os>-<arch>-compile`) |
+|---|---|---|---|
+| **Precompiled CUDA kernels & cuBLAS/cuBLASLt** | Included | Included | Included |
+| **cuDNN 9.x helper (`-Dlibnd4j.helper=cudnn`)** | Not enabled by default | **Enabled** (conv, pooling, norm, attention, RNN) | Not enabled by default |
+| **DSP CUDA Graph capture & replay (`CUDA_GRAPHS`)** | **Included** | **Included** | **Included** |
+| **Triton GPU MLIR JIT + NVRTC / PTX kernel fusion** | Not bundled | Not bundled | **Linux (`x86_64`, `arm64`):** bundles Triton GPU MLIR JIT (`-Dlibnd4j.triton=ON`) + NVRTC/PTX runtime fusion. **Windows (`x86_64`):** native MSVC compile variant (`windowsNativeCompile`). |
+| **JVM `-Djavacpp.platform.extension`** | *(none)* | `-cudnn` | `-compile` |
 
-**Trade-off:** The base CUDA classifier already supports CUDA graph capture/replay (which eliminates per-kernel launch overhead). The `-compile` variant adds JIT kernel fusion on top, reducing global memory traffic between ops. This is most impactful for transformer/LLM inference at low batch sizes. The cost is a larger binary that includes the Triton/LLVM compiler stack.
+**Trade-off:** The base and `-cudnn` CUDA classifiers already support full DSP graph optimization and **CUDA Graph capture/replay** (eliminating per-kernel host launch overhead). The `-compile` classifier adds runtime GPU kernel fusion on top of CUDA Graphs — fusing chains of elementwise, normalization, activation, and attention ops into single kernels to cut global VRAM bandwidth, which is especially impactful for low-batch LLM/VLM decode. The cost is a larger native artifact bundling the Triton/LLVM compiler stack.
 
 ```xml
-<!-- CUDA with full Triton JIT -->
-<dependency>
+<!-- CUDA 12.9 with Triton/NVRTC/PTX JIT on Linux x86_64 -->
+<dependencies>
+  <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>nd4j-cuda-12.9</artifactId>
     <version>${dl4j.version}</version>
-    <classifier>linux-x86_64-cuda-12.9-compile</classifier>
-</dependency>
+  </dependency>
+  <dependency>
+    <groupId>org.eclipse.deeplearning4j</groupId>
+    <artifactId>nd4j-cuda-12.9</artifactId>
+    <version>${dl4j.version}</version>
+    <classifier>linux-x86_64-compile</classifier>
+  </dependency>
+</dependencies>
 ```
 
-When using `-platform`, select the `-compile` variant at runtime:
+Launch the JVM with the matching extension property:
 
-```
--Djavacpp.platform.extension=-compile
+```bash
+java -Djavacpp.platform.extension=-compile -jar myapp.jar
 ```
 
-See [Hardware Backends — Classifier Variants](../backends/hardware-backends#2-classifier-variants-base-vs-compile) for the complete trade-off analysis.
+See [Backend Classifiers & `-compile` Variants](./classifiers.md) for the complete cross-backend reference.
 
 ### Pinning Versions Across Modules
 

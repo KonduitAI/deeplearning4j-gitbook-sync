@@ -14,7 +14,7 @@ The Dynamic Shape Plan (DSP) engine is the compiled graph execution runtime intr
 
 This page is the reference for the 26-pass graph optimizer, Java API, buffer coloring tiers, op timing tracker, configuration tables, and the standalone SDX runtime SDK.
 
-> **Classifier requirement:** DSP's core features — graph compilation, shape freezing, hardware graph/command-buffer capture and replay (`CUDA_GRAPHS`, `VULKAN`, `METAL`, `LEVEL_ZERO`), buffer coloring, and the 26-pass optimizer — work with the **base** backend classifier. On-device JIT kernel fusion (`TRITON`, `NVRTC_JIT`, `PTX_JIT`, Triton CPU, OpenVINO/MLIR) requires the **`-compile` classifier** (or **`-mlir-compile`** on Vulkan). Without it, JIT modes fall back to hardware graph replay or `SLOT_BY_SLOT`. See [Hardware Backends — Classifier Variants](../backends/hardware-backends#2-classifier-variants-base-vs-compile) for details.
+> **Classifier requirement:** DSP's core features — graph compilation, shape freezing, hardware graph/command-buffer capture and replay (`CUDA_GRAPHS`, `VULKAN`, `METAL`, `LEVEL_ZERO`), buffer coloring, and the 26-pass optimizer — work with the **base** backend classifier. On-device JIT kernel fusion (`TRITON`, `NVRTC_JIT`, `PTX_JIT`, Triton CPU, MLIR) requires the **`-compile` classifier** on the respective backend. Without it, JIT modes fall back to hardware graph replay or `SLOT_BY_SLOT`. See [Backend Classifiers & `-compile` Variants](../backends/classifiers.md) for details.
 
 ## Overview
 

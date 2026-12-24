@@ -7,7 +7,7 @@ description: Silicon-to-backend alignment across CPU, CUDA, cross-vendor Vulkan 
 
 Deeplearning4j 1.0.0-rewrite extends ND4J's backend system well beyond the original CPU and CUDA pairing. It spans **x86_64 and ARM64 CPUs** (Linux, AlmaLinux 8 compat, Windows, macOS Apple Silicon, Android), **NVIDIA GPUs** (CUDA 12.6 / 12.9 / 13.1 including `linux-arm64` Grace Hopper/Jetson), **cross-vendor Vulkan GPUs** (a meta-backend running on NVIDIA, AMD, Intel, Broadcom VideoCore V3D on Raspberry Pi 4B/5, Qualcomm Adreno, ARM Mali, and Apple MoltenVK), **Apple Silicon Metal/MLX**, **Intel Level Zero**, **AMD ROCm via ZLUDA**, **Google Cloud TPU (PJRT)**, and **Qualcomm Hexagon NPU (HVX/QNN)**. It also ships a unified multi-backend infrastructure layer for device switching, memory tracking, workspace management, and DSP graph execution.
 
-This page documents how hardware architectures, ND4J backend artifacts/classifiers, and DSP execution modes line up, along with configuration for every backend.
+This page documents how hardware architectures, ND4J backend artifacts/classifiers, and DSP execution modes line up. For the full classifier & `-compile` reference see [Backend Classifiers & `-compile` Variants](./classifiers.md), or jump straight to a backend guide: [CPU](./cpu.md), [CUDA](./cuda.md), [Vulkan](./vulkan.md), [ZLUDA / ROCm](./zluda.md), [Apple Metal & MPS/MLX](./metal.md), [Intel Level Zero](./levelzero.md), [Google Cloud TPU](./tpu.md), or [Qualcomm Hexagon](./hexagon.md).
 
 
 ## 1. Overview, Three-Layer Alignment, and Backend Selection
@@ -19,7 +19,7 @@ ND4J uses the standard Java SPI mechanism to discover backends at startup. Each 
 Running a model on a given machine involves three orthogonal layers:
 
 1. **Silicon / OS / ISA (Hardware & Driver):** The CPU architecture (`x86_64`, `arm64`) and any GPU/NPU/TPU plus its host driver (CUDA driver, Vulkan ICD, ROCm, Metal, Level Zero, PJRT, QNN/NNAPI).
-2. **ND4J Backend Artifact & Classifier (Build/Packaging):** The Maven artifact you put on the classpath (`nd4j-native`, `nd4j-cuda-12.9-platform`, `nd4j-vulkan-platform`, `nd4j-zluda-12.9-platform`, `nd4j-metal`, `nd4j-levelzero-platform`, `nd4j-tpu`, `nd4j-hexagon`) plus its classifier variant (base vs. `-compile`, `-mlir-compile`, `-onednn`, `-armcompute`, `-nnapi`, `-avx2`, `-compat`).
+2. **ND4J Backend Artifact & Classifier (Build/Packaging):** The Maven artifact you put on the classpath (`nd4j-native`, `nd4j-cuda-12.9-platform`, `nd4j-vulkan-platform`, `nd4j-zluda-12.9-platform`, `nd4j-metal`, `nd4j-levelzero-platform`, `nd4j-tpu`, `nd4j-hexagon`) plus its classifier variant (base vs. `-compile`, `-cudnn`, `-onednn`, `-armcompute`, `-nnapi`, `-mps`, `-avx2`, `-avx512`, `-compat`, `-zluda-rocm-<ver>`).
 3. **DSP `GraphExecutionMode` & Platform Helpers (Runtime Execution):** Within a loaded backend, DSP automatically picks the highest-performing lowering/replay tier available (e.g., `TRITON -> NVRTC -> PTX -> CUDA_GRAPHS -> SLOT_BY_SLOT` on CUDA; `VULKAN` SPIR-V/MLIR on Vulkan; `METAL` ICB or `MLX` on Apple Silicon; `LEVEL_ZERO` on Intel; `OPENVINO` / `ONEDNN_GRAPH` / `TRITON_CPU` / `MLIR_CPU` / `NNAPI` / `ARM_COMPUTE` on CPU).
 
 ### Vulkan as a Cross-Vendor GPU Meta-Backend
@@ -37,7 +37,7 @@ Unlike vendor-locked GPU backends (`nd4j-cuda-*` for NVIDIA, `nd4j-metal` for Ap
 
 Vulkan ships in two native build flavors:
 - **Base (`nd4j-vulkan` / `*-vulkan`):** Runtime SPIR-V execution, Vulkan command-buffer batching, subgroup/tiled compute kernels, and precompiled SPIR-V disk/bundle cache (`SdxModelCompiler` / `VulkanSpirvDiskCache`). Published for `linux-x86_64`, `linux-arm64`, `windows-x86_64`, and `android-arm64`.
-- **MLIR Compiler (`-mlir-compile` / `*-vulkan-mlir`):** Adds on-device MLIR-to-SPIR-V fusion and dynamic lowering. Published for `linux-x86_64` and `linux-arm64`.
+- **MLIR Compiler (`linux-x86_64-compile`, `linux-arm64-compile`):** Dedicated MLIR-to-SPIR-V compiler lane (`build-deploy-linux-vulkan-mlir.yml`) for MLIR lowering and AOT SPIR-V bundle generation. Published for `linux-x86_64` and `linux-arm64`.
 
 **Vendor Backend vs. Vulkan — Which Should You Pick?**
 - **NVIDIA with CUDA available:** Prefer `nd4j-cuda-12.9-platform` (or `12.6` / `13.1`) for cuBLAS/cuDNN/CUDA Graphs/Triton peak performance. Use `nd4j-vulkan-platform` when you want one portable GPU binary across mixed-vendor fleets or environments without a CUDA toolkit.
@@ -55,8 +55,8 @@ Vulkan ships in two native build flavors:
 | **Apple Silicon CPU & GPU** (M1–M4) | `nd4j-native` (CPU/Accelerate/MLX) or `nd4j-metal` (Metal GPU) | `macos-arm64` / `macosx-arm64` CPU (`base`, `-compile`); Metal/MPS built via macOS ARM64 Metal lane (`-Pmetal`) | `METAL`, `MLX`, `MLIR_CPU`, `SLOT_BY_SLOT`; Apple Accelerate / MPS |
 | **NVIDIA GPU** (x86_64 & ARM64 Grace Hopper / Jetson) | `nd4j-cuda-12.9-platform` (also `12.6`, `13.1`); or `nd4j-vulkan-platform` | `linux-x86_64` & `windows-x86_64` (CUDA `12.6`, `12.9`, `13.1`; cuDNN 9.10; base & `-compile`); `linux-arm64` (CUDA `13.1`) | `TRITON`, `NVRTC`, `PTX`, `CUDA_GRAPHS`, `SLOT_BY_SLOT`; cuBLAS / cuDNN |
 | **AMD GPU** (Radeon RDNA / Instinct CDNA) | `nd4j-zluda-12.9-platform` (ROCm) or `nd4j-vulkan-platform` (RADV/AMDVLK) | ZLUDA: `linux-x86_64`, `windows-x86_64` (`rocm-7.2.4` default, plus `rocm-6.2.4` and `rocm-10.0.0`; base & `-compile` MIOpen/Triton). Vulkan: `linux-x86_64`, `windows-x86_64` | `TRITON` / `CUDA_GRAPHS` (via ZLUDA) or `VULKAN` (SPIR-V/MLIR) |
-| **Intel GPU** (Arc / Xe / iGPU) | `nd4j-vulkan-platform` (ANV, published) or `nd4j-levelzero-platform` *(source-build / experimental)* | Vulkan: `linux-x86_64`, `windows-x86_64` (base & `-mlir-compile`); Level Zero: build from source (`-Pnative,levelzero`) | `VULKAN` or `LEVEL_ZERO` (mutable command lists) |
-| **Broadcom VideoCore V3D 4.2+** (Raspberry Pi 4B / 5) | `nd4j-vulkan-platform` | `linux-arm64-vulkan` (base) & `linux-arm64-vulkan-mlir` (`-mlir-compile`) | `VULKAN` (single-CB fused eager batching & SPIR-V DSP) |
+| **Intel GPU** (Arc / Xe / iGPU) | `nd4j-vulkan-platform` (ANV, published) or `nd4j-levelzero-platform` *(source-build / experimental)* | Vulkan: `linux-x86_64`, `linux-x86_64-compile`, `windows-x86_64`; Level Zero: build from source (`-Pnative,levelzero`) | `VULKAN` or `LEVEL_ZERO` (mutable command lists) |
+| **Broadcom VideoCore V3D 4.2+** (Raspberry Pi 4B / 5) | `nd4j-vulkan-platform` | `linux-arm64` (base) & `linux-arm64-compile` (MLIR) | `VULKAN` (single-CB fused eager batching & SPIR-V DSP) |
 | **Mobile GPUs** (Adreno / Mali / Xclipse / Tensor) | `nd4j-vulkan-platform` / `nd4j-sdx` AARs | `android-arm64-vulkan` (API 24+); Android SDX AARs (`android-arm64-vulkan`, `android-arm64-tensor-g3`) | `VULKAN` (SPIR-V runtime + offline `.sdz` cache bundles) |
 | **Qualcomm Hexagon NPU** (Snapdragon / Android) | `nd4j-hexagon` | `linux-x86_64` toolchain / `android-arm64` runtime (HVX / QNN) | `HEXAGON` |
 | **Google Cloud TPU** (v4 / v5e / v5p / v6e) | `nd4j-tpu` | `linux-x86_64` (PJRT C API) | `TPU` (StableHLO / XLA) |
@@ -160,16 +160,21 @@ To use the `-compile` classifier:
 ```
 
 ```xml
-<!-- CUDA with Triton JIT -->
+<!-- CUDA 12.9 with Triton/NVRTC/PTX JIT -->
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>nd4j-cuda-12.9</artifactId>
     <version>${dl4j.version}</version>
-    <classifier>linux-x86_64-cuda-12.9-compile</classifier>
+</dependency>
+<dependency>
+    <groupId>org.eclipse.deeplearning4j</groupId>
+    <artifactId>nd4j-cuda-12.9</artifactId>
+    <version>${dl4j.version}</version>
+    <classifier>linux-x86_64-compile</classifier>
 </dependency>
 ```
 
-When using the `-platform` artifact, steer JavaCPP to the `-compile` variant via a system property:
+When using `-compile` (or any non-base extension), steer JavaCPP to that extension via a JVM system property:
 
 ```
 -Djavacpp.platform.extension=-compile
@@ -177,14 +182,18 @@ When using the `-platform` artifact, steer JavaCPP to the `-compile` variant via
 
 ### Available `-compile` Classifiers
 
-| Artifact | Classifier | Platform |
+See [Backend Classifiers & `-compile` Variants](./classifiers.md) for the complete cross-backend matrix (including `nd4j-sdx` disambiguation). Summary of published `-compile` lanes:
+
+| Artifact | Classifier(s) | Platform / Stack |
 |---|---|---|
-| `nd4j-native` | `linux-x86_64-compile` | Linux x86-64 with Triton + MLIR + oneDNN |
-| `nd4j-native` | `linux-arm64-compile` | Linux ARM64 with MLIR |
-| `nd4j-native` | `macosx-arm64-compile` | macOS Apple Silicon with MLIR + MLX |
-| `nd4j-native` | `android-arm64-compile` | Android ARM64 with MLIR |
-| `nd4j-native` | `android-arm64-compile-nnapi` | Android ARM64 with MLIR + NNAPI |
-| `nd4j-cuda-12.9` | `linux-x86_64-cuda-12.9-compile` | Linux x86-64 CUDA with Triton + NVRTC + PTX |
+| `nd4j-native` | `linux-x86_64-compile`, `-compile-avx2`, `-compile-avx512` | Linux x86_64 with managed LLVM/MLIR + Triton CPU + oneDNN |
+| `nd4j-native` | `linux-arm64-compile` | Linux ARM64 with managed LLVM/MLIR + Triton CPU |
+| `nd4j-native` | `windows-x86_64-compile` | Windows x86_64 native MSVC compile variant (`windowsNativeCompile`) |
+| `nd4j-native` | `macosx-arm64-compile`, `macosx-arm64-mps-compile` | macOS Apple Silicon with MLIR + Triton (`-mps-compile` adds Accelerate + MPS/MLX) |
+| `nd4j-native` | `android-arm64-compile`, `android-arm64-compile-nnapi`, `android-x86_64-compile` | Android ARM64 / x86_64 with MLIR (+ NNAPI on `-compile-nnapi`) |
+| `nd4j-cuda-12.6` / `12.9` / `13.1` | `linux-x86_64-compile`, `windows-x86_64-compile`, `linux-arm64-compile` *(13.1)* | CUDA with Triton GPU MLIR JIT + NVRTC/PTX (Linux) / native MSVC compile (Windows) |
+| `nd4j-vulkan` | `linux-x86_64-compile`, `linux-arm64-compile` | Dedicated Vulkan MLIR-to-SPIR-V compiler lane |
+| `nd4j-zluda-12.9` | `linux-x86_64-zluda-rocm-{7.2.4,6.2.4,10.0.0}-compile` | Linux AMD ROCm ZLUDA with managed Triton + MLIR JIT |
 
 ### Android API Compatibility
 

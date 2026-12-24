@@ -186,7 +186,7 @@ When you call `loaded.output(...)`, **Dynamic Shape Plan (DSP)** is active by de
 2. Plans are cached by input-shape signature (in memory via `NativePlanCache` and on disk via `DspPlanDiskCache`).
 3. Segments are lowered through `KernelSpec` to your active hardware backend (CUDA Graphs / Triton / NVRTC / PTX, cross-vendor Vulkan SPIR-V, Apple Metal/MLX, Intel Level Zero, CPU oneDNN / OpenVINO / ArmCompute / Triton CPU, TPU, or Hexagon) and replayed with minimal per-call overhead.
 
-Read [DSP Framework Overview](./dsp-framework.md) for the complete architecture, and [Hardware Backends](../backends/hardware-backends.md) to pick the right backend and classifier (`base` vs. `-compile` / `-mlir-compile`) for your silicon.
+Read [DSP Framework Overview](./dsp-framework.md) for the complete architecture, and [Backend Classifiers & `-compile` Variants](../backends/classifiers.md) to pick the right backend and classifier (`base` vs. `-compile`) for your silicon.
 
 ---
 
