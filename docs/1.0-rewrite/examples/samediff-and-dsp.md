@@ -176,16 +176,45 @@ DspDiagnostics.setLevel(DspDiagnostics.LEVEL_SUMMARY);
 
 ---
 
+## 5. Runtime KernelSpec Side-Loading, Tuning Packs, Auto-Tuning & Subgraph Rewrites
+
+Three focused examples demonstrate extending and optimizing DL4J at runtime with JSON v2 bundles (no C++ recompilation required):
+
+- **Custom Kernels & Transactional Verification (`KernelSpecSideLoaderExample`):**
+  ```bash
+  mvn exec:java -Dexec.mainClass="org.nd4j.examples.samediff.advanced.execution.KernelSpecSideLoaderExample"
+  ```
+  Loads a custom parametric activation (`example_scaled_swish`), verifies eager + SameDiff DSP + F-order + strided-view parity via `KernelSpecSideLoader.loadVerified(...)`, demonstrates SHA-256 integrity pinning (`loadFromJsonWithSha256`), and unloads cleanly.
+
+- **Per-Backend Tuning Packs & Verify-First Auto-Tuning (`KernelSpecTuningAndAutoTunerExample`):**
+  ```bash
+  mvn exec:java -Dexec.mainClass="org.nd4j.examples.samediff.advanced.execution.KernelSpecTuningAndAutoTunerExample"
+  ```
+  Exports a golden starter pack (`KernelSpecAutoTuner.exportStarterPack`), sweeps backend-specific schedule candidates (`autoTune`), emits the winning JSON v2 pack with its SHA-256 digest, and runs `KernelSpecTester.benchmarkAndVerify`.
+
+- **Declarative Subgraph Fusion & Runtime Policies (`KernelSpecRewritesAndPoliciesExample`):**
+  ```bash
+  mvn exec:java -Dexec.mainClass="org.nd4j.examples.samediff.advanced.execution.KernelSpecRewritesAndPoliciesExample"
+  ```
+  Loads a `rewrites[]` fusion pack that automatically fuses `x * sigmoid(x)` into a single fused op during `SameDiff.output(...)`, demonstrates external fan-out and protected-output safety via `KernelSpecGraphRewriter.apply(...)`, and applies a `policies[]` pack (`allowGraphCapture`, `forceComputePrecision`, `workspaceBudgetMB`).
+
+> **Full Reference:** See **[KernelSpec Side-Loader, Tuning Packs, Subgraph Rewrites & Auto-Tuning](../nd4j/samediff/kernelspec-sideloader-and-tuning-packs.md)** for the complete JSON v2 schema, Python/TypeScript DSLs, and zero-code `KernelSpecPackProvider` SPI packaging guide.
+
+---
+
 ## Related Examples in `samediff-examples`
 
 | Class | Focus |
-|-------|-------|
+|---|---|
 | `quickstart.basics.Ex1_SameDiff_Basics` / `Ex2_LinearRegression` / `Ex3_Variables` | First steps with `SDVariable`, autograd, and variable types |
 | `advanced.execution.DSPExecutionExample` | Core DSP lifecycle and execution walkthrough |
 | `advanced.execution.DSPDiskCacheAndTritonExample` | Triton kernel compilation and persistent disk caching |
 | `advanced.execution.DSPPlanReuseAndBatchPlanningExample` | Multi-shape plan reuse across dynamic batch sizes |
 | `advanced.execution.DSPTrainingSteadyStateExample` | Steady-state DSP replay during training loops |
 | `advanced.execution.DSPDiagnosticsAndDebuggingExample` | Full `DspDiagnostics` categories, trace scopes, and debugging |
+| `advanced.execution.KernelSpecSideLoaderExample` | Runtime JSON v2 custom kernel side-loading, verification, and SHA-256 pinning |
+| `advanced.execution.KernelSpecTuningAndAutoTunerExample` | Per-backend hardware tuning packs, `KernelSpecAutoTuner`, and `benchmarkAndVerify` |
+| `advanced.execution.KernelSpecRewritesAndPoliciesExample` | Declarative SameDiff subgraph fusion (`rewrites[]`) and runtime policies (`policies[]`) |
 
 ## Next Walkthroughs
 

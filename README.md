@@ -68,6 +68,7 @@ Before diving into specific libraries, review the foundational concepts:
 | Choose a backend & classifier (`-compile` vs. base) | [Backend Classifiers](docs/1.0-rewrite/nd4j/backends/classifiers.md) · [Hardware Backends](docs/1.0-rewrite/nd4j/backends/hardware-backends.md) |
 | Understand DSP compilation, caching & replay | [DSP Framework Overview](docs/1.0-rewrite/nd4j/samediff/dsp-framework.md) |
 | Check op coverage (native ops vs. DSP / KernelSpec lanes) | [Operation Coverage](docs/1.0-rewrite/nd4j/samediff/op-coverage.md) |
+| Side-load custom ops, tuning packs, rewrites & policies | [KernelSpec Side-Loader, Tuning Packs & Rewrites](docs/1.0-rewrite/nd4j/samediff/kernelspec-sideloader-and-tuning-packs.md) |
 | Deploy portable AOT / mobile / non-JVM models (SDX) | [SDX Runtime (C ABI, Mobile & AOT)](docs/1.0-rewrite/nd4j/samediff/sdx-mobile-aot.md) |
 | Run LLMs, VLMs, TTS/STT, or Diffusion | [LLM & VLM Stack](docs/1.0-rewrite/deeplearning4j/llm/overview.md) · [Audio & Diffusion](docs/1.0-rewrite/deeplearning4j/llm/audio-and-diffusion.md) |
 | Abliterate & fine-tune a HuggingFace SLM with DSP | [SLM Abliteration & Fine-Tuning (HuggingFace + DSP)](docs/1.0-rewrite/examples/slm-huggingface-abliteration-and-finetuning.md) |

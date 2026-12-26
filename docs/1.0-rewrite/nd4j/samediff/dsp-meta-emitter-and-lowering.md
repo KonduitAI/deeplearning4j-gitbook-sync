@@ -197,6 +197,7 @@ Compiled segments and JIT kernels share one persistence layer (`libnd4j/include/
 
 ## See Also
 
+- [KernelSpec Side-Loader, Tuning Packs, Subgraph Rewrites & Auto-Tuning](./kernelspec-sideloader-and-tuning-packs.md)
 - [DSP Engine Internals](./dsp-internals.md)
 - [DSP Lowering & Delegation Backends](./dsp-backends.md)
 - [DSP Framework Overview](./dsp-framework.md)
