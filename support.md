@@ -30,8 +30,17 @@ We also monitor Stack Overflow for general usage questions about SameDiff, ND4J,
 
 [Ask Question](https://stackoverflow.com/search?tab=newest&q=deeplearning4j)
 
-#### Commercial Support
+#### Commercial Support & Consulting
 
-Konduit provides enterprise support, consulting, and custom engineering for Eclipse Deeplearning4j.
+[Konduit](https://www.konduit.ai/) provides enterprise support, AI runtime engineering, custom hardware kernels, and bespoke AI systems built on [Kompile](https://www.getkompile.com/) for teams deploying Eclipse Deeplearning4j.
 
-[Visit Konduit](https://konduit.ai/)
+- [Konduit DL4J & Runtime Consulting](https://www.konduit.ai/dl4j-consulting)
+- [Visit Konduit](https://www.konduit.ai/)
+
+#### Open-Core Platform (Managed Cloud & On-Premise)
+
+Looking for a ready-to-run open-core agent runtime, reasoning knowledge graph, and local model platform powered by Eclipse Deeplearning4j?
+
+- [Explore Kompile](https://www.getkompile.com/)
+- [Kompile Documentation](https://docs.getkompile.com/)
+- [Managed Cloud & On-Premise Installation](https://www.getkompile.com/#contacts)

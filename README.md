@@ -90,3 +90,8 @@ This branch documents the upcoming **Deeplearning4j 1.0.0-rewrite** release. Dev
 | 1.0.0-M1 | Previous | [View docs](https://deeplearning4j.konduit.ai/v/en-1.0.0-m1/) |
 | 1.0.0-beta7 | Legacy | [View docs](https://deeplearning4j.konduit.ai/v/en-1.0.0-beta7/) |
 | 1.0.0-beta6 | Legacy | [View docs](https://deeplearning4j.konduit.ai/v/en-1.0.0-beta6/) |
+
+## Built on DL4J & Commercial Support
+
+- **[Kompile](https://www.getkompile.com/)** — Open-core federated agent runtime, reasoning knowledge graphs, and local model platform powered by Eclipse Deeplearning4j & SameDiff ([Documentation](https://docs.getkompile.com/) · [Managed Cloud & On-Premise](https://www.getkompile.com/#contacts)).
+- **[Konduit](https://www.konduit.ai/)** — Commercial support, AI runtime engineering, custom hardware kernels, and custom AI systems built on Kompile ([DL4J & Runtime Consulting](https://www.konduit.ai/dl4j-consulting)).

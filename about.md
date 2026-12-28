@@ -19,6 +19,8 @@ If you plan to publish an academic paper and wish to cite Deeplearning4j, please
 
 Eclipse Deeplearning4j Development Team. Deeplearning4j: Open-source deep learning for the JVM, Apache Software Foundation License 2.0. [https://deeplearning4j.konduit.ai/](https://deeplearning4j.konduit.ai/)
 
-## Supporters
+## Ecosystem & Supporters
 
-Profiling supported by [YourKit](https://www.yourkit.com/).
+- **[Konduit](https://www.konduit.ai/)** — Principal maintainers providing commercial support, multi-backend AI runtime engineering, and custom AI systems consulting.
+- **[Kompile](https://www.getkompile.com/)** — Open-core federated agent runtime and knowledge graph platform built on Eclipse Deeplearning4j and SameDiff ([Docs](https://docs.getkompile.com/)).
+- Profiling supported by [YourKit](https://www.yourkit.com/).
