@@ -19,7 +19,7 @@ Like `nd4j-vulkan`, `nd4j-levelzero` artifacts are keyed solely by host OS/ABI â
 
 ```xml
 <properties>
-  <dl4j.version>1.0.0-rewrite</dl4j.version>
+  <dl4j.version>1.0.0-rewrite-alpha</dl4j.version>
 </properties>
 
 <dependencies>

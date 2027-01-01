@@ -67,14 +67,14 @@ To configure ND4J backends, set the appropriate dependency in your `pom.xml`:
 <dependency>
   <groupId>org.eclipse.deeplearning4j</groupId>
   <artifactId>nd4j-native-platform</artifactId>
-  <version>1.0.0-rewrite</version>
+  <version>1.0.0-rewrite-alpha</version>
 </dependency>
 
 <!-- GPU (CUDA) backend -->
 <dependency>
   <groupId>org.eclipse.deeplearning4j</groupId>
   <artifactId>nd4j-cuda-12.9-platform</artifactId>
-  <version>1.0.0-rewrite</version>
+  <version>1.0.0-rewrite-alpha</version>
 </dependency>
 ```
 

@@ -92,7 +92,7 @@ Add the GraalVM Native Image Maven plugin alongside your normal ND4J dependencie
 
 ```xml
 <properties>
-    <dl4j.version>1.0.0-rewrite</dl4j.version>
+    <dl4j.version>1.0.0-rewrite-alpha</dl4j.version>
     <graalvm.version>0.10.2</graalvm.version>
 </properties>
 

@@ -285,7 +285,7 @@ The rewrite introduces centralized cuDNN handle caching keyed by CUDA stream. Ea
 <dependency>
   <groupId>org.eclipse.deeplearning4j</groupId>
   <artifactId>nd4j-cuda-12.9-platform</artifactId>
-  <version>1.0.0-rewrite</version>
+  <version>1.0.0-rewrite-alpha</version>
 </dependency>
 ```
 
@@ -329,7 +329,7 @@ TPU support requires:
 <dependency>
   <groupId>org.eclipse.deeplearning4j</groupId>
   <artifactId>nd4j-tpu</artifactId>
-  <version>1.0.0-rewrite</version>
+  <version>1.0.0-rewrite-alpha</version>
 </dependency>
 ```
 
@@ -403,7 +403,7 @@ QNN setup requires:
 <dependency>
   <groupId>org.eclipse.deeplearning4j</groupId>
   <artifactId>nd4j-hexagon</artifactId>
-  <version>1.0.0-rewrite</version>
+  <version>1.0.0-rewrite-alpha</version>
 </dependency>
 ```
 
@@ -455,7 +455,7 @@ From the Java side there is no configuration change; just add the CUDA backend d
 <dependency>
   <groupId>org.eclipse.deeplearning4j</groupId>
   <artifactId>nd4j-cuda-12.9-platform</artifactId>
-  <version>1.0.0-rewrite</version>
+  <version>1.0.0-rewrite-alpha</version>
 </dependency>
 ```
 
@@ -474,7 +474,7 @@ Build support is provided by `BuildSDX.cmake`. No separate Java configuration is
 <dependency>
   <groupId>org.eclipse.deeplearning4j</groupId>
   <artifactId>nd4j-sdx</artifactId>
-  <version>1.0.0-rewrite</version>
+  <version>1.0.0-rewrite-alpha</version>
 </dependency>
 ```
 
@@ -559,7 +559,7 @@ ACL support is included in the ARM64 variant of `nd4j-native`. On AArch64 Linux 
 <dependency>
   <groupId>org.eclipse.deeplearning4j</groupId>
   <artifactId>nd4j-native</artifactId>
-  <version>1.0.0-rewrite</version>
+  <version>1.0.0-rewrite-alpha</version>
   <classifier>linux-arm64</classifier>
 </dependency>
 ```
@@ -631,7 +631,7 @@ The GGML backend sits alongside the standard `nd4j-native` execution path. When 
 <dependency>
   <groupId>org.eclipse.deeplearning4j</groupId>
   <artifactId>nd4j-ggml</artifactId>
-  <version>1.0.0-rewrite</version>
+  <version>1.0.0-rewrite-alpha</version>
 </dependency>
 ```
 
@@ -652,7 +652,7 @@ The MLIR JIT path is transparent to the Java layer. Ops dispatched through SameD
 <dependency>
   <groupId>org.eclipse.deeplearning4j</groupId>
   <artifactId>nd4j-mps</artifactId>
-  <version>1.0.0-rewrite</version>
+  <version>1.0.0-rewrite-alpha</version>
 </dependency>
 ```
 

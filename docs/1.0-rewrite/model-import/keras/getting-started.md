@@ -67,7 +67,7 @@ Add the following dependency to your `pom.xml`. The version should match the res
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>deeplearning4j-modelimport</artifactId>
-    <version>1.0.0-rewrite</version>
+    <version>1.0.0-rewrite-alpha</version>
 </dependency>
 ```
 
@@ -77,7 +77,7 @@ You also need ND4J with a backend. For CPU:
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>nd4j-native-platform</artifactId>
-    <version>1.0.0-rewrite</version>
+    <version>1.0.0-rewrite-alpha</version>
 </dependency>
 ```
 
@@ -87,7 +87,7 @@ For GPU (CUDA):
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>nd4j-cuda-12.9-platform</artifactId>
-    <version>1.0.0-rewrite</version>
+    <version>1.0.0-rewrite-alpha</version>
 </dependency>
 ```
 

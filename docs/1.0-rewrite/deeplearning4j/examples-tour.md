@@ -28,10 +28,10 @@ For annotated, step-by-step code walkthroughs of the new `1.0.0-rewrite` example
 
 ### Clone and Build
 
-Each module in `deeplearning4j-examples` is a standalone Maven project (there is no root POM). Change into the module you want to run:
+The default `master` branch of `deeplearning4j-examples` targets **`1.0.0-rewrite-alpha`** on Maven Central (legacy `1.0.0-M2.1` examples are preserved on the [`1.0.0-M2.1`](https://github.com/deeplearning4j/deeplearning4j-examples/tree/1.0.0-M2.1) branch). Each module is a standalone Maven project (there is no root POM). Change into the module you want to run:
 
 ```bash
-git clone -b 1.0.0-rewrite https://github.com/eclipse/deeplearning4j-examples.git
+git clone https://github.com/deeplearning4j/deeplearning4j-examples.git
 cd deeplearning4j-examples/samediff-examples
 mvn compile test-compile
 ```

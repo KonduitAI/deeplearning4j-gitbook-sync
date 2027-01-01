@@ -44,19 +44,19 @@ sd.loadAdapters(Path dir);
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>deeplearning4j-core</artifactId>
-    <version>1.0.0-rewrite</version>
+    <version>1.0.0-rewrite-alpha</version>
 </dependency>
 <!-- PEFT and RL alignment trainers -->
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>deeplearning4j-peft</artifactId>
-    <version>1.0.0-rewrite</version>
+    <version>1.0.0-rewrite-alpha</version>
 </dependency>
 <!-- 8-bit Adam and FP8 mixed precision -->
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>nd4j-cuda-12.x</artifactId>
-    <version>1.0.0-rewrite</version>
+    <version>1.0.0-rewrite-alpha</version>
 </dependency>
 ```
 

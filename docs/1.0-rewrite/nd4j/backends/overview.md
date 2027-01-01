@@ -147,7 +147,7 @@ Use `-platform` for:
 <dependency>
   <groupId>org.eclipse.deeplearning4j</groupId>
   <artifactId>nd4j-native-platform</artifactId>
-  <version>1.0.0-rewrite</version>
+  <version>1.0.0-rewrite-alpha</version>
 </dependency>
 ```
 
@@ -159,14 +159,14 @@ When you know the exact target platform and want a smaller JAR, add only the nat
 <dependency>
   <groupId>org.eclipse.deeplearning4j</groupId>
   <artifactId>nd4j-native</artifactId>
-  <version>1.0.0-rewrite</version>
+  <version>1.0.0-rewrite-alpha</version>
 </dependency>
 
 <!-- Natives for current host platform only -->
 <dependency>
   <groupId>org.eclipse.deeplearning4j</groupId>
   <artifactId>nd4j-native</artifactId>
-  <version>1.0.0-rewrite</version>
+  <version>1.0.0-rewrite-alpha</version>
   <classifier>linux-x86_64</classifier>
 </dependency>
 ```
@@ -196,12 +196,12 @@ Backends that support optional DSP JIT compilation publish both a **base** class
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>nd4j-native</artifactId>
-    <version>1.0.0-rewrite</version>
+    <version>1.0.0-rewrite-alpha</version>
 </dependency>
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>nd4j-native</artifactId>
-    <version>1.0.0-rewrite</version>
+    <version>1.0.0-rewrite-alpha</version>
     <classifier>linux-x86_64</classifier>
 </dependency>
 
@@ -209,7 +209,7 @@ Backends that support optional DSP JIT compilation publish both a **base** class
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>nd4j-native</artifactId>
-    <version>1.0.0-rewrite</version>
+    <version>1.0.0-rewrite-alpha</version>
     <classifier>linux-x86_64-compile</classifier>
 </dependency>
 ```

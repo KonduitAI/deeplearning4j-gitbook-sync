@@ -206,13 +206,13 @@ A typical 1.0.0-rewrite project follows this path:
 
 ---
 
-## Maven Setup for M2.1
+## Maven Setup (`1.0.0-rewrite-alpha`)
 
 Add the version property and the two core dependencies to your `pom.xml`:
 
 ```xml
 <properties>
-    <dl4j.version>1.0.0-rewrite</dl4j.version>
+    <dl4j.version>1.0.0-rewrite-alpha</dl4j.version>
 </properties>
 
 <dependencies>

@@ -36,7 +36,7 @@ New to Deeplearning4j 1.0.0-rewrite? Start here:
 |---------|---------|------------|
 | **SameDiff** *(Primary API)* | Symbolic computation graphs, autodiff, custom architectures, training, and DSP inference | [Quickstart](docs/1.0-rewrite/nd4j/samediff/quickstart.md) · [Overview](docs/1.0-rewrite/nd4j/samediff/overview.md) · [Op Coverage](docs/1.0-rewrite/nd4j/samediff/op-coverage.md) |
 | **DSP & Hardware Backends** | Dynamic Shape Plans, KernelSpec lowering, CUDA, Vulkan meta-backend, Metal/MLX, Level Zero, ZLUDA, CPU, TPU, Hexagon | [DSP Overview](docs/1.0-rewrite/nd4j/samediff/dsp-framework.md) · [Hardware Backends](docs/1.0-rewrite/nd4j/backends/hardware-backends.md) |
-| **SDX Runtime (Mobile, C ABI & AOT)** | Portable C ABI (`dsp_runtime_c.h`), native LLM sessions with L1/L3 KV prefix caching, offline AOT bundles, Android/iOS & 6-language bindings | [SDX Overview & Guide](docs/1.0-rewrite/nd4j/samediff/sdx-mobile-aot.md) · [Walkthrough](docs/1.0-rewrite/examples/sdx-mobile-and-native-image.md) |
+| **SDX Runtime (Mobile, C ABI, AOT & WebGPU)** | Portable C ABI (`dsp_runtime_c.h`), native LLM sessions with L1/L3 KV prefix caching, offline AOT bundles, Android/iOS, 6-language bindings, and browser WebGPU/WASM | [SDX Overview & Guide](docs/1.0-rewrite/nd4j/samediff/sdx-mobile-aot.md) · [WebGPU & WASM](docs/1.0-rewrite/nd4j/samediff/sdx-webgpu-wasm.md) · [Walkthrough](docs/1.0-rewrite/examples/sdx-mobile-and-native-image.md) |
 | **ND4J** | N-dimensional array library (`INDArray`, NumPy for Java) | [Quickstart](docs/1.0-rewrite/nd4j/quickstart.md) · [Overview](docs/1.0-rewrite/nd4j/overview.md) |
 | **LLM, VLM, Audio & Diffusion** | Generation, Multi-LoRA, KV caches, Kokoro/Piper TTS, Whisper, diffusion, PEFT/RL | [Overview](docs/1.0-rewrite/deeplearning4j/llm/overview.md) |
 | **Model Import** | Import models from GGUF, SafeTensors, TorchScript, ONNX, TensorFlow, Keras into SameDiff | [Overview](docs/1.0-rewrite/model-import/overview.md) |
@@ -70,6 +70,7 @@ Before diving into specific libraries, review the foundational concepts:
 | Check op coverage (native ops vs. DSP / KernelSpec lanes) | [Operation Coverage](docs/1.0-rewrite/nd4j/samediff/op-coverage.md) |
 | Side-load custom ops, tuning packs, rewrites & policies | [KernelSpec Side-Loader, Tuning Packs & Rewrites](docs/1.0-rewrite/nd4j/samediff/kernelspec-sideloader-and-tuning-packs.md) |
 | Deploy portable AOT / mobile / non-JVM models (SDX) | [SDX Runtime (C ABI, Mobile & AOT)](docs/1.0-rewrite/nd4j/samediff/sdx-mobile-aot.md) |
+| Run SameDiff & GGUF models in the browser (WebGPU + WASM) | [SDX WebGPU & WebAssembly Runtime](docs/1.0-rewrite/nd4j/samediff/sdx-webgpu-wasm.md) |
 | Run LLMs, VLMs, TTS/STT, or Diffusion | [LLM & VLM Stack](docs/1.0-rewrite/deeplearning4j/llm/overview.md) · [Audio & Diffusion](docs/1.0-rewrite/deeplearning4j/llm/audio-and-diffusion.md) |
 | Abliterate & fine-tune a HuggingFace SLM with DSP | [SLM Abliteration & Fine-Tuning (HuggingFace + DSP)](docs/1.0-rewrite/examples/slm-huggingface-abliteration-and-finetuning.md) |
 | Import GGUF, SafeTensors, TorchScript, ONNX, or TF | [Model Import Overview](docs/1.0-rewrite/model-import/overview.md) |
@@ -79,12 +80,12 @@ Before diving into specific libraries, review the foundational concepts:
 
 ## Versions
 
-This branch documents the upcoming **Deeplearning4j 1.0.0-rewrite** release. Development artifacts may continue to use `1.0.0-SNAPSHOT` while the release is staged, but the API and migration guidance in this tree targets the rewrite release line.
+This branch documents the **Eclipse Deeplearning4j `1.0.0-rewrite`** release line. **`1.0.0-rewrite-alpha` is now published on Maven Central** (`org.eclipse.deeplearning4j`), and the [`deeplearning4j-examples`](https://github.com/deeplearning4j/deeplearning4j-examples) `master` branch targets `1.0.0-rewrite-alpha` (with legacy `1.0.0-M2.1` examples preserved on the [`1.0.0-M2.1`](https://github.com/deeplearning4j/deeplearning4j-examples/tree/1.0.0-M2.1) branch).
 
 | Version | Status | Docs |
 |---------|--------|------|
-| **1.0.0-rewrite** | Upcoming release; current branch | You are here — see the [release notes](docs/1.0-rewrite/release-notes/1.0.0-rewrite.md) |
-| 1.0.0-SNAPSHOT | Development artifacts for the rewrite line | [Snapshot setup](docs/1.0-rewrite/config/snapshots.md) |
+| **1.0.0-rewrite-alpha** | **Published on Maven Central**; current branch | You are here — see the [release notes](docs/1.0-rewrite/release-notes/1.0.0-rewrite.md) and [Maven setup](docs/1.0-rewrite/config/maven.md) |
+| 1.0.0-SNAPSHOT | Optional nightly development artifacts for the rewrite line | [Snapshot setup](docs/1.0-rewrite/config/snapshots.md) |
 | 1.0.0-M2.1 | Previous stable documentation line | [Release notes](docs/1.0-rewrite/release-notes/1.0.0-m2.1.md) |
 | 1.0.0-M1.1 | Previous | [View docs](https://deeplearning4j.konduit.ai/v/en-1.0.0-m1.1/) |
 | 1.0.0-M1 | Previous | [View docs](https://deeplearning4j.konduit.ai/v/en-1.0.0-m1/) |

@@ -98,10 +98,11 @@ For most applications, you will interact primarily with DL4J and DataVec. ND4J i
 
 2. **Start with the SameDiff Quickstart** — Follow the [SameDiff Quickstart](../nd4j/samediff/quickstart.md) to define, train, save, and run a DSP-compiled neural network with only `nd4j-api` + a hardware backend.
 
-3. **Clone the examples repository (`1.0.0-rewrite` branch)** — The fastest way to see runnable code:
+3. **Clone the examples repository (`master` targets `1.0.0-rewrite-alpha`)** — The fastest way to see runnable code:
    ```
-   git clone -b 1.0.0-rewrite https://github.com/eclipse/deeplearning4j-examples.git
+   git clone https://github.com/deeplearning4j/deeplearning4j-examples.git
    ```
+   *(Legacy `1.0.0-M2.1` examples are preserved on the [`1.0.0-M2.1`](https://github.com/deeplearning4j/deeplearning4j-examples/tree/1.0.0-M2.1) branch.)*
    Start in `samediff-examples/` (`Ex1_SameDiff_Basics`, `Ex2_LinearRegression`, `MNISTFeedforward`, `MNISTCNN`), or browse `dl4j-examples/` if you want to try the classic `MultiLayerNetwork` layer builder first.
 
 4. **Learn SameDiff graphs & DSP** — Read [SameDiff Overview](../nd4j/samediff/overview.md), [Variables](../nd4j/samediff/variables.md), [Training](../nd4j/samediff/training.md), and [DSP Framework Overview](../nd4j/samediff/dsp-framework.md) to understand how SameDiff compiles and accelerates inference across CPU, CUDA, Vulkan, Metal, and other backends.

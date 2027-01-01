@@ -159,7 +159,7 @@ SentenceIterator iterator = new UimaSentenceIterator(
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>deeplearning4j-nlp-uima</artifactId>
-    <version>1.0.0-rewrite</version>
+    <version>1.0.0-rewrite-alpha</version>
 </dependency>
 ```
 

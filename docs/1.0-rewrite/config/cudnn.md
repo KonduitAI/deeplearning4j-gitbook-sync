@@ -30,7 +30,7 @@ Add the CUDA ND4J platform dependency and activate the cuDNN helper profile:
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>nd4j-cuda-12.9-platform</artifactId>
-    <version>1.0.0-rewrite</version>
+    <version>1.0.0-rewrite-alpha</version>
 </dependency>
 ```
 

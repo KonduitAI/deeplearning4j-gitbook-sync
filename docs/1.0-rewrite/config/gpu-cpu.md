@@ -17,7 +17,7 @@ This page covers CPU backend setup, GPU backend setup, CUDA requirements, switch
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>nd4j-native-platform</artifactId>
-    <version>1.0.0-rewrite</version>
+    <version>1.0.0-rewrite-alpha</version>
 </dependency>
 ```
 
@@ -26,7 +26,7 @@ The `-platform` artifact bundles native binaries for Linux x86_64 (+ AlmaLinux 8
 ### Gradle
 
 ```groovy
-implementation "org.eclipse.deeplearning4j:nd4j-native-platform:1.0.0-rewrite"
+implementation "org.eclipse.deeplearning4j:nd4j-native-platform:1.0.0-rewrite-alpha"
 ```
 
 ### What the CPU backend uses
@@ -66,14 +66,14 @@ nvidia-smi
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>nd4j-cuda-12.9-platform</artifactId>
-    <version>1.0.0-rewrite</version>
+    <version>1.0.0-rewrite-alpha</version>
 </dependency>
 ```
 
 ### Gradle — CUDA Backend
 
 ```groovy
-implementation "org.eclipse.deeplearning4j:nd4j-cuda-12.9-platform:1.0.0-rewrite"
+implementation "org.eclipse.deeplearning4j:nd4j-cuda-12.9-platform:1.0.0-rewrite-alpha"
 ```
 
 **Important:** Do not include both `nd4j-native-platform` and `nd4j-cuda-*-platform` in the same project. ND4J will pick one backend at startup (typically the first one found on the classpath), which may not be the one you intend.
@@ -101,7 +101,7 @@ The cleanest approach is to use a Maven property (or Gradle variable) to select 
 <properties>
     <!-- Switch to nd4j-cuda-12.9-platform, nd4j-vulkan-platform, nd4j-metal, etc. -->
     <nd4j.backend>nd4j-native-platform</nd4j.backend>
-    <dl4j.version>1.0.0-rewrite</dl4j.version>
+    <dl4j.version>1.0.0-rewrite-alpha</dl4j.version>
 </properties>
 
 <dependencies>
@@ -124,7 +124,7 @@ mvn package -Dnd4j.backend=nd4j-cuda-12.9-platform
 ```groovy
 ext {
     nd4jBackend = project.findProperty('nd4jBackend') ?: 'nd4j-native-platform'
-    dl4jVersion = '1.0.0-rewrite'
+    dl4jVersion = '1.0.0-rewrite-alpha'
 }
 
 dependencies {

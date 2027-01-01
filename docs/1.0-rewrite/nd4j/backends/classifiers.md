@@ -61,7 +61,7 @@ Backends that target a single host/toolchain platform (`nd4j-tpu`, `nd4j-hexagon
 
 ### Option B: Explicit unclassified JAR + single native `<classifier>` (recommended for lean deployments & `-compile`)
 
-When you know the target OS/architecture — or whenever you want a non-base variant like `-compile`, `-cudnn`, `-onednn`, `-avx2`, or `-zluda-rocm-10.0.0` — depend on **both** the unclassified Java JAR and the exact classified native JAR:
+When you know the target OS/architecture — or whenever you want a non-base variant like `-compile`, `-cudnn`, `-onednn`, `-avx2`, or `-zluda-rocm-10.0.0` — depend on **both** the unclassified Java JAR and the exact classified native JAR (or its modular helper artifact ID on Maven Central, see below):
 
 ```xml
 <dependencies>
@@ -72,15 +72,28 @@ When you know the target OS/architecture — or whenever you want a non-base var
     <version>${dl4j.version}</version>
   </dependency>
 
-  <!-- 2. Exact native binary classifier (base, -cudnn, or -compile) -->
+  <!-- 2. Exact native binary classifier (base on nd4j-cuda-12.9, or modular helper artifact for -cudnn / -compile) -->
   <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
-    <artifactId>nd4j-cuda-12.9</artifactId>
+    <artifactId>nd4j-cuda-12.9-compile</artifactId>
     <version>${dl4j.version}</version>
     <classifier>linux-x86_64-compile</classifier>
   </dependency>
 </dependencies>
 ```
+
+### Maven Central Modular Helper Artifact IDs (`1.0.0-rewrite-alpha`)
+
+Because Sonatype Central Portal enforces a ~2 GiB per-deployment bundle cap, oversized non-base backend extensions and per-OS/ROCm runtimes are published under dedicated modular helper artifact IDs (each with transitive POM dependencies back to the base backend artifact and any `-deps2` shard, so JavaCPP loads them identically from the classpath):
+
+| Backend | Base Artifact ID | Published Helper Artifact IDs (`1.0.0-rewrite-alpha`) |
+|---|---|---|
+| **CPU** | `nd4j-native` | `nd4j-native-avx2`, `nd4j-native-avx512`, `nd4j-native-onednn`, `nd4j-native-armcompute`, `nd4j-native-mps`, `nd4j-native-compile`, `nd4j-native-compile-avx2`, `nd4j-native-onednn-compile` |
+| **CUDA 12.9** | `nd4j-cuda-12.9` | `nd4j-cuda-12.9-cudnn`, `nd4j-cuda-12.9-compile` |
+| **CUDA 13.1** | `nd4j-cuda-13.1` | `nd4j-cuda-13.1-cudnn`, `nd4j-cuda-13.1-compile` |
+| **CUDA 13.5** | `nd4j-cuda-13.5` | `windows-arm64` / `windows-arm64-compile` directly on `nd4j-cuda-13.5` |
+| **CUDA 12.6** | `nd4j-cuda-12.6` | `nd4j-cuda-12.6-linux-x86_64`, `nd4j-cuda-12.6-windows-x86_64`, `nd4j-cuda-12.6-cudnn-{linux,windows}-x86_64`, `nd4j-cuda-12.6-compile-{linux,windows}-x86_64` |
+| **ZLUDA (AMD ROCm)** | `nd4j-zluda-12.9` | `nd4j-zluda-12.9-rocm-{6.2.4,7.2.4,10.0.0}[-compile]-linux-x86_64`, `nd4j-zluda-12.9-rocm-7.2.4-windows-x86_64` (pulls any `-deps2` shard transitively) |
 
 ---
 

@@ -5,9 +5,9 @@ description: Using nightly snapshot builds of Eclipse Deeplearning4j 1.0.0-SNAPS
 
 ## Overview
 
-Snapshot builds of the Deeplearning4j rewrite line are published by successful, explicitly dispatched release-worker runs. They include the latest bug fixes, new operations, and experimental features ahead of the 1.0.0-rewrite release. Snapshots are served from the Sonatype Central Portal snapshot repository rather than Maven Central. The current consumer endpoint is `https://central.sonatype.com/repository/maven-snapshots/`.
+Snapshot builds of the Deeplearning4j rewrite line are published by successful, explicitly dispatched release-worker runs. They include the latest bug fixes, new operations, and experimental features ahead of the next release (the published alpha release **`1.0.0-rewrite-alpha`** is available directly on Maven Central). Snapshots are served from the Sonatype Central Portal snapshot repository rather than Maven Central. The current consumer endpoint is `https://central.sonatype.com/repository/maven-snapshots/`.
 
-**Stability warning:** Snapshots are development builds. Breaking changes or regressions may be introduced at any point. Use the latest stable release in production; use snapshots only when you need a specific fix or feature that has not yet been released.
+**Stability warning:** Snapshots are development builds. Breaking changes or regressions may be introduced at any point. Prefer `1.0.0-rewrite-alpha` from Maven Central for reproducible builds; use snapshots only when you need a specific fix or feature that has not yet been released.
 
 ---
 
@@ -19,7 +19,7 @@ The current snapshot version is:
 1.0.0-SNAPSHOT
 ```
 
-This is the development version used while the `1.0.0-rewrite` release is staged; the rewrite documentation itself remains on the `en-1.0.0-rewrite` branch.
+This is the development snapshot version for the `1.0.0-rewrite` line (the current Maven Central release is `1.0.0-rewrite-alpha`); the rewrite documentation itself lives on the `en-1.0.0-rewrite` branch.
 
 ---
 

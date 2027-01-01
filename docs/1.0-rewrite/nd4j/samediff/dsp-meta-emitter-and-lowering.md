@@ -197,6 +197,7 @@ Compiled segments and JIT kernels share one persistence layer (`libnd4j/include/
 
 ## See Also
 
+- [SDX WebGPU & WebAssembly Runtime](./sdx-webgpu-wasm.md) — lowering KernelSpec MLIR to WebGPU-legal SPIR-V 1.3 (`SDWP v1`) for browser WASM + WebGPU execution
 - [KernelSpec Side-Loader, Tuning Packs, Subgraph Rewrites & Auto-Tuning](./kernelspec-sideloader-and-tuning-packs.md)
 - [DSP Engine Internals](./dsp-internals.md)
 - [DSP Lowering & Delegation Backends](./dsp-backends.md)

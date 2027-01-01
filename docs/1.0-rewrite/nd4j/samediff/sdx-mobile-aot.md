@@ -440,12 +440,12 @@ In your Android app's `build.gradle`:
 repositories {
     google()
     mavenCentral()
-    // While staging 1.0.0-rewrite snapshots:
+    // Optional: nightly snapshots ahead of the next release:
     maven { url "https://central.sonatype.com/repository/maven-snapshots/" }
 }
 
 dependencies {
-    def dl4jVersion = "1.0.0-rewrite" // or "1.0.0-SNAPSHOT"
+    def dl4jVersion = "1.0.0-rewrite-alpha" // or "1.0.0-SNAPSHOT"
 
     // Pick the accelerator AAR matching your target device fleet:
     implementation "org.eclipse.deeplearning4j:nd4j-sdx:${dl4jVersion}:android-arm64-vulkan@aar"
@@ -490,6 +490,7 @@ java -cp ... org.nd4j.linalg.factory.DiskCaches purge all stale
 
 ## See Also
 
+- [SDX WebGPU & WebAssembly Runtime](./sdx-webgpu-wasm.md) — exporting SDWP v1 + WebGPU-legal SPIR-V 1.3 bundles for browser WASM + WebGPU execution (`SdxWebRunner`, `sdx-web-runtime`)
 - [Standalone SDX Runtime & GraalVM Native Image Walkthrough](../../examples/sdx-mobile-and-native-image.md) — runnable Java, Kotlin, Swift, Rust, Python, C#, and WebAssembly quickstarts (`sdx-runtime-examples`)
 - [Backend Classifiers & `-compile` Variants](../backends/classifiers.md) — exact `nd4j-sdx` vs. backend classifier coordinates
 - [DSP Framework Overview](./dsp-framework.md) — plan compilation, KernelSpec lowering, and multi-tier disk caches

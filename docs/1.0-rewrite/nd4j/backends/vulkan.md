@@ -19,7 +19,7 @@ Unlike `nd4j-native-platform` (which pulls every OS/arch classifier), `nd4j-vulk
 
 ```xml
 <properties>
-  <dl4j.version>1.0.0-rewrite</dl4j.version>
+  <dl4j.version>1.0.0-rewrite-alpha</dl4j.version>
 </properties>
 
 <dependencies>
@@ -126,7 +126,7 @@ java -jar myapp.jar
 
 ### SPIR-V Pipeline & Disk Caching
 
-Compiled SPIR-V modules are keyed by device capability profile (API version, subgroup/float-control features, workgroup limits) and persisted in the SPIR-V disk cache so repeat startups avoid recompiling shaders. For offline mobile packaging (SDX `.sdx` bundles with precompiled SPIR-V and `allow_runtime_jit = 0`), see [Mobile & Standalone SDX Runtime](../samediff/sdx-mobile-aot.md).
+Compiled SPIR-V modules are keyed by device capability profile (API version, subgroup/float-control features, workgroup limits) and persisted in the SPIR-V disk cache so repeat startups avoid recompiling shaders. For offline mobile packaging (SDX `.sdx` bundles with precompiled SPIR-V and `allow_runtime_jit = 0`), see [Mobile & Standalone SDX Runtime](../samediff/sdx-mobile-aot.md). To export WebGPU-legal SPIR-V 1.3 (`SDWP v1`) bundles for client-side browser execution via WebAssembly + WebGPU, see [SDX WebGPU & WebAssembly Runtime](../samediff/sdx-webgpu-wasm.md).
 
 ---
 

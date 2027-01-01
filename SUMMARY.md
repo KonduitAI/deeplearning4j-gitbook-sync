@@ -45,6 +45,7 @@
   * [DSP Lowering & Delegation Backends](docs/1.0-rewrite/nd4j/samediff/dsp-backends.md)
 * [DSP Execution Engine](docs/1.0-rewrite/nd4j/samediff/dsp.md)
 * [SDX Runtime (C ABI, Mobile & AOT)](docs/1.0-rewrite/nd4j/samediff/sdx-mobile-aot.md)
+  * [SDX WebGPU & WebAssembly Runtime](docs/1.0-rewrite/nd4j/samediff/sdx-webgpu-wasm.md)
 
 ## Generative AI (LLM, VLM, Audio & Diffusion)
 

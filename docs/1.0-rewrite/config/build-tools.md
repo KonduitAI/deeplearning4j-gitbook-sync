@@ -23,7 +23,7 @@ repositories {
 }
 
 ext {
-    dl4jVersion = '1.0.0-rewrite'
+    dl4jVersion = '1.0.0-rewrite-alpha'
 }
 
 dependencies {
@@ -49,7 +49,7 @@ repositories {
     mavenCentral()
 }
 
-val dl4jVersion = "1.0.0-rewrite"
+val dl4jVersion = "1.0.0-rewrite-alpha"
 
 dependencies {
     implementation("org.eclipse.deeplearning4j:deeplearning4j-core:$dl4jVersion")
@@ -141,7 +141,7 @@ See the [Snapshots](./snapshots) page for the full workaround. For production us
 ThisBuild / scalaVersion := "2.13.10"
 ThisBuild / version      := "0.1.0-SNAPSHOT"
 
-lazy val dl4jVersion = "1.0.0-rewrite"
+lazy val dl4jVersion = "1.0.0-rewrite-alpha"
 
 lazy val root = (project in file("."))
   .settings(
@@ -201,8 +201,8 @@ Run with `sbt assembly` to produce a fat JAR.
 (defproject my-dl4j-project "0.1.0-SNAPSHOT"
   :description "DL4J Clojure project"
   :dependencies [[org.clojure/clojure "1.11.1"]
-                 [org.eclipse.deeplearning4j/deeplearning4j-core "1.0.0-rewrite"]
-                 [org.eclipse.deeplearning4j/nd4j-native-platform "1.0.0-rewrite"]
+                 [org.eclipse.deeplearning4j/deeplearning4j-core "1.0.0-rewrite-alpha"]
+                 [org.eclipse.deeplearning4j/nd4j-native-platform "1.0.0-rewrite-alpha"]
                  [ch.qos.logback/logback-classic "1.5.16"]]
   :jvm-opts ["-Xmx4g"
              "-Dorg.bytedeco.javacpp.maxbytes=6g"]
@@ -214,8 +214,8 @@ Run with `sbt assembly` to produce a fat JAR.
 ### Leiningen with GPU
 
 ```clojure
-:dependencies [[org.eclipse.deeplearning4j/deeplearning4j-core "1.0.0-rewrite"]
-               [org.eclipse.deeplearning4j/nd4j-cuda-12.9-platform "1.0.0-rewrite"]]
+:dependencies [[org.eclipse.deeplearning4j/deeplearning4j-core "1.0.0-rewrite-alpha"]
+               [org.eclipse.deeplearning4j/nd4j-cuda-12.9-platform "1.0.0-rewrite-alpha"]]
 ```
 
 ### Leiningen Snapshots
@@ -238,11 +238,11 @@ For Ant-based builds using Ivy, add the following to your `ivy.xml`:
     <dependencies>
         <dependency org="org.eclipse.deeplearning4j"
                     name="deeplearning4j-core"
-                    rev="1.0.0-rewrite"
+                    rev="1.0.0-rewrite-alpha"
                     conf="compile->default"/>
         <dependency org="org.eclipse.deeplearning4j"
                     name="nd4j-native-platform"
-                    rev="1.0.0-rewrite"
+                    rev="1.0.0-rewrite-alpha"
                     conf="compile->default"/>
     </dependencies>
 </ivy-module>

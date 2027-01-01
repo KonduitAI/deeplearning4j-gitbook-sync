@@ -100,7 +100,7 @@ fn main() {
 ### Additional Targets
 
 - **Python (`sdx-runtime-examples/python/basic_usage.py`)** and **C# (`sdx-runtime-examples/csharp/BasicUsage.cs`)** wrap the same `libsdx_runtime` C ABI.
-- **Browser WebAssembly (`sdx-runtime-examples/typescript/wasm/`)** demonstrates compiling and running SDX graphs directly in the browser.
+- **Browser WebAssembly & WebGPU (`sdx-runtime-examples/typescript/wasm/` and `SdxWebRunner`):** Export compiled DSP plans to WebGPU-legal SPIR-V 1.3 (`SDWP v1`) and execute directly in the browser via `sdx-web-runtime` — see [SDX WebGPU & WebAssembly Runtime](../nd4j/samediff/sdx-webgpu-wasm.md).
 - **Android / iOS Accelerator Bundles:** See [Mobile & Standalone SDX Runtime](../nd4j/samediff/sdx-mobile-aot.md) for Vulkan, Hexagon, and Metal/CoreML accelerator packaging (`AAR` / `XCFramework`).
 
 ---

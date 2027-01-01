@@ -24,7 +24,7 @@ For standard macOS Apple Silicon applications, pick the exact `macosx-arm64` cla
 
 ```xml
 <properties>
-  <dl4j.version>1.0.0-rewrite</dl4j.version>
+  <dl4j.version>1.0.0-rewrite-alpha</dl4j.version>
 </properties>
 
 <dependencies>

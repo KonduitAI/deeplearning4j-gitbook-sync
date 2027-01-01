@@ -15,11 +15,11 @@ The rewrite release does not contain a `deeplearning4j-bom`. Declare the version
 
 ```xml
 <properties>
-    <dl4j.version>1.0.0-rewrite</dl4j.version>
+    <dl4j.version>1.0.0-rewrite-alpha</dl4j.version>
 </properties>
 ```
 
-Before the release is published, snapshot consumers can use `1.0.0-SNAPSHOT` and add the Central Portal snapshots repository:
+`1.0.0-rewrite-alpha` is published directly on **Maven Central** (no extra repository configuration required). For bleeding-edge nightly builds ahead of the next release, snapshot consumers can use `1.0.0-SNAPSHOT` and add the Central Portal snapshots repository:
 
 ```xml
 <repository>
@@ -127,7 +127,7 @@ The following `pom.xml` is a minimal but complete starting point for a DL4J proj
     <packaging>jar</packaging>
 
     <properties>
-        <dl4j.version>1.0.0-rewrite</dl4j.version>
+        <dl4j.version>1.0.0-rewrite-alpha</dl4j.version>
         <maven.compiler.source>11</maven.compiler.source>
         <maven.compiler.target>11</maven.compiler.target>
     </properties>

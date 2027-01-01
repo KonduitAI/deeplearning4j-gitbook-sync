@@ -68,7 +68,7 @@ In `1.0.0-M2.1` and earlier releases, artifacts were split across three separate
 
 ```xml
 <properties>
-  <dl4j.version>1.0.0-rewrite</dl4j.version>
+  <dl4j.version>1.0.0-rewrite-alpha</dl4j.version>
 </properties>
 
 <dependencies>
@@ -113,7 +113,7 @@ dependencies {
 **After (`1.0.0-rewrite`):**
 
 ```groovy
-def dl4jVersion = '1.0.0-rewrite'
+def dl4jVersion = '1.0.0-rewrite-alpha'
 
 dependencies {
     implementation "org.eclipse.deeplearning4j:nd4j-api:${dl4jVersion}"

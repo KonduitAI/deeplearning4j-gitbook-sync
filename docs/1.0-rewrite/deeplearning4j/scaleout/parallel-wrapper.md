@@ -16,7 +16,7 @@ Both classes are in the `deeplearning4j-parallelwrapper` module:
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>deeplearning4j-parallel-wrapper</artifactId>
-    <version>1.0.0-rewrite</version>
+    <version>1.0.0-rewrite-alpha</version>
 </dependency>
 ```
 
@@ -401,7 +401,7 @@ For teams with a single 4–8 GPU machine, `ParallelWrapper` provides near-linea
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>deeplearning4j-parallel-wrapper</artifactId>
-    <version>1.0.0-rewrite</version>
+    <version>1.0.0-rewrite-alpha</version>
 </dependency>
 ```
 
