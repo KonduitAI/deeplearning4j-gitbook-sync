@@ -15,7 +15,7 @@ Understanding how those operations execute requires separating **three layers**:
 
 > **Coverage rule:** A lane is only counted as covering an op when that compiler or library **directly compiles or translates the op itself** — falling back to a native `libnd4j` op is **not** counted as lane coverage.
 >
-> **Alpha testing note:** Compiler-table coverage tells you what a lane can lower or emit; hardware validation in `1.0.0-rewrite-alpha` has focused primarily on **NVIDIA CUDA**, **Vulkan**, **Android**, **Intel x86_64 CPUs**, and **ARM64 CPUs** (backends such as Apple Metal/MLX, ZLUDA/ROCm, Level Zero, TPU, and Hexagon remain untested on real hardware in this alpha). See [Hardware Backends](../backends/hardware-backends.md).
+> **Alpha testing note:** Compiler-table coverage tells you what a lane can lower or emit; hardware validation in `1.0.0-rewrite-alpha2` has focused primarily on **NVIDIA CUDA**, **Vulkan**, **Android**, **Intel x86_64 CPUs**, and **ARM64 CPUs** (backends such as Apple Metal/MLX, ZLUDA/ROCm, Level Zero, TPU, and Hexagon remain untested on real hardware in this alpha). See [Hardware Backends](../backends/hardware-backends.md).
 
 ---
 

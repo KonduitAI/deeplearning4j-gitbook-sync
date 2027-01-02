@@ -160,7 +160,7 @@ Requires the UIMA artifact:
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>deeplearning4j-nlp-uima</artifactId>
-    <version>1.0.0-rewrite-alpha</version>
+    <version>1.0.0-rewrite-alpha2</version>
 </dependency>
 ```
 

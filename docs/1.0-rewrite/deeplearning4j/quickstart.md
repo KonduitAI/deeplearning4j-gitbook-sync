@@ -69,7 +69,7 @@ Create a new Maven project, then replace the generated `pom.xml` with the one be
         <java.version>11</java.version>
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
-        <dl4j.version>1.0.0-rewrite-alpha</dl4j.version>
+        <dl4j.version>1.0.0-rewrite-alpha2</dl4j.version>
     </properties>
 
     <dependencies>

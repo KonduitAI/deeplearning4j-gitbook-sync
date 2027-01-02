@@ -40,7 +40,7 @@ SameDiff lives directly inside **`nd4j-api`**, so you only need `nd4j-api` plus 
         <java.version>11</java.version>
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
-        <dl4j.version>1.0.0-rewrite-alpha</dl4j.version>
+        <dl4j.version>1.0.0-rewrite-alpha2</dl4j.version>
         <!-- Swap backend here or via -Dnd4j.backend=...
              Options: nd4j-native-platform (CPU), nd4j-cuda-12.9-platform (NVIDIA),
              nd4j-vulkan-platform (AMD/Intel/NVIDIA/Broadcom V3D/Mobile/MoltenVK),
@@ -81,7 +81,7 @@ SameDiff lives directly inside **`nd4j-api`**, so you only need `nd4j-api` plus 
 </project>
 ```
 
-> **Snapshot builds:** `1.0.0-rewrite-alpha` resolves directly from Maven Central. For optional nightly snapshots, set `<dl4j.version>1.0.0-SNAPSHOT</dl4j.version>` and add the Central Portal snapshots repository (`https://central.sonatype.com/repository/maven-snapshots/`). See [Maven Setup](../../config/maven.md).
+> **Snapshot builds:** `1.0.0-rewrite-alpha2` resolves directly from Maven Central. For optional nightly snapshots, set `<dl4j.version>1.0.0-SNAPSHOT</dl4j.version>` and add the Central Portal snapshots repository (`https://central.sonatype.com/repository/maven-snapshots/`). See [Maven Setup](../../config/maven.md).
 
 ---
 

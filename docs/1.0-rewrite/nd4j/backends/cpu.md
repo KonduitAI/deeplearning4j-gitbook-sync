@@ -16,7 +16,7 @@ The simplest setup uses the `-platform` artifact, which bundles natives for all 
 
 ```xml
 <properties>
-  <dl4j.version>1.0.0-rewrite-alpha</dl4j.version>
+  <dl4j.version>1.0.0-rewrite-alpha2</dl4j.version>
 </properties>
 
 <dependencies>
@@ -59,7 +59,7 @@ The `1.0.0-rewrite` release does not ship a separate BOM artifact. Define a sing
 
 ```xml
 <properties>
-  <dl4j.version>1.0.0-rewrite-alpha</dl4j.version>
+  <dl4j.version>1.0.0-rewrite-alpha2</dl4j.version>
 </properties>
 
 <dependencies>
@@ -359,8 +359,8 @@ If initialization fails, the most common causes are:
 
 | Goal | Setting |
 |---|---|
-| Add CPU backend (all platforms) | `org.eclipse.deeplearning4j:nd4j-native-platform:1.0.0-rewrite-alpha` |
-| Add CPU backend (Linux x86_64 only) | `org.eclipse.deeplearning4j:nd4j-native:1.0.0-rewrite-alpha:linux-x86_64` |
+| Add CPU backend (all platforms) | `org.eclipse.deeplearning4j:nd4j-native-platform:1.0.0-rewrite-alpha2` |
+| Add CPU backend (Linux x86_64 only) | `org.eclipse.deeplearning4j:nd4j-native:1.0.0-rewrite-alpha2:linux-x86_64` |
 | Enable AVX2 via system property | `-Djavacpp.platform.extension=-avx2` |
 | Enable AVX-512 via system property | `-Djavacpp.platform.extension=-avx512` |
 | Set OpenMP thread count | `export OMP_NUM_THREADS=N` or `Nd4j.setNumThreads(N)` |

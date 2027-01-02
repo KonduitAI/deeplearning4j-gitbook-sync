@@ -12,7 +12,7 @@ Add the following to your `pom.xml`. You need the core platform bundle and a bac
 
 ```xml
 <properties>
-  <dl4j.version>1.0.0-rewrite-alpha</dl4j.version>
+  <dl4j.version>1.0.0-rewrite-alpha2</dl4j.version>
 </properties>
 
 <dependencies>

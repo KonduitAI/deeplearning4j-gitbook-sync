@@ -9,7 +9,7 @@ In Deeplearning4j `1.0.0-rewrite`, **SDX** (**SameDiff Execution** runtime) is t
 
 > **The short mental model:** Use **SameDiff + DSP** on the JVM to *build, import, train, and compile* a model into a portable `.sdz` / SDX bundle. Use **SDX** to *ship and run* that bundle in production — with strict ahead-of-time (AOT) guarantees on mobile, zero duplicated inference/sampling code across platforms, and no JVM required at deployment time.
 >
-> **Alpha Performance & Platform Testing Disclaimer (`1.0.0-rewrite-alpha`):** SDX is an early alpha feature and performance optimization is ongoing — alpha throughput, latency, and startup figures are not final. Validation so far has focused primarily on **Android** (ARM64 CPU / Vulkan / Tensor G3), **NVIDIA CUDA**, **Vulkan**, **Intel x86_64 CPUs**, and **ARM64 CPUs**. **iOS / Apple Metal** (`ios-arm64-metal-xcframework`) and **Qualcomm Hexagon** SDX targets are **untested on real hardware** in this alpha.
+> **Alpha Performance & Platform Testing Disclaimer (`1.0.0-rewrite-alpha2`):** SDX is an early alpha feature and performance optimization is ongoing — alpha throughput, latency, and startup figures are not final. Validation so far has focused primarily on **Android** (ARM64 CPU / Vulkan / Tensor G3), **NVIDIA CUDA**, **Vulkan**, **Intel x86_64 CPUs**, and **ARM64 CPUs**. **iOS / Apple Metal** (`ios-arm64-metal-xcframework`) and **Qualcomm Hexagon** SDX targets are **untested on real hardware** in this alpha.
 
 ---
 
@@ -445,7 +445,7 @@ repositories {
 }
 
 dependencies {
-    def dl4jVersion = "1.0.0-rewrite-alpha" // or "1.0.0-SNAPSHOT"
+    def dl4jVersion = "1.0.0-rewrite-alpha2" // or "1.0.0-SNAPSHOT"
 
     // Pick the accelerator AAR matching your target device fleet:
     implementation "org.eclipse.deeplearning4j:nd4j-sdx:${dl4jVersion}:android-arm64-vulkan@aar"

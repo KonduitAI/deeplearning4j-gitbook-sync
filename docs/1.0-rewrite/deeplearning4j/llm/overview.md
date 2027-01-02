@@ -30,7 +30,7 @@ Add the application module you need and one ND4J backend. `samediff-llm` already
 
 ```xml
 <properties>
-    <dl4j.version>1.0.0-rewrite-alpha</dl4j.version>
+    <dl4j.version>1.0.0-rewrite-alpha2</dl4j.version>
     <javacpp.platform>linux-x86_64</javacpp.platform>
 </properties>
 

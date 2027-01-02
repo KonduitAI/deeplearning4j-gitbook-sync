@@ -5,7 +5,7 @@ description: "Running ND4J on AMD GPUs via ZLUDA and bundled ROCm runtimes — R
 
 # ZLUDA / AMD ROCm Backend (`nd4j-zluda-12.9`)
 
-> **Alpha Status — Untested / Experimental & Performance Disclaimer (`1.0.0-rewrite-alpha`):** `nd4j-zluda-12.9` is **untested on real AMD ROCm hardware** in this alpha and should be treated as experimental. Alpha testing has focused primarily on NVIDIA CUDA, Vulkan, Android, Intel x86_64 CPUs, and ARM64 CPUs, and performance tuning is still in progress across all backends. On AMD GPUs, [`nd4j-vulkan-platform`](./vulkan.md) is the more actively tested GPU path in this alpha.
+> **Alpha Status — Untested / Experimental & Performance Disclaimer (`1.0.0-rewrite-alpha2`):** `nd4j-zluda-12.9` is **untested on real AMD ROCm hardware** in this alpha and should be treated as experimental. Alpha testing has focused primarily on NVIDIA CUDA, Vulkan, Android, Intel x86_64 CPUs, and ARM64 CPUs, and performance tuning is still in progress across all backends. On AMD GPUs, [`nd4j-vulkan-platform`](./vulkan.md) is the more actively tested GPU path in this alpha.
 
 `nd4j-zluda-12.9` brings ND4J's CUDA 12.9 execution stack to **AMD Radeon and Instinct GPUs** through **ZLUDA** (`v7-preview.8`). Each published native JAR is **self-contained**: it bundles `libnd4jcuda`, the ZLUDA CUDA-to-HIP/ROCm translation layer, and the matching user-space ROCm libraries (`libamdhip64`, `rocBLAS`, `hipBLASLt`, `rocSPARSE`, `MIOpen`, and `shared-runtime-manifest.txt`) so you do **not** add `nd4j-cuda-12.9` alongside it.
 
@@ -21,7 +21,7 @@ See [Backend Classifiers & `-compile` Variants](./classifiers.md) for general cl
 
 ```xml
 <properties>
-  <dl4j.version>1.0.0-rewrite-alpha</dl4j.version>
+  <dl4j.version>1.0.0-rewrite-alpha2</dl4j.version>
 </properties>
 
 <dependencies>

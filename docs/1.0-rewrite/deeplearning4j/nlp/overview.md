@@ -163,7 +163,7 @@ All NLP classes live in the `deeplearning4j-nlp` artifact:
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>deeplearning4j-nlp</artifactId>
-    <version>1.0.0-rewrite-alpha</version>
+    <version>1.0.0-rewrite-alpha2</version>
 </dependency>
 ```
 
@@ -173,7 +173,7 @@ UIMA-based components require the additional `deeplearning4j-nlp-uima` artifact:
 <dependency>
     <groupId>org.eclipse.deeplearning4j</groupId>
     <artifactId>deeplearning4j-nlp-uima</artifactId>
-    <version>1.0.0-rewrite-alpha</version>
+    <version>1.0.0-rewrite-alpha2</version>
 </dependency>
 ```
 

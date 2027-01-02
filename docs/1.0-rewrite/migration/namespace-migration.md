@@ -1,14 +1,14 @@
 ---
 title: "Namespace Migration (org.nd4j / org.datavec / org.deeplearning4j → org.eclipse.deeplearning4j)"
-description: "Migrating Maven/Gradle coordinates to org.eclipse.deeplearning4j today in 1.0.0-rewrite-alpha and preparing for the upcoming post-alpha full project Java package renamespacing"
+description: "Migrating Maven/Gradle coordinates to org.eclipse.deeplearning4j today in 1.0.0-rewrite-alpha2 and preparing for the upcoming post-alpha full project Java package renamespacing"
 ---
 
 # Namespace Migration: Legacy Namespaces → `org.eclipse.deeplearning4j`
 
 > **Upcoming Renamespacing Announcement (Post-Alpha):**
-> In **`1.0.0-rewrite-alpha`**, all **Maven/Gradle `groupId` coordinates** across the entire project have already been unified under **`org.eclipse.deeplearning4j`**, and all new rewrite modules (`samediff-llm`, `samediff-vlm`, `samediff-audio`, `samediff-pipeline-*`, `nd4j-tokenizers`, `sdx-aot`, `omnihub`) already use **`org.eclipse.deeplearning4j.*`** Java packages.
+> In **`1.0.0-rewrite-alpha2`**, all **Maven/Gradle `groupId` coordinates** across the entire project have already been unified under **`org.eclipse.deeplearning4j`**, and all new rewrite modules (`samediff-llm`, `samediff-vlm`, `samediff-audio`, `samediff-pipeline-*`, `nd4j-tokenizers`, `sdx-aot`, `omnihub`) already use **`org.eclipse.deeplearning4j.*`** Java packages.
 >
-> **Immediately after the `1.0.0-rewrite-alpha` release**, the project will complete **full Java package renamespacing across the entire codebase**: every remaining legacy package root (`org.nd4j.*`, `org.datavec.*`, `org.deeplearning4j.*`, and `org.python4j.*`) — along with JPMS module descriptors and SPI service files — will move under **`org.eclipse.deeplearning4j.*`** to conform to Eclipse Foundation namespace policy. Plan for a mechanical import migration when upgrading from `1.0.0-rewrite-alpha` to subsequent `1.0.0-rewrite` milestones/GA.
+> **Immediately after the `1.0.0-rewrite-alpha2` release**, the project will complete **full Java package renamespacing across the entire codebase**: every remaining legacy package root (`org.nd4j.*`, `org.datavec.*`, `org.deeplearning4j.*`, and `org.python4j.*`) — along with JPMS module descriptors and SPI service files — will move under **`org.eclipse.deeplearning4j.*`** to conform to Eclipse Foundation namespace policy. Plan for a mechanical import migration when upgrading from `1.0.0-rewrite-alpha2` to subsequent `1.0.0-rewrite` milestones/GA.
 
 ---
 
@@ -18,18 +18,18 @@ To let the community test the `1.0.0-rewrite` execution engine (SameDiff, DSP, m
 
 | Phase | Release | What Changes | What Stays Compatible |
 |---|---|---|---|
-| **Phase 1 (Now)** | `1.0.0-rewrite-alpha` | **All Maven/Gradle `groupId`s** move to `org.eclipse.deeplearning4j`. All **new rewrite modules** use `org.eclipse.deeplearning4j.*` Java packages. | Existing core Java packages (`org.nd4j.*`, `org.datavec.*`, `org.deeplearning4j.*`) remain unchanged for the alpha so existing Java imports continue to compile while you validate coordinates, classifiers, and runtime behavior. |
+| **Phase 1 (Now)** | `1.0.0-rewrite-alpha2` | **All Maven/Gradle `groupId`s** move to `org.eclipse.deeplearning4j`. All **new rewrite modules** use `org.eclipse.deeplearning4j.*` Java packages. | Existing core Java packages (`org.nd4j.*`, `org.datavec.*`, `org.deeplearning4j.*`) remain unchanged for the alpha so existing Java imports continue to compile while you validate coordinates, classifiers, and runtime behavior. |
 | **Phase 2 (Post-Alpha)** | First post-alpha `1.0.0-rewrite` release | **Every remaining Java package in the entire project** (`org.nd4j.*`, `org.datavec.*`, `org.deeplearning4j.*`, `org.python4j.*`), JPMS `module-info.java` exports, and `META-INF/services/*` SPI descriptors renamespace under `org.eclipse.deeplearning4j.*`. | Maven/Gradle `groupId` (`org.eclipse.deeplearning4j`) and artifact IDs remain unchanged — no second coordinate churn. |
 
 ---
 
 ## 2. Phase 1 (Required Now): Migrating Maven & Gradle `groupId`s
 
-In `1.0.0-M2.1` and earlier releases, artifacts were split across three separate `groupId`s: `org.nd4j`, `org.datavec`, and `org.deeplearning4j`. In `1.0.0-rewrite-alpha` and all future releases, **every artifact uses `<groupId>org.eclipse.deeplearning4j</groupId>`**.
+In `1.0.0-M2.1` and earlier releases, artifacts were split across three separate `groupId`s: `org.nd4j`, `org.datavec`, and `org.deeplearning4j`. In `1.0.0-rewrite-alpha2` and all future releases, **every artifact uses `<groupId>org.eclipse.deeplearning4j</groupId>`**.
 
 ### Coordinate Mapping Table
 
-| Legacy `groupId` (`1.0.0-M2.1` and earlier) | New `groupId` (`1.0.0-rewrite-alpha+`) | Example Artifacts |
+| Legacy `groupId` (`1.0.0-M2.1` and earlier) | New `groupId` (`1.0.0-rewrite-alpha2+`) | Example Artifacts |
 |---|---|---|
 | `org.nd4j` | `org.eclipse.deeplearning4j` | `nd4j-api`, `nd4j-common`, `nd4j-native-platform`, `nd4j-native`, `nd4j-cuda-12.9-platform`, `nd4j-vulkan-platform`, `nd4j-zluda-12.9-platform`, `nd4j-sdx`, `nd4j-ggml`, `nd4j-onnxruntime`, `nd4j-tensorflow`, `nd4j-torchscript` |
 | `org.datavec` | `org.eclipse.deeplearning4j` | `datavec-api`, `datavec-local`, `datavec-data-image`, `datavec-arrow`, `datavec-excel`, `datavec-jdbc` |
@@ -68,7 +68,7 @@ In `1.0.0-M2.1` and earlier releases, artifacts were split across three separate
 
 ```xml
 <properties>
-  <dl4j.version>1.0.0-rewrite-alpha</dl4j.version>
+  <dl4j.version>1.0.0-rewrite-alpha2</dl4j.version>
 </properties>
 
 <dependencies>
@@ -113,7 +113,7 @@ dependencies {
 **After (`1.0.0-rewrite`):**
 
 ```groovy
-def dl4jVersion = '1.0.0-rewrite-alpha'
+def dl4jVersion = '1.0.0-rewrite-alpha2'
 
 dependencies {
     implementation "org.eclipse.deeplearning4j:nd4j-api:${dl4jVersion}"
@@ -137,11 +137,11 @@ dependencies {
 
 ---
 
-## 3. Java Package Status in `1.0.0-rewrite-alpha` vs. Post-Alpha
+## 3. Java Package Status in `1.0.0-rewrite-alpha2` vs. Post-Alpha
 
 ### Modules Already Using `org.eclipse.deeplearning4j.*` Today
 
-If you use any of the new rewrite modules in `1.0.0-rewrite-alpha`, your Java imports **already** target `org.eclipse.deeplearning4j.*` and will not break in Phase 2:
+If you use any of the new rewrite modules in `1.0.0-rewrite-alpha2`, your Java imports **already** target `org.eclipse.deeplearning4j.*` and will not break in Phase 2:
 
 | Module(s) | Current Java Package Root (Already Migrated) |
 |---|---|
@@ -153,11 +153,11 @@ If you use any of the new rewrite modules in `1.0.0-rewrite-alpha`, your Java im
 | `omnihub` | `org.eclipse.deeplearning4j.omnihub.*` |
 | `sdx-aot` | `org.eclipse.deeplearning4j.sdx.*` |
 
-### Modules Renamespacing Immediately After `1.0.0-rewrite-alpha`
+### Modules Renamespacing Immediately After `1.0.0-rewrite-alpha2`
 
-The following legacy package roots stay intact during `1.0.0-rewrite-alpha` and will be migrated under `org.eclipse.deeplearning4j.*` immediately after the alpha release:
+The following legacy package roots stay intact during `1.0.0-rewrite-alpha2` and will be migrated under `org.eclipse.deeplearning4j.*` immediately after the alpha release:
 
-| Current Package Root (`1.0.0-rewrite-alpha`) | Modules Covered | Post-Alpha Target Namespace |
+| Current Package Root (`1.0.0-rewrite-alpha2`) | Modules Covered | Post-Alpha Target Namespace |
 |---|---|---|
 | `org.nd4j.*` | `nd4j-api`, `nd4j-common`, `nd4j-native`, `nd4j-cuda-*`, `nd4j-vulkan`, `nd4j-zluda-*`, `nd4j-metal`, `nd4j-levelzero`, `nd4j-tpu`, `nd4j-hexagon`, `nd4j-sdx`, `nd4j-ggml`, `nd4j-onnxruntime`, `nd4j-tensorflow*`, `nd4j-torchscript`, `nd4j-serde` | `org.eclipse.deeplearning4j.nd4j.*` |
 | `org.datavec.*` | `datavec-api`, `datavec-local`, `datavec-data-*`, `datavec-arrow`, `datavec-excel`, `datavec-jdbc` | `org.eclipse.deeplearning4j.datavec.*` |
@@ -170,7 +170,7 @@ The following legacy package roots stay intact during `1.0.0-rewrite-alpha` and 
 
 ## 4. How to Prepare Your Codebase Today
 
-Follow these four practices during `1.0.0-rewrite-alpha` so the post-alpha Java package rename is a 5-minute automated import update:
+Follow these four practices during `1.0.0-rewrite-alpha2` so the post-alpha Java package rename is a 5-minute automated import update:
 
 1. **Always use `import` statements — never inline fully-qualified class names** in Java source files. Clean `import` blocks update automatically with a single IDE/regex/OpenRewrite pass.
 2. **Avoid hardcoding package strings** in `Class.forName(...)`, Spring `@ComponentScan`, custom Jackson `@JsonTypeInfo` class-name discriminators, or Logback `<logger name="org.nd4j..."/>` rules without centralizing them.

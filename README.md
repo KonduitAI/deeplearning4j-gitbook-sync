@@ -9,13 +9,13 @@ Eclipse Deeplearning4j (1.0.0-rewrite) is an open-source deep learning and scien
 
 > **SameDiff vs. Classic DL4J (`MultiLayerNetwork` / `ComputationGraph`):** New projects — especially custom architectures, transformers/LLMs/VLMs, model imports, and DSP-accelerated serving — should start with **[SameDiff](docs/1.0-rewrite/nd4j/samediff/quickstart.md)**. Existing `MultiLayerNetwork` / `ComputationGraph` users can follow the **[Classic DL4J → SameDiff Migration Guide](docs/1.0-rewrite/migration/dl4j-to-samediff.md)** and **[Namespace Migration Guide](docs/1.0-rewrite/migration/namespace-migration.md)** (including the upcoming post-alpha full-project renamespacing to `org.eclipse.deeplearning4j`).
 >
-> **Alpha Performance & Backend Testing Disclaimer (`1.0.0-rewrite-alpha`):** The `1.0.0-rewrite-alpha` release is an early preview focused on architecture, correctness, and packaging — **performance optimization is still actively underway**, so alpha throughput, latency, and cold-start compilation times should not be treated as representative of final release performance. In addition, testing so far has focused primarily on **NVIDIA CUDA**, **Vulkan**, **Android**, **Intel x86_64 CPUs**, and **ARM64 CPUs**. Other backends — including **Apple Metal / MPS / MLX (macOS & iOS)**, **AMD ROCm / ZLUDA**, **Intel Level Zero**, **Google Cloud TPU**, and **Qualcomm Hexagon** — are **untested or experimental** in this alpha even where CI builds or packages artifacts for them. See the [Release Notes](docs/1.0-rewrite/release-notes/1.0.0-rewrite.md) and [Hardware Backends](docs/1.0-rewrite/nd4j/backends/hardware-backends.md) for current backend status.
+> **Alpha Performance & Backend Testing Disclaimer (`1.0.0-rewrite-alpha2`):** The `1.0.0-rewrite-alpha2` release is an early preview focused on architecture, correctness, and packaging — **performance optimization is still actively underway**, so alpha throughput, latency, and cold-start compilation times should not be treated as representative of final release performance. In addition, testing so far has focused primarily on **NVIDIA CUDA**, **Vulkan**, **Android**, **Intel x86_64 CPUs**, and **ARM64 CPUs**. Other backends — including **Apple Metal / MPS / MLX (macOS & iOS)**, **AMD ROCm / ZLUDA**, **Intel Level Zero**, **Google Cloud TPU**, and **Qualcomm Hexagon** — are **untested or experimental** in this alpha even where CI builds or packages artifacts for them. See the [Release Notes](docs/1.0-rewrite/release-notes/1.0.0-rewrite.md) and [Hardware Backends](docs/1.0-rewrite/nd4j/backends/hardware-backends.md) for current backend status.
 
 ## Upgrading from 1.0.0-M2.1 or Classic DL4J?
 
 If you are coming from `1.0.0-M2.1` (or earlier) and wondering why Maven `groupId`s, backend classifiers, or API entry points changed, start with these migration guides:
 
-- **[Namespace Migration (`org.nd4j` / `org.datavec` / `org.deeplearning4j` → `org.eclipse.deeplearning4j`)](docs/1.0-rewrite/migration/namespace-migration.md)** — how to migrate Maven/Gradle `groupId`s now for `1.0.0-rewrite-alpha`, plus the announcement and prep checklist for the **upcoming full-project Java package renamespacing after the alpha release**
+- **[Namespace Migration (`org.nd4j` / `org.datavec` / `org.deeplearning4j` → `org.eclipse.deeplearning4j`)](docs/1.0-rewrite/migration/namespace-migration.md)** — how to migrate Maven/Gradle `groupId`s now for `1.0.0-rewrite-alpha2`, plus the announcement and prep checklist for the **upcoming full-project Java package renamespacing after the alpha release**
 - **[Migrating from Classic DL4J (`MultiLayerNetwork` / `ComputationGraph`) to SameDiff](docs/1.0-rewrite/migration/dl4j-to-samediff.md)** — convert existing trained models with `toSameDiff()` or rewrite MLP, CNN, DAG, and RNN models natively in SameDiff to unlock DSP
 - **[Backend Classifiers & `-compile` Variants](docs/1.0-rewrite/nd4j/backends/classifiers.md)** — how `nd4j-*` artifacts, `<os>-<arch>` classifiers, `-Djavacpp.platform.extension`, and `-compile` vs. base work on every backend
 
@@ -80,11 +80,11 @@ Before diving into specific libraries, review the foundational concepts:
 
 ## Versions
 
-This branch documents the **Eclipse Deeplearning4j `1.0.0-rewrite`** release line. **`1.0.0-rewrite-alpha` is now published on Maven Central** (`org.eclipse.deeplearning4j`), and the [`deeplearning4j-examples`](https://github.com/deeplearning4j/deeplearning4j-examples) `master` branch targets `1.0.0-rewrite-alpha` (with legacy `1.0.0-M2.1` examples preserved on the [`1.0.0-M2.1`](https://github.com/deeplearning4j/deeplearning4j-examples/tree/1.0.0-M2.1) branch).
+This branch documents the **Eclipse Deeplearning4j `1.0.0-rewrite`** release line. **`1.0.0-rewrite-alpha2` is now published on Maven Central** (`org.eclipse.deeplearning4j`), and the [`deeplearning4j-examples`](https://github.com/deeplearning4j/deeplearning4j-examples) `master` branch targets `1.0.0-rewrite-alpha2` (with legacy `1.0.0-M2.1` examples preserved on the [`1.0.0-M2.1`](https://github.com/deeplearning4j/deeplearning4j-examples/tree/1.0.0-M2.1) branch).
 
 | Version | Status | Docs |
 |---------|--------|------|
-| **1.0.0-rewrite-alpha** | **Published on Maven Central**; current branch | You are here — see the [release notes](docs/1.0-rewrite/release-notes/1.0.0-rewrite.md) and [Maven setup](docs/1.0-rewrite/config/maven.md) |
+| **1.0.0-rewrite-alpha2** | **Published on Maven Central**; current branch | You are here — see the [release notes](docs/1.0-rewrite/release-notes/1.0.0-rewrite.md) and [Maven setup](docs/1.0-rewrite/config/maven.md) |
 | 1.0.0-SNAPSHOT | Optional nightly development artifacts for the rewrite line | [Snapshot setup](docs/1.0-rewrite/config/snapshots.md) |
 | 1.0.0-M2.1 | Previous stable documentation line | [Release notes](docs/1.0-rewrite/release-notes/1.0.0-m2.1.md) |
 | 1.0.0-M1.1 | Previous | [View docs](https://deeplearning4j.konduit.ai/v/en-1.0.0-m1.1/) |

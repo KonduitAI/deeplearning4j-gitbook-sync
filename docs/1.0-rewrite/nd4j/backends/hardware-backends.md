@@ -9,7 +9,7 @@ Deeplearning4j 1.0.0-rewrite extends ND4J's backend system well beyond the origi
 
 This page documents how hardware architectures, ND4J backend artifacts/classifiers, and DSP execution modes line up. For the full classifier & `-compile` reference see [Backend Classifiers & `-compile` Variants](./classifiers.md), or jump straight to a backend guide: [CPU](./cpu.md), [CUDA](./cuda.md), [Vulkan](./vulkan.md), [ZLUDA / ROCm](./zluda.md), [Apple Metal & MPS/MLX](./metal.md), [Intel Level Zero](./levelzero.md), [Google Cloud TPU](./tpu.md), or [Qualcomm Hexagon](./hexagon.md).
 
-> **Alpha Testing & Performance Disclaimer (`1.0.0-rewrite-alpha`):**
+> **Alpha Testing & Performance Disclaimer (`1.0.0-rewrite-alpha2`):**
 > - **Actively tested in alpha:** **NVIDIA CUDA**, **Vulkan** (desktop, Broadcom V3D, Android), **Android** (ARM64 CPU / Vulkan / SDX), **Intel x86_64 CPUs**, and **ARM64 CPUs**.
 > - **Untested / experimental in alpha:** **Apple Metal & MPS/MLX** (macOS & iOS), **AMD ROCm via ZLUDA**, **Intel Level Zero**, **Google Cloud TPU (PJRT)**, and **Qualcomm Hexagon NPU**. Even where CI builds and publishes artifacts for these targets, they have **not yet been validated end-to-end on real hardware**.
 > - **Performance caveat:** Performance tuning across all backends is ongoing in the alpha. Expect unfinished optimizations on some kernels/op paths and one-time compilation overhead until disk caches warm up; do not treat alpha numbers as final release performance.
@@ -285,7 +285,7 @@ The rewrite introduces centralized cuDNN handle caching keyed by CUDA stream. Ea
 <dependency>
   <groupId>org.eclipse.deeplearning4j</groupId>
   <artifactId>nd4j-cuda-12.9-platform</artifactId>
-  <version>1.0.0-rewrite-alpha</version>
+  <version>1.0.0-rewrite-alpha2</version>
 </dependency>
 ```
 
@@ -329,7 +329,7 @@ TPU support requires:
 <dependency>
   <groupId>org.eclipse.deeplearning4j</groupId>
   <artifactId>nd4j-tpu</artifactId>
-  <version>1.0.0-rewrite-alpha</version>
+  <version>1.0.0-rewrite-alpha2</version>
 </dependency>
 ```
 
@@ -403,7 +403,7 @@ QNN setup requires:
 <dependency>
   <groupId>org.eclipse.deeplearning4j</groupId>
   <artifactId>nd4j-hexagon</artifactId>
-  <version>1.0.0-rewrite-alpha</version>
+  <version>1.0.0-rewrite-alpha2</version>
 </dependency>
 ```
 
@@ -455,7 +455,7 @@ From the Java side there is no configuration change; just add the CUDA backend d
 <dependency>
   <groupId>org.eclipse.deeplearning4j</groupId>
   <artifactId>nd4j-cuda-12.9-platform</artifactId>
-  <version>1.0.0-rewrite-alpha</version>
+  <version>1.0.0-rewrite-alpha2</version>
 </dependency>
 ```
 
@@ -474,7 +474,7 @@ Build support is provided by `BuildSDX.cmake`. No separate Java configuration is
 <dependency>
   <groupId>org.eclipse.deeplearning4j</groupId>
   <artifactId>nd4j-sdx</artifactId>
-  <version>1.0.0-rewrite-alpha</version>
+  <version>1.0.0-rewrite-alpha2</version>
 </dependency>
 ```
 
@@ -559,7 +559,7 @@ ACL support is included in the ARM64 variant of `nd4j-native`. On AArch64 Linux 
 <dependency>
   <groupId>org.eclipse.deeplearning4j</groupId>
   <artifactId>nd4j-native</artifactId>
-  <version>1.0.0-rewrite-alpha</version>
+  <version>1.0.0-rewrite-alpha2</version>
   <classifier>linux-arm64</classifier>
 </dependency>
 ```
@@ -631,7 +631,7 @@ The GGML backend sits alongside the standard `nd4j-native` execution path. When 
 <dependency>
   <groupId>org.eclipse.deeplearning4j</groupId>
   <artifactId>nd4j-ggml</artifactId>
-  <version>1.0.0-rewrite-alpha</version>
+  <version>1.0.0-rewrite-alpha2</version>
 </dependency>
 ```
 
@@ -652,7 +652,7 @@ The MLIR JIT path is transparent to the Java layer. Ops dispatched through SameD
 <dependency>
   <groupId>org.eclipse.deeplearning4j</groupId>
   <artifactId>nd4j-mps</artifactId>
-  <version>1.0.0-rewrite-alpha</version>
+  <version>1.0.0-rewrite-alpha2</version>
 </dependency>
 ```
 

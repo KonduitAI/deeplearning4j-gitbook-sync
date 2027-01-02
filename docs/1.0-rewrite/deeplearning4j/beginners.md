@@ -98,7 +98,7 @@ For most applications, you will interact primarily with DL4J and DataVec. ND4J i
 
 2. **Start with the SameDiff Quickstart** — Follow the [SameDiff Quickstart](../nd4j/samediff/quickstart.md) to define, train, save, and run a DSP-compiled neural network with only `nd4j-api` + a hardware backend.
 
-3. **Clone the examples repository (`master` targets `1.0.0-rewrite-alpha`)** — The fastest way to see runnable code:
+3. **Clone the examples repository (`master` targets `1.0.0-rewrite-alpha2`)** — The fastest way to see runnable code:
    ```
    git clone https://github.com/deeplearning4j/deeplearning4j-examples.git
    ```

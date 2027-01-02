@@ -19,7 +19,7 @@ Unlike `nd4j-native-platform` (which pulls every OS/arch classifier), `nd4j-vulk
 
 ```xml
 <properties>
-  <dl4j.version>1.0.0-rewrite-alpha</dl4j.version>
+  <dl4j.version>1.0.0-rewrite-alpha2</dl4j.version>
 </properties>
 
 <dependencies>

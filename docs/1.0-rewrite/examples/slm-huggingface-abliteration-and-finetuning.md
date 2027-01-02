@@ -10,7 +10,7 @@ This guide walks through two complete, practical workflows on **small language m
 1. **Training-Free Abliteration (`AbliterationWorkflow`)** — probe contrastive prompt activations in the residual stream and orthogonalize target weight matrices in-place to remove an unwanted behavioral direction without running backpropagation.
 2. **LoRA / QLoRA Supervised Fine-Tuning (`PeftModel` + `SFTTrainingPipeline` / `TrainingConfig`)** — adapt the imported (or freshly abliterated) SLM to your domain or chat style, then merge adapters back into a single deployable `.sdz` model.
 
-> **Alpha Note (`1.0.0-rewrite-alpha`):** Performance tuning is still actively underway in the alpha, and testing has focused primarily on **NVIDIA CUDA**, **Vulkan**, **Android**, **Intel x86_64 CPUs**, and **ARM64 CPUs**. See [Hardware Backends](../nd4j/backends/hardware-backends.md) for current backend testing status.
+> **Alpha Note (`1.0.0-rewrite-alpha2`):** Performance tuning is still actively underway in the alpha, and testing has focused primarily on **NVIDIA CUDA**, **Vulkan**, **Android**, **Intel x86_64 CPUs**, and **ARM64 CPUs**. See [Hardware Backends](../nd4j/backends/hardware-backends.md) for current backend testing status.
 
 ---
 
@@ -51,7 +51,7 @@ Use `org.eclipse.deeplearning4j` coordinates and pick the `-compile` classifier 
 
 ```xml
 <properties>
-  <dl4j.version>1.0.0-rewrite-alpha</dl4j.version>
+  <dl4j.version>1.0.0-rewrite-alpha2</dl4j.version>
 </properties>
 
 <dependencies>

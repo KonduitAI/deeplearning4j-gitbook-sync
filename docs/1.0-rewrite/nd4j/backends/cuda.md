@@ -16,7 +16,7 @@ Unlike most Maven artifacts, the CUDA toolkit version is encoded directly in the
 
 ```xml
 <properties>
-  <dl4j.version>1.0.0-rewrite-alpha</dl4j.version>
+  <dl4j.version>1.0.0-rewrite-alpha2</dl4j.version>
 </properties>
 
 <dependencies>
@@ -110,7 +110,7 @@ The `1.0.0-rewrite` release does not ship a separate BOM artifact. Declare a sin
 
 ```xml
 <properties>
-  <dl4j.version>1.0.0-rewrite-alpha</dl4j.version>
+  <dl4j.version>1.0.0-rewrite-alpha2</dl4j.version>
 </properties>
 
 <dependencies>
@@ -388,7 +388,7 @@ CUDA kernels achieve full GPU occupancy only when there are enough parallel work
 
 | Goal | Setting |
 |---|---|
-| Add CUDA 12.9 backend (all platforms, includes cuDNN 9.10 support) | `org.eclipse.deeplearning4j:nd4j-cuda-12.9-platform:1.0.0-rewrite-alpha` |
+| Add CUDA 12.9 backend (all platforms, includes cuDNN 9.10 support) | `org.eclipse.deeplearning4j:nd4j-cuda-12.9-platform:1.0.0-rewrite-alpha2` |
 | Add CUDA 12.6 or 13.1 backend (`13.1` includes `linux-arm64`) | `org.eclipse.deeplearning4j:nd4j-cuda-12.6-platform` / `nd4j-cuda-13.1-platform` |
 | Limit VRAM usage | `-Dorg.bytedeco.javacpp.maxbytes=Ng` |
 | Enable multi-GPU | `CudaEnvironment.getInstance().getConfiguration().allowMultiGPU(true)` |

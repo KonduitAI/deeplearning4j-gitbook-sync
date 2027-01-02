@@ -9,7 +9,7 @@ In Deeplearning4j `1.0.0-rewrite`, Java API JARs are platform-neutral while nati
 
 This page explains how classifier coordinates are constructed, how `-platform` aggregators differ from explicit `<classifier>` dependencies, how `nd4j-sdx` avoids classifier collisions across backends, and exactly what **`-compile` vs. base (no `-compile`)** means on every backend.
 
-> **Alpha Testing & Performance Disclaimer (`1.0.0-rewrite-alpha`):** A published classifier means CI built and packaged that target, **not** that every backend is hardware-validated or fully tuned. In this alpha, testing has focused primarily on **NVIDIA CUDA**, **Vulkan**, **Android**, **Intel x86_64 CPUs**, and **ARM64 CPUs**. Backends such as **Apple Metal / MPS / MLX**, **ZLUDA / AMD ROCm**, **Intel Level Zero**, **Google Cloud TPU**, and **Qualcomm Hexagon** are **untested or experimental**, and performance optimization is still in progress across all backends.
+> **Alpha Testing & Performance Disclaimer (`1.0.0-rewrite-alpha2`):** A published classifier means CI built and packaged that target, **not** that every backend is hardware-validated or fully tuned. In this alpha, testing has focused primarily on **NVIDIA CUDA**, **Vulkan**, **Android**, **Intel x86_64 CPUs**, and **ARM64 CPUs**. Backends such as **Apple Metal / MPS / MLX**, **ZLUDA / AMD ROCm**, **Intel Level Zero**, **Google Cloud TPU**, and **Qualcomm Hexagon** are **untested or experimental**, and performance optimization is still in progress across all backends.
 
 ## 1. Anatomy of a Backend Dependency
 
@@ -82,11 +82,11 @@ When you know the target OS/architecture — or whenever you want a non-base var
 </dependencies>
 ```
 
-### Maven Central Modular Helper Artifact IDs (`1.0.0-rewrite-alpha`)
+### Maven Central Modular Helper Artifact IDs (`1.0.0-rewrite-alpha2`)
 
 Because Sonatype Central Portal enforces a ~2 GiB per-deployment bundle cap, oversized non-base backend extensions and per-OS/ROCm runtimes are published under dedicated modular helper artifact IDs (each with transitive POM dependencies back to the base backend artifact and any `-deps2` shard, so JavaCPP loads them identically from the classpath):
 
-| Backend | Base Artifact ID | Published Helper Artifact IDs (`1.0.0-rewrite-alpha`) |
+| Backend | Base Artifact ID | Published Helper Artifact IDs (`1.0.0-rewrite-alpha2`) |
 |---|---|---|
 | **CPU** | `nd4j-native` | `nd4j-native-avx2`, `nd4j-native-avx512`, `nd4j-native-onednn`, `nd4j-native-armcompute`, `nd4j-native-mps`, `nd4j-native-compile`, `nd4j-native-compile-avx2`, `nd4j-native-onednn-compile` |
 | **CUDA 12.9** | `nd4j-cuda-12.9` | `nd4j-cuda-12.9-cudnn`, `nd4j-cuda-12.9-compile` |
